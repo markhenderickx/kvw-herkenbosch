@@ -2078,13 +2078,12 @@
             }
 
             try {
-                await db.collection('config').doc('settings').set(newSettings);
-                showToast('Instellingen live opgeslagen in centrale database!');
-            } catch (err) {
-                showToast('Opslaan mislukt: ' + err.message, 'error');
-            }
-        });
-        }
+    await db.collection('config').doc('settings').set(newSettings);
+    showToast('Instellingen live opgeslagen in centrale database!');
+} catch (err) {
+    showToast('Opslaan mislukt: ' + err.message, 'error');
+}
+}
 
         function confirmDeleteAll() {
             openConfirmModal('Alle testdata wissen?', 'Alle aanmeldingen worden definitief verwijderd.', () => {
