@@ -116,13 +116,21 @@
                 <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">KVW Herkenbosch</h1>
                 <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-bold bg-kvw-yellow text-slate-900">Chaos en Confetti 2027!</span>
                 <p class="text-sm text-slate-500 mt-3">
-                    Log in met een geautoriseerd Google-account van de organisatie om aanmeldingen in te voeren en te beheren.
+                    Log in met een vooraf geautoriseerd Google-account of een aangemaakt vrijwilligersaccount om aanmeldingen in te voeren en te beheren.
                 </p>
+            </div>
+
+            <div id="authCheckingBox" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-3 text-xs font-semibold flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 animate-spin text-kvw-orange shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <span>Toegang controleren...</span>
             </div>
 
             <div id="authErrorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-3.5 text-xs font-medium text-left"></div>
 
-            <button type="button" onclick="signInWithGoogle()" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-semibold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-3">
+            <button id="googleLoginBtn" type="button" onclick="signInWithGoogle()" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-semibold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                     <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -175,9 +183,9 @@
             </div>
             <h2 class="font-display font-bold text-xl text-rose-900">Geen toegang tot de database</h2>
             <p class="text-sm text-rose-800">
-                Je bent ingelogd met <strong id="deniedEmail">-</strong>, maar dit Google-account staat nog niet op de vrijwilligerslijst in de Firebase Firestore Rules.
+                Je bent ingelogd met <strong id="deniedEmail">-</strong>, maar dit account heeft nog geen lees- en schrijfrechten in de Firebase Firestore Rules.
             </p>
-            <p class="text-xs text-rose-700">Voeg dit e-mailadres (in kleine letters) toe in Firebase Console &rarr; Firestore Database &rarr; Regels en klik op Publiceren.</p>
+            <p class="text-xs text-rose-700">Controleer of dit account is geautoriseerd bij Instellingen en of de juiste Firestore Rules gepubliceerd zijn in Firebase Console &rarr; Firestore Database &rarr; Regels.</p>
             <button type="button" onclick="signOutUser()" class="mt-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
                 Uitloggen / ander account kiezen
             </button>
@@ -919,7 +927,24 @@
                     </div>
                 </div>
 
-                <!-- 5. Toegang tot Instellingen -->
+                <!-- 5. Geautoriseerde Google-accounts -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
+                    <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">Geautoriseerde Google-accounts</h2>
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-950 space-y-1.5">
+                        <p class="font-semibold">Wie mag inloggen met Google?</p>
+                        <p>Alleen <strong>markhenderickx@gmail.com</strong>, eventuele extra beheerders hieronder en de e-mailadressen in dit vak mogen via Google inloggen. Andere Google-accounts worden direct weer uitgelogd en krijgen geen toegang. E-mail/wachtwoord-accounts die je zelf in Firebase Authentication aanmaakt, blijven gewoon werken.</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-700 mb-1.5">Huidige geautoriseerde Google-accounts (inclusief beheerders):</p>
+                        <div id="authorizedGoogleUsersBadges" class="flex flex-wrap gap-1.5 mb-3"></div>
+                        <label for="setAuthorizedGoogleUsers" class="block text-sm font-semibold text-slate-700 mb-1">Geautoriseerde Google e-mailadressen (één per regel)</label>
+                        <textarea id="setAuthorizedGoogleUsers" rows="4" oninput="clearAuthorizedGoogleUsersError()" placeholder="vrijwilliger1@gmail.com&#10;vrijwilliger2@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm font-mono"></textarea>
+                        <p id="setAuthorizedGoogleUsersError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        <p class="text-xs text-slate-400 mt-1">Zet elk toegestaan Google-adres op een nieuwe regel. Hoofdletters, lege regels en dubbele adressen worden bij het opslaan automatisch opgeschoond. Voor extra beveiliging aan de serverkant voeg je ook de dynamische Firestore Rules toe in Firebase Console.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Toegang tot Instellingen -->
                 <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
                     <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">Toegang tot Instellingen</h2>
                     <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-2">
@@ -938,7 +963,7 @@
                         <label for="setSettingsAdmins" class="block text-sm font-semibold text-slate-700 mb-1">Extra e-mailadressen met toegang tot Instellingen (één per regel)</label>
                         <textarea id="setSettingsAdmins" rows="4" oninput="clearSettingsAdminsError()" placeholder="voorzitter@kvwherkenbosch.nl&#10;penningmeester@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm font-mono"></textarea>
                         <p id="setSettingsAdminsError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
-                        <p class="text-xs text-slate-400 mt-1">Alleen bovenstaande hoofdbeheerder en de e-mailadressen in dit vak zien het tabblad Instellingen. Hoofdletters, lege regels en dubbele adressen worden bij het opslaan automatisch opgeschoond.</p>
+                        <p class="text-xs text-slate-400 mt-1">Alleen bovenstaande hoofdbeheerder en de e-mailadressen in dit vak zien het tabblad Instellingen (en zijn automatisch ook geautoriseerd om met Google in te loggen). Hoofdletters, lege regels en dubbele adressen worden bij het opslaan automatisch opgeschoond.</p>
                     </div>
                 </div>
 
@@ -1243,6 +1268,9 @@
         let auth = null;
         let db = null;
         let currentUser = null;
+        let currentSignInProvider = "";
+        let lastAuthRejection = "";
+        let authCheckSeq = 0;
 
         if (IS_FIREBASE_CONFIGURED && window.firebase) {
             try {
@@ -1317,7 +1345,18 @@
                 });
                 if (method === 'GET' && res.status === 404) return null;
                 const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data?.error?.message || `Firestore fout (${res.status})`);
+                if (!res.ok) {
+                    const err = new Error(data?.error?.message || `Firestore fout (${res.status})`);
+                    err.status = res.status;
+                    if (res.status === 403 || data?.error?.status === 'PERMISSION_DENIED') {
+                        err.code = 'permission-denied';
+                    } else if (res.status === 401 || data?.error?.status === 'UNAUTHENTICATED') {
+                        err.code = 'unauthenticated';
+                    } else if (res.status === 404) {
+                        err.code = 'not-found';
+                    }
+                    throw err;
+                }
                 return data;
             }
 
@@ -1436,6 +1475,7 @@
                 "Limonade & fruit",
                 "Op- en afbouwen"
             ],
+            authorizedGoogleUsers: [],
             settingsAdmins: []
         };
 
@@ -1616,12 +1656,17 @@
                 showToast("Vul eerst je firebaseConfig in bovenaan index.html.", "error");
                 return;
             }
+            lastAuthRejection = "";
             const errBox = document.getElementById("authErrorBox");
             errBox.classList.add("hidden");
+            errBox.textContent = "";
             const provider = new firebase.auth.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
             auth.signInWithPopup(provider).catch(err => {
                 let msg = "Inloggen mislukt: " + (err.message || err.code);
-                if (err.code === "auth/unauthorized-domain") {
+                if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") {
+                    msg = "Het Google-inlogvenster is gesloten voordat je bent ingelogd.";
+                } else if (err.code === "auth/unauthorized-domain") {
                     msg = "Dit domein is nog niet goedgekeurd in Firebase. Voeg het toe via Authentication -> Settings -> Authorized domains.";
                 } else if (err.code === "auth/popup-blocked") {
                     msg = "De pop-up voor Google-login is geblokkeerd door je browser. Sta pop-ups toe voor deze site.";
@@ -1638,6 +1683,12 @@
     const errEl = document.getElementById("emailLoginError");
     const btn = document.getElementById("emailLoginBtn");
 
+    lastAuthRejection = "";
+    const googleErrBox = document.getElementById("authErrorBox");
+    if (googleErrBox) {
+        googleErrBox.classList.add("hidden");
+        googleErrBox.textContent = "";
+    }
     errEl.classList.add("hidden");
     errEl.textContent = "";
     btn.disabled = true;
@@ -1666,14 +1717,16 @@
     }
 }
         
-        function signOutUser() {
-            if (auth) auth.signOut();
+        function signOutUser(keepRejectionMessage) {
+            if (!keepRejectionMessage) lastAuthRejection = "";
             currentUser = null;
+            currentSignInProvider = "";
             settings = { ...DEFAULT_SETTINGS };
             updateSettingsAccessUI();
             document.getElementById("dbStatusBar").classList.add("hidden");
             document.getElementById("permissionDeniedBanner").classList.add("hidden");
             document.getElementById("mainContent").classList.remove("hidden");
+            if (auth) auth.signOut();
         }
 
         function setDbStatus(state, message) {
@@ -1753,8 +1806,71 @@
             chip.classList.add("flex");
         }
 
+        function setAuthChecking(isChecking) {
+            const box = document.getElementById("authCheckingBox");
+            const googleBtn = document.getElementById("googleLoginBtn");
+            const emailBtn = document.getElementById("emailLoginBtn");
+            if (box) box.classList.toggle("hidden", !isChecking);
+            if (googleBtn) googleBtn.disabled = isChecking;
+            if (emailBtn) emailBtn.disabled = isChecking;
+        }
+
+        function showAuthError(message) {
+            const errBox = document.getElementById("authErrorBox");
+            if (!errBox) return;
+            if (message) {
+                errBox.textContent = message;
+                errBox.classList.remove("hidden");
+            } else {
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+        }
+
+        async function getUserSignInProvider(user) {
+            if (!user) return "";
+            try {
+                const tokenResult = await user.getIdTokenResult();
+                if (tokenResult && tokenResult.signInProvider) return tokenResult.signInProvider;
+            } catch (err) {
+                console.warn("Kon signInProvider niet uitlezen:", err);
+            }
+            if (Array.isArray(user.providerData) && user.providerData.length === 1) {
+                return user.providerData[0].providerId || "";
+            }
+            return "";
+        }
+
+        async function fetchSettingsFromFirestore() {
+            const configDoc = await db.collection("config").doc("settings").get();
+            if (configDoc.exists) {
+                return configDoc.data();
+            }
+            try {
+                const fallbackSnap = await db.collection("settings").limit(1).get();
+                if (!fallbackSnap.empty) {
+                    return fallbackSnap.docs[0].data();
+                }
+            } catch (fallbackErr) {
+                // config/settings kon al gelezen worden (404 = bestaat nog niet); negeer ontbrekende legacy-collectie of 403 daarop
+                console.warn("Legacy settings fallback overgeslagen:", fallbackErr?.message || fallbackErr);
+            }
+            return null;
+        }
+
+        function rejectUnauthorizedGoogleUser(user, reasonText) {
+            const emailLabel = user && user.email ? user.email : "onbekend account";
+            lastAuthRejection = reasonText || (
+                "Toegang geweigerd: het Google-account " + emailLabel +
+                " is niet geautoriseerd om in te loggen. Vraag de beheerder om dit e-mailadres toe te voegen bij Instellingen."
+            );
+            setAuthChecking(false);
+            showAuthError(lastAuthRejection);
+            signOutUser(true);
+        }
+
         // Directe .get() leesfunctie (geen kwetsbare onSnapshot-stream)
-        async function loadAllDataFromFirestore(showToastOnSuccess) {
+        async function loadAllDataFromFirestore(showToastOnSuccess, skipSettingsFetch) {
             if (!db) return;
             document.getElementById("permissionDeniedBanner").classList.add("hidden");
             document.getElementById("mainContent").classList.remove("hidden");
@@ -1762,21 +1878,24 @@
 
             try {
                 // 1. Instellingen ophalen uit config/settings, met fallback naar collection('settings').limit(1)
-                let loadedSettings = null;
-                const configDoc = await db.collection("config").doc("settings").get();
-                if (configDoc.exists) {
-                    loadedSettings = configDoc.data();
-                } else {
-                    const fallbackSnap = await db.collection("settings").limit(1).get();
-                    if (!fallbackSnap.empty) {
-                        loadedSettings = fallbackSnap.docs[0].data();
+                if (!skipSettingsFetch) {
+                    const loadedSettings = await fetchSettingsFromFirestore();
+                    if (loadedSettings) {
+                        settings = { ...DEFAULT_SETTINGS, ...loadedSettings };
                     }
-                }
-                if (loadedSettings) {
-                    settings = { ...DEFAULT_SETTINGS, ...loadedSettings };
-                    applySettingsToUI();
-                } else {
-                    updateSettingsAccessUI();
+                    // Hercontroleer Google-autorisatie bij elke verversing (voor het geval een account net is verwijderd)
+                    if (currentSignInProvider === "google.com" && !isGoogleAccountAuthorized(currentUser)) {
+                        rejectUnauthorizedGoogleUser(
+                            currentUser,
+                            "Je toegang voor Google-account " + (currentUser?.email || "") + " is ingetrokken of niet geautoriseerd."
+                        );
+                        return;
+                    }
+                    if (loadedSettings) {
+                        applySettingsToUI();
+                    } else {
+                        updateSettingsAccessUI();
+                    }
                 }
 
                 // 2. Aanmeldingen ophalen ZONDER .orderBy() zodat ontbrekende velden nooit een lege lijst geven
@@ -1800,10 +1919,15 @@
             } catch (err) {
                 console.error("Firestore laadfout:", err);
                 const msg = err && err.message ? err.message : String(err);
-                setDbStatus("error", "Cloud fout: " + msg);
                 if (err && err.code === "permission-denied") {
+                    if (currentSignInProvider === "google.com" && String(currentUser?.email || "").trim().toLowerCase() !== PRIMARY_SETTINGS_ADMIN) {
+                        rejectUnauthorizedGoogleUser(currentUser);
+                        return;
+                    }
+                    setDbStatus("error", "Cloud fout: " + msg);
                     showPermissionDenied(currentUser ? currentUser.email : "");
                 } else {
+                    setDbStatus("error", "Cloud fout: " + msg);
                     showToast("Fout bij laden uit Firestore: " + msg, "error");
                 }
             }
@@ -1812,6 +1936,15 @@
         // ============================================================
         // 6. NAVIGATIE & UI SYNCHRONISATIE
         // ============================================================
+        function getAuthorizedGoogleUsers() {
+            const raw = Array.isArray(settings.authorizedGoogleUsers) ? settings.authorizedGoogleUsers : [];
+            return [...new Set(
+                raw
+                    .map(e => String(e || "").trim().toLowerCase())
+                    .filter(e => e && e !== PRIMARY_SETTINGS_ADMIN)
+            )];
+        }
+
         function getSettingsAdmins() {
             const raw = Array.isArray(settings.settingsAdmins) ? settings.settingsAdmins : [];
             return [...new Set(
@@ -1819,6 +1952,57 @@
                     .map(e => String(e || "").trim().toLowerCase())
                     .filter(e => e && e !== PRIMARY_SETTINGS_ADMIN)
             )];
+        }
+
+        function isGoogleAccountAuthorized(user) {
+            if (!IS_FIREBASE_CONFIGURED || !auth) return true;
+            if (!user || !user.email) return false;
+            if (user.emailVerified === false) return false;
+            const email = String(user.email).trim().toLowerCase();
+            if (email === PRIMARY_SETTINGS_ADMIN) return true;
+            if (getSettingsAdmins().includes(email)) return true;
+            return getAuthorizedGoogleUsers().includes(email);
+        }
+
+        function renderAuthorizedGoogleUsersBadges() {
+            const container = document.getElementById("authorizedGoogleUsersBadges");
+            if (!container) return;
+            container.innerHTML = "";
+
+            const makeBadge = (textLabel, cls) => {
+                const badge = document.createElement("span");
+                badge.className = cls;
+                badge.textContent = textLabel;
+                return badge;
+            };
+
+            container.appendChild(makeBadge(
+                PRIMARY_SETTINGS_ADMIN + " (hoofdbeheerder)",
+                "inline-flex items-center px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold font-mono"
+            ));
+
+            const admins = getSettingsAdmins();
+            admins.forEach(email => {
+                container.appendChild(makeBadge(
+                    email + " (beheerder)",
+                    "inline-flex items-center px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-medium font-mono"
+                ));
+            });
+
+            const googleUsers = getAuthorizedGoogleUsers().filter(e => !admins.includes(e));
+            googleUsers.forEach(email => {
+                container.appendChild(makeBadge(
+                    email,
+                    "inline-flex items-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-medium font-mono"
+                ));
+            });
+        }
+
+        function clearAuthorizedGoogleUsersError() {
+            const errEl = document.getElementById("setAuthorizedGoogleUsersError");
+            const inputEl = document.getElementById("setAuthorizedGoogleUsers");
+            if (errEl) errEl.classList.add("hidden");
+            if (inputEl) inputEl.classList.remove("border-rose-500");
         }
 
         function canAccessSettings(user) {
@@ -1928,11 +2112,17 @@
             document.getElementById("setDescBbq").value = settings.descBbq;
             document.getElementById("setDescPayment").value = settings.descPayment;
             document.getElementById("setVolunteerRoles").value = getVolunteerRoles().join("\n");
+            const googleUsersTextarea = document.getElementById("setAuthorizedGoogleUsers");
+            if (googleUsersTextarea) {
+                googleUsersTextarea.value = getAuthorizedGoogleUsers().join("\n");
+            }
+            clearAuthorizedGoogleUsersError();
             const adminsTextarea = document.getElementById("setSettingsAdmins");
             if (adminsTextarea) {
                 adminsTextarea.value = getSettingsAdmins().join("\n");
             }
             clearSettingsAdminsError();
+            renderAuthorizedGoogleUsersBadges();
             renderSettingsAdminsBadges();
             updateSettingsAccessUI();
 
@@ -3000,6 +3190,24 @@
             clearSettingsAdminsError();
             const settingsAdmins = [...new Set(rawAdminLines.filter(addr => addr !== PRIMARY_SETTINGS_ADMIN))];
 
+            const rawGoogleUserLines = document.getElementById("setAuthorizedGoogleUsers").value
+                .split(/\r?\n/)
+                .map(s => s.trim().toLowerCase())
+                .filter(Boolean);
+            const invalidGoogleEmails = rawGoogleUserLines.filter(addr => !emailPattern.test(addr));
+            if (invalidGoogleEmails.length > 0) {
+                const errEl = document.getElementById("setAuthorizedGoogleUsersError");
+                const inputEl = document.getElementById("setAuthorizedGoogleUsers");
+                errEl.textContent = "Ongeldig e-mailadres: " + invalidGoogleEmails.join(", ");
+                errEl.classList.remove("hidden");
+                inputEl.classList.add("border-rose-500");
+                inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("Controleer de e-mailadressen bij Geautoriseerde Google-accounts.", "error");
+                return;
+            }
+            clearAuthorizedGoogleUsersError();
+            const authorizedGoogleUsers = [...new Set(rawGoogleUserLines.filter(addr => addr !== PRIMARY_SETTINGS_ADMIN))];
+
             const newSettings = {
                 theme: document.getElementById("setTheme").value.trim() || DEFAULT_SETTINGS.theme,
                 dates: document.getElementById("setDates").value.trim() || DEFAULT_SETTINGS.dates,
@@ -3021,6 +3229,7 @@
                         .map(s => s.trim())
                         .filter(Boolean)
                 )],
+                authorizedGoogleUsers,
                 settingsAdmins,
                 updatedAt: new Date().toISOString()
             };
@@ -3195,24 +3404,96 @@
                 return;
             }
 
-            // Firebase-modus: toon Google-inlogscherm zolang gebruiker niet is ingelogd
-            auth.onAuthStateChanged(user => {
-                currentUser = user;
-                updateUserUI(user);
-                if (user) {
-                    updateSettingsAccessUI();
-                    document.getElementById("authGate").classList.add("hidden");
-                    loadAllDataFromFirestore(false);
-                } else {
-                    document.getElementById("dbStatusBar").classList.add("hidden");
+            // Firebase-modus: houd inlogscherm direct gesloten totdat autorisatie is gecontroleerd
+            document.getElementById("authGate").classList.remove("hidden");
+            auth.onAuthStateChanged(async user => {
+                const seq = ++authCheckSeq;
+
+                if (!user) {
+                    currentUser = null;
+                    currentSignInProvider = "";
                     registrations = [];
                     settings = { ...DEFAULT_SETTINGS };
+                    updateUserUI(null);
                     applySettingsToUI();
                     updateNavBadge();
                     renderOverview();
                     updateSettingsAccessUI();
+                    document.getElementById("dbStatusBar").classList.add("hidden");
+                    document.getElementById("permissionDeniedBanner").classList.add("hidden");
+                    document.getElementById("mainContent").classList.remove("hidden");
+                    setAuthChecking(false);
+                    showAuthError(lastAuthRejection || "");
                     document.getElementById("authGate").classList.remove("hidden");
+                    return;
                 }
+
+                // Houd het inlogscherm zichtbaar tijdens de autorisatiecontrole
+                lastAuthRejection = "";
+                showAuthError("");
+                document.getElementById("authGate").classList.remove("hidden");
+                setAuthChecking(true);
+
+                const signInProvider = await getUserSignInProvider(user);
+                if (seq !== authCheckSeq) return;
+
+                const isGoogleSignIn = signInProvider === "google.com";
+                const email = String(user.email || "").trim().toLowerCase();
+                const isPrimary = email === PRIMARY_SETTINGS_ADMIN && (!isGoogleSignIn || user.emailVerified !== false);
+
+                let loadedSettings = null;
+                let settingsFetchError = null;
+                try {
+                    loadedSettings = await fetchSettingsFromFirestore();
+                } catch (err) {
+                    settingsFetchError = err;
+                }
+                if (seq !== authCheckSeq) return;
+
+                if (settingsFetchError) {
+                    if (isGoogleSignIn && !isPrimary) {
+                        if (settingsFetchError.code === "permission-denied") {
+                            rejectUnauthorizedGoogleUser(user);
+                        } else {
+                            rejectUnauthorizedGoogleUser(
+                                user,
+                                "Kan momenteel niet controleren of " + (user.email || "dit Google-account") +
+                                " is geautoriseerd (" + (settingsFetchError.message || settingsFetchError) + "). Probeer het opnieuw."
+                            );
+                        }
+                        return;
+                    }
+                    // Primary admin of e-mail/wachtwoord-gebruiker: handel fout zichtbaar af in de app
+                    currentUser = user;
+                    currentSignInProvider = signInProvider;
+                    setAuthChecking(false);
+                    updateUserUI(user);
+                    updateSettingsAccessUI();
+                    document.getElementById("authGate").classList.add("hidden");
+                    if (settingsFetchError.code === "permission-denied") {
+                        setDbStatus("error", "Cloud fout: " + settingsFetchError.message);
+                        showPermissionDenied(user.email || "");
+                    } else {
+                        await loadAllDataFromFirestore(false, true);
+                    }
+                    return;
+                }
+
+                settings = { ...DEFAULT_SETTINGS, ...(loadedSettings || {}) };
+
+                if (isGoogleSignIn && !isGoogleAccountAuthorized(user)) {
+                    rejectUnauthorizedGoogleUser(user);
+                    return;
+                }
+
+                currentUser = user;
+                currentSignInProvider = signInProvider;
+                setAuthChecking(false);
+                updateUserUI(user);
+                applySettingsToUI();
+                updateSettingsAccessUI();
+                document.getElementById("authGate").classList.add("hidden");
+                await loadAllDataFromFirestore(false, true);
             });
         });
     </script>
