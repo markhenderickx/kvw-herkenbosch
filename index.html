@@ -1211,7 +1211,7 @@
                 db = firebase.firestore();
                 // Forceer Long Polling zodat Edge/Safari/5G-netwerken nooit stil blijven hangen
                 try {
-                    db.settings({ experimentalForceLongPolling: true, merge: true });
+                db.settings({ experimentalForceLongPolling: true, experimentalAutoDetectLongPolling: false });
                 } catch (settingsErr) {
                     console.warn("Firestore settings waarschuwing:", settingsErr);
                 }
