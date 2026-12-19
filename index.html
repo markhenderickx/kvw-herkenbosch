@@ -82,6 +82,20 @@
     <!-- Feestelijke bovenrand -->
     <div class="bunting-strip w-full"></div>
 
+    <!-- Compacte Live Database-statusbalk -->
+    <div id="dbStatusBar" class="hidden bg-slate-900 text-white px-4 py-2 text-xs sm:text-sm border-b border-slate-700">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="dbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span id="dbStatusText" class="font-medium truncate">Cloud: verbinden met Firestore...</span>
+            </div>
+            <button type="button" id="refreshDataBtn" onclick="loadAllDataFromFirestore(true)" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs transition flex items-center gap-1.5 shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                <span>Ververs data</span>
+            </button>
+        </div>
+    </div>
+
     <!-- Banner: Demo-modus (zichtbaar als Firebase nog niet is ingevuld) -->
     <div id="demoBanner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs sm:text-sm">
         <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2.5">
@@ -831,6 +845,10 @@
                     <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-900">
                         <strong>Adreszoeker (PDOK Locatieserver):</strong> De Nederlandse adreszoeker werkt volledig automatisch via de officiële, gratis overheidsdienst van het Kadaster/PDOK. Je hebt hiervoor geen API-key nodig.
                     </div>
+                    <div>
+                        <label for="setGoogleMapsKey" class="block text-sm font-semibold text-slate-700 mb-1">Google Maps API-key <span class="text-xs font-normal text-slate-400">(optioneel)</span></label>
+                        <input type="text" id="setGoogleMapsKey" placeholder="Optionele Google Maps API-key" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm font-mono">
+                    </div>
                 </div>
 
                 <!-- 2. Prijzen -->
@@ -1165,7 +1183,7 @@
         // 1. FIREBASE CONFIGURATIE — PLAK HIER JOUW EIGEN GEGEVENS
         //    (Firebase Console -> Projectinstellingen -> Jouw apps)
         // ============================================================
-        const firebaseConfig = {  
+        const firebaseConfig = {
           apiKey: "AIzaSyDh064X7GCuWPCjU7jeAgvtUQALvphs5xQ",
           authDomain: "kvw-herkenbosch.firebaseapp.com",
           projectId: "kvw-herkenbosch",
@@ -1179,13 +1197,11 @@
         const IS_FIREBASE_CONFIGURED = Boolean(
             firebaseConfig.apiKey &&
             firebaseConfig.apiKey.trim() !== "" &&
-            !firebaseConfig.apiKey.includes("[VUL_HIER_JE_API_KEY]")
+            !firebaseConfig.apiKey.includes("PLAK_HIER_JE_API_KEY")
         );
 
         let auth = null;
         let db = null;
-        let unsubscribeRegs = null;
-        let unsubscribeSettings = null;
         let currentUser = null;
 
         if (IS_FIREBASE_CONFIGURED && window.firebase) {
@@ -1193,6 +1209,12 @@
                 firebase.initializeApp(firebaseConfig);
                 auth = firebase.auth();
                 db = firebase.firestore();
+                // Forceer Long Polling zodat Edge/Safari/5G-netwerken nooit stil blijven hangen
+                try {
+                    db.settings({ experimentalForceLongPolling: true, merge: true });
+                } catch (settingsErr) {
+                    console.warn("Firestore settings waarschuwing:", settingsErr);
+                }
             } catch (err) {
                 console.error("Firebase initialisatiefout:", err);
             }
@@ -1206,6 +1228,7 @@
             dates: "17, 18 en 19 augustus 2026",
             regDays: "maandag 11 & woensdag 13 mei • 18:30u - 20:00u",
             location: "Sportpark S.V.H'39",
+            googleMapsKey: "",
             priceSleep: 50,
             priceNoSleep: 40,
             priceBbqChild: 10,
@@ -1410,11 +1433,32 @@
         }
 
         function signOutUser() {
-            if (unsubscribeRegs) { unsubscribeRegs(); unsubscribeRegs = null; }
-            if (unsubscribeSettings) { unsubscribeSettings(); unsubscribeSettings = null; }
             if (auth) auth.signOut();
+            document.getElementById("dbStatusBar").classList.add("hidden");
             document.getElementById("permissionDeniedBanner").classList.add("hidden");
             document.getElementById("mainContent").classList.remove("hidden");
+        }
+
+        function setDbStatus(state, message) {
+            const bar = document.getElementById("dbStatusBar");
+            const dot = document.getElementById("dbStatusDot");
+            const text = document.getElementById("dbStatusText");
+            if (!bar || !dot || !text) return;
+
+            bar.classList.remove("hidden", "bg-slate-900", "bg-emerald-700", "bg-rose-700");
+            dot.classList.remove("bg-amber-400", "bg-emerald-300", "bg-rose-300");
+
+            if (state === "connected") {
+                bar.classList.add("bg-emerald-700");
+                dot.classList.add("bg-emerald-300");
+            } else if (state === "error") {
+                bar.classList.add("bg-rose-700");
+                dot.classList.add("bg-rose-300");
+            } else {
+                bar.classList.add("bg-slate-900");
+                dot.classList.add("bg-amber-400");
+            }
+            text.textContent = message;
         }
 
         function showPermissionDenied(email) {
@@ -1445,49 +1489,58 @@
             mob.classList.remove("hidden");
         }
 
-        function startFirestoreListeners() {
+        // Directe .get() leesfunctie (geen kwetsbare onSnapshot-stream)
+        async function loadAllDataFromFirestore(showToastOnSuccess) {
             if (!db) return;
             document.getElementById("permissionDeniedBanner").classList.add("hidden");
             document.getElementById("mainContent").classList.remove("hidden");
+            setDbStatus("loading", "Cloud: gegevens ophalen uit Firestore...");
 
-            if (unsubscribeSettings) unsubscribeSettings();
-            unsubscribeSettings = db.collection("config").doc("settings").onSnapshot(
-                doc => {
-                    if (doc.exists) {
-                        settings = { ...DEFAULT_SETTINGS, ...doc.data() };
-                        applySettingsToUI();
-                    }
-                },
-                err => {
-                    console.error("Firestore settings fout:", err);
-                    if (err.code === "permission-denied") {
-                        showPermissionDenied(currentUser ? currentUser.email : "");
+            try {
+                // 1. Instellingen ophalen uit config/settings, met fallback naar collection('settings').limit(1)
+                let loadedSettings = null;
+                const configDoc = await db.collection("config").doc("settings").get();
+                if (configDoc.exists) {
+                    loadedSettings = configDoc.data();
+                } else {
+                    const fallbackSnap = await db.collection("settings").limit(1).get();
+                    if (!fallbackSnap.empty) {
+                        loadedSettings = fallbackSnap.docs[0].data();
                     }
                 }
-            );
-
-            if (unsubscribeRegs) unsubscribeRegs();
-            unsubscribeRegs = db.collection("registrations").onSnapshot(
-                snapshot => {
-                    const list = [];
-                    snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-                    list.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-                    registrations = list;
-                    updateNavBadge();
-                    renderOverview();
-                    if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
-                        generateGroupsProposal(false);
-                    }
-                },
-                err => {
-                    console.error("Firestore registrations fout:", err);
-                    if (err.code === "permission-denied") {
-                        showPermissionDenied(currentUser ? currentUser.email : "");
-                    } else {
-                        showToast("Fout bij laden van aanmeldingen: " + err.message, "error");
-                    }
+                if (loadedSettings) {
+                    settings = { ...DEFAULT_SETTINGS, ...loadedSettings };
+                    applySettingsToUI();
                 }
-            );
+
+                // 2. Aanmeldingen ophalen ZONDER .orderBy() zodat ontbrekende velden nooit een lege lijst geven
+                const regsSnap = await db.collection("registrations").get();
+                const list = [];
+                regsSnap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+                // Client-side sorteren op createdAt (nieuwste bovenaan)
+                list.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+
+                registrations = list;
+                updateNavBadge();
+                renderOverview();
+                if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                    generateGroupsProposal(false);
+                }
+
+                setDbStatus("connected", "Cloud: verbonden — " + list.length + " aanmelding" + (list.length === 1 ? "" : "en") + " geladen");
+                if (showToastOnSuccess) {
+                    showToast("Gegevens ververst uit Firestore (" + list.length + " aanmeldingen).");
+                }
+            } catch (err) {
+                console.error("Firestore laadfout:", err);
+                const msg = err && err.message ? err.message : String(err);
+                setDbStatus("error", "Cloud fout: " + msg);
+                if (err && err.code === "permission-denied") {
+                    showPermissionDenied(currentUser ? currentUser.email : "");
+                } else {
+                    showToast("Fout bij laden uit Firestore: " + msg, "error");
+                }
+            }
         }
 
         // ============================================================
@@ -1537,6 +1590,7 @@
             document.getElementById("setDates").value = settings.dates;
             document.getElementById("setRegDays").value = settings.regDays;
             document.getElementById("setLocation").value = settings.location;
+            document.getElementById("setGoogleMapsKey").value = settings.googleMapsKey || "";
             document.getElementById("setPriceSleep").value = settings.priceSleep;
             document.getElementById("setPriceNoSleep").value = settings.priceNoSleep;
             document.getElementById("setPriceBbqChild").value = settings.priceBbqChild;
@@ -1680,8 +1734,10 @@
                     await db.collection("registrations").add(newEntry);
                     resetRegistrationForm();
                     showToast("Aanmelding van " + newEntry.childName + " opgeslagen in Firebase!");
+                    await loadAllDataFromFirestore(false);
                 } catch (err) {
                     console.error(err);
+                    setDbStatus("error", "Cloud opslaan mislukt: " + err.message);
                     showToast("Opslaan mislukt: " + err.message, "error");
                 }
             } else {
@@ -1991,7 +2047,9 @@
                     currentGroupsProposal = [];
                     closeEditModal();
                     showToast("Aanmelding van " + childName + " bijgewerkt!");
+                    await loadAllDataFromFirestore(false);
                 } catch (err) {
+                    setDbStatus("error", "Cloud bijwerken mislukt: " + err.message);
                     showToast("Bijwerken mislukt: " + err.message, "error");
                 }
             } else {
@@ -2030,7 +2088,9 @@
                         await db.collection("registrations").doc(id).delete();
                         currentGroupsProposal = [];
                         showToast("Aanmelding verwijderd.");
+                        await loadAllDataFromFirestore(false);
                     } catch (err) {
+                        setDbStatus("error", "Cloud verwijderen mislukt: " + err.message);
                         showToast("Verwijderen mislukt: " + err.message, "error");
                     }
                 } else {
@@ -2052,7 +2112,9 @@
                         await batch.commit();
                         currentGroupsProposal = [];
                         showToast("Alle aanmeldingen gewist uit Firestore.");
+                        await loadAllDataFromFirestore(false);
                     } catch (err) {
+                        setDbStatus("error", "Cloud wissen mislukt: " + err.message);
                         showToast("Wissen mislukt: " + err.message, "error");
                     }
                 } else {
@@ -2077,7 +2139,9 @@
                         await batch.commit();
                         currentGroupsProposal = [];
                         showToast("15 test-aanmeldingen toegevoegd aan Firestore!");
+                        await loadAllDataFromFirestore(false);
                     } catch (err) {
+                        setDbStatus("error", "Cloud testdata mislukt: " + err.message);
                         showToast("Toevoegen mislukt: " + err.message, "error");
                     }
                 } else {
@@ -2256,6 +2320,7 @@
                 dates: document.getElementById("setDates").value.trim() || DEFAULT_SETTINGS.dates,
                 regDays: document.getElementById("setRegDays").value.trim() || DEFAULT_SETTINGS.regDays,
                 location: document.getElementById("setLocation").value.trim() || DEFAULT_SETTINGS.location,
+                googleMapsKey: document.getElementById("setGoogleMapsKey").value.trim(),
                 priceSleep: parseFloat(document.getElementById("setPriceSleep").value) || 0,
                 priceNoSleep: parseFloat(document.getElementById("setPriceNoSleep").value) || 0,
                 priceBbqChild: parseFloat(document.getElementById("setPriceBbqChild").value) || 0,
@@ -2271,8 +2336,12 @@
             if (IS_FIREBASE_CONFIGURED && db) {
                 try {
                     await db.collection("config").doc("settings").set(newSettings);
+                    settings = { ...DEFAULT_SETTINGS, ...newSettings };
+                    applySettingsToUI();
                     showToast("Instellingen opgeslagen in centrale database!");
+                    await loadAllDataFromFirestore(false);
                 } catch (err) {
+                    setDbStatus("error", "Cloud instellingen opslaan mislukt: " + err.message);
                     showToast("Opslaan mislukt: " + err.message, "error");
                 }
             } else {
@@ -2428,10 +2497,9 @@
                 updateUserUI(user);
                 if (user) {
                     document.getElementById("authGate").classList.add("hidden");
-                    startFirestoreListeners();
+                    loadAllDataFromFirestore(false);
                 } else {
-                    if (unsubscribeRegs) { unsubscribeRegs(); unsubscribeRegs = null; }
-                    if (unsubscribeSettings) { unsubscribeSettings(); unsubscribeSettings = null; }
+                    document.getElementById("dbStatusBar").classList.add("hidden");
                     registrations = [];
                     updateNavBadge();
                     renderOverview();
