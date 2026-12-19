@@ -566,19 +566,15 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="volName" class="block text-sm font-semibold text-slate-700 mb-1.5">Naam vrijwilliger <span class="text-xs font-normal text-slate-400">(optioneel)</span></label>
-                                <input type="text" id="volName" placeholder="bijv. Marieke Jansen"
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none transition">
-                            </div>
-                            <div>
-                                <label for="volRole" class="block text-sm font-semibold text-slate-700 mb-1.5">Waar zou je mee willen helpen?</label>
-                                <select id="volRole"
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
-                                    <option value="">-- Kies een optie --</option>
-                                </select>
-                            </div>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-700 mb-2">Waar zou je mee willen helpen? <span class="text-xs font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
+                            <div id="volRolesContainer" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div class="max-w-md">
+                            <label for="volName" class="block text-sm font-semibold text-slate-700 mb-1.5">Naam vrijwilliger <span class="text-xs font-normal text-slate-400">(optioneel)</span></label>
+                            <input type="text" id="volName" placeholder="bijv. Marieke Jansen"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none transition">
                         </div>
                     </div>
                 </div>
@@ -938,7 +934,7 @@
                     <div>
                         <label for="setVolunteerRoles" class="block text-sm font-semibold text-slate-700 mb-1">Opties bij &ldquo;Waar zou je mee willen helpen?&rdquo; (één optie per regel)</label>
                         <textarea id="setVolunteerRoles" rows="6" placeholder="Groepsleiding&#10;Knutselplein&#10;Spelbegeleiding&#10;BBQ helpen&#10;Limonade &amp; fruit&#10;Op- en afbouwen" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
-                        <p class="text-xs text-slate-400 mt-1">Zet elke optie op een nieuwe regel. Lege en dubbele regels worden bij het opslaan automatisch verwijderd.</p>
+                        <p class="text-xs text-slate-400 mt-1">Zet elke optie op een nieuwe regel. Lege en dubbele regels worden bij het opslaan automatisch verwijderd. Vrijwilligers kunnen meerdere opties aanvinken.</p>
                     </div>
                 </div>
 
@@ -1150,17 +1146,13 @@
                                 <label class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="checkbox" name="editVolMoments" value="Avond" class="mr-1.5 accent-kvw-teal">Avond</label>
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div>
-                                <label for="editVolName" class="block text-xs font-semibold text-slate-700 mb-1">Naam vrijwilliger</label>
-                                <input type="text" id="editVolName" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
-                            </div>
-                            <div>
-                                <label for="editVolRole" class="block text-xs font-semibold text-slate-700 mb-1">Waar meehelpen?</label>
-                                <select id="editVolRole" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
-                                    <option value="">-- Kies een optie --</option>
-                                </select>
-                            </div>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-700 mb-1.5">Waar meehelpen? <span class="font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
+                            <div id="editVolRolesContainer" class="flex flex-wrap gap-2 text-xs"></div>
+                        </div>
+                        <div class="max-w-sm">
+                            <label for="editVolName" class="block text-xs font-semibold text-slate-700 mb-1">Naam vrijwilliger</label>
+                            <input type="text" id="editVolName" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
                         </div>
                     </div>
                 </div>
@@ -1836,10 +1828,10 @@
             document.getElementById("setDescPayment").value = settings.descPayment;
             document.getElementById("setVolunteerRoles").value = getVolunteerRoles().join("\n");
 
-            const currentVolRole = document.getElementById("volRole")?.value || "";
-            const currentEditVolRole = document.getElementById("editVolRole")?.value || "";
-            populateVolunteerRoleSelect("volRole", currentVolRole);
-            populateVolunteerRoleSelect("editVolRole", currentEditVolRole);
+            const currentVolRoles = getCheckedVolunteerRoles("volRoles");
+            const currentEditVolRoles = getCheckedVolunteerRoles("editVolRoles");
+            renderVolunteerRoleCheckboxes("volRolesContainer", "volRoles", currentVolRoles, false);
+            renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", currentEditVolRoles, true);
 
             updateTotal();
         }
@@ -1849,34 +1841,73 @@
             return roles.map(r => String(r || "").trim()).filter(Boolean);
         }
 
-        function populateVolunteerRoleSelect(selectId, selectedValue) {
-            const select = document.getElementById(selectId);
-            if (!select) return;
+        function getCheckedVolunteerRoles(inputName) {
+            return Array.from(document.querySelectorAll('input[name="' + inputName + '"]:checked'))
+                .map(el => el.value.trim())
+                .filter(Boolean);
+        }
+
+        function parseVolunteerRoles(record) {
+            if (!record) return [];
+            if (Array.isArray(record.volRoles)) {
+                return record.volRoles.map(v => String(v || "").trim()).filter(Boolean);
+            }
+            const raw = String(record.volRole || "").trim();
+            if (!raw) return [];
+            const knownRoles = getVolunteerRoles();
+            if (knownRoles.includes(raw)) return [raw];
+            return raw.split(",").map(s => s.trim()).filter(Boolean);
+        }
+
+        function renderVolunteerRoleCheckboxes(containerId, inputName, selectedValues, isCompact) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
             const roles = getVolunteerRoles();
-            const currentVal = String(selectedValue ?? "").trim();
+            const selectedList = Array.isArray(selectedValues)
+                ? selectedValues.map(v => String(v || "").trim()).filter(Boolean)
+                : [];
+            const selectedSet = new Set(selectedList);
 
-            select.innerHTML = "";
-            const emptyOpt = document.createElement("option");
-            emptyOpt.value = "";
-            emptyOpt.textContent = "-- Kies een optie --";
-            select.appendChild(emptyOpt);
+            // Bewaar eventuele eerder opgeslagen opties die niet meer in de lijst staan
+            const uniqueLegacy = [...new Set(selectedList.filter(v => !roles.includes(v)))];
 
-            roles.forEach(role => {
-                const opt = document.createElement("option");
-                opt.value = role;
-                opt.textContent = role;
-                select.appendChild(opt);
-            });
+            container.innerHTML = "";
 
-            // Bewaar een eerder opgeslagen waarde als die niet meer in de ingestelde lijst staat
-            if (currentVal && !roles.includes(currentVal)) {
-                const legacyOpt = document.createElement("option");
-                legacyOpt.value = currentVal;
-                legacyOpt.textContent = currentVal + " (oude optie)";
-                select.appendChild(legacyOpt);
+            if (roles.length === 0 && uniqueLegacy.length === 0) {
+                const empty = document.createElement("p");
+                empty.className = "text-xs text-slate-400 italic";
+                empty.textContent = "Geen opties ingesteld. Voeg opties toe bij Instellingen.";
+                container.appendChild(empty);
+                return;
             }
 
-            select.value = currentVal;
+            const buildOption = (role, isLegacy) => {
+                const label = document.createElement("label");
+                label.className = isCompact
+                    ? "inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-orange-50 transition"
+                    : "inline-flex items-center px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-orange-50 transition";
+
+                const input = document.createElement("input");
+                input.type = "checkbox";
+                input.name = inputName;
+                input.value = role;
+                input.checked = selectedSet.has(role);
+                input.className = isCompact
+                    ? "mr-1.5 accent-kvw-orange"
+                    : "w-4 h-4 accent-kvw-orange mr-2";
+
+                const span = document.createElement("span");
+                span.className = isCompact ? "text-xs font-medium" : "text-sm font-medium";
+                span.textContent = isLegacy ? (role + " (oude optie)") : role;
+
+                label.appendChild(input);
+                label.appendChild(span);
+                return label;
+            };
+
+            roles.forEach(role => container.appendChild(buildOption(role, false)));
+            uniqueLegacy.forEach(role => container.appendChild(buildOption(role, true)));
         }
 
         function updateNavBadge() {
@@ -1995,7 +2026,8 @@
                 volName: isVolunteer ? document.getElementById("volName").value.trim() : "",
                 volDays: isVolunteer ? Array.from(document.querySelectorAll('input[name="volDays"]:checked')).map(el => el.value) : [],
                 volMoments: isVolunteer ? Array.from(document.querySelectorAll('input[name="volMoments"]:checked')).map(el => el.value) : [],
-                volRole: isVolunteer ? document.getElementById("volRole").value.trim() : "",
+                volRoles: isVolunteer ? getCheckedVolunteerRoles("volRoles") : [],
+                volRole: isVolunteer ? getCheckedVolunteerRoles("volRoles").join(", ") : "",
                 bbqChildren,
                 bbqAdults,
                 paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
@@ -2031,6 +2063,7 @@
             toggleConditionalField("allergies");
             toggleConditionalField("medication");
             document.getElementById("volunteerDetails").classList.add("hidden");
+            renderVolunteerRoleCheckboxes("volRolesContainer", "volRoles", [], false);
             document.getElementById("parentPhoneError").classList.add("hidden");
             document.getElementById("emergencyPhoneError").classList.add("hidden");
             updateTotal();
@@ -2155,7 +2188,7 @@
                     '<p><strong>Verdere info:</strong> ' + escapeHtml(r.extraInfo || "-") + '</p>' +
                     '<p><strong>Blijven slapen:</strong> ' + (r.sleepover === "ja" ? "Ja" : "Nee") + '</p>' +
                     '<p><strong>BBQ:</strong> ' + (r.bbqChildren || 0) + ' kind(eren), ' + (r.bbqAdults || 0) + ' volwassene(n)</p>' +
-                    '<p><strong>Vrijwilliger:</strong> ' + (r.isVolunteer ? ("Ja (" + escapeHtml(r.volName || "-") + " | " + escapeHtml((r.volDays || []).join(", ")) + " | " + escapeHtml((r.volMoments || []).join(", ")) + " | " + escapeHtml(r.volRole || "-") + ")") : "Nee") + '</p>' +
+                    '<p><strong>Vrijwilliger:</strong> ' + (r.isVolunteer ? ("Ja (" + escapeHtml(r.volName || "-") + " | " + escapeHtml((r.volDays || []).join(", ")) + " | " + escapeHtml((r.volMoments || []).join(", ")) + " | " + escapeHtml(parseVolunteerRoles(r).join(", ") || "-") + ")") : "Nee") + '</p>' +
                 '</div>' +
                 '<div class="bg-slate-900 text-white p-4 rounded-2xl flex items-center justify-between">' +
                     '<span>Betaald via <strong>' + escapeHtml(r.paymentMethod) + '</strong></span>' +
@@ -2201,7 +2234,7 @@
             document.querySelectorAll('input[name="editVolDays"]').forEach(cb => cb.checked = (r.volDays || []).includes(cb.value));
             document.querySelectorAll('input[name="editVolMoments"]').forEach(cb => cb.checked = (r.volMoments || []).includes(cb.value));
             document.getElementById("editVolName").value = r.volName || "";
-            populateVolunteerRoleSelect("editVolRole", r.volRole || "");
+            renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", parseVolunteerRoles(r), true);
 
             document.getElementById("editBbqChildren").value = r.bbqChildren || 0;
             document.getElementById("editBbqAdults").value = r.bbqAdults || 0;
@@ -2306,7 +2339,8 @@
                 volName: isVolunteer ? document.getElementById("editVolName").value.trim() : "",
                 volDays: isVolunteer ? Array.from(document.querySelectorAll('input[name="editVolDays"]:checked')).map(el => el.value) : [],
                 volMoments: isVolunteer ? Array.from(document.querySelectorAll('input[name="editVolMoments"]:checked')).map(el => el.value) : [],
-                volRole: isVolunteer ? document.getElementById("editVolRole").value.trim() : "",
+                volRoles: isVolunteer ? getCheckedVolunteerRoles("editVolRoles") : [],
+                volRole: isVolunteer ? getCheckedVolunteerRoles("editVolRoles").join(", ") : "",
                 bbqChildren,
                 bbqAdults,
                 paymentMethod: document.querySelector('input[name="editPaymentMethod"]:checked').value,
@@ -2683,7 +2717,7 @@
                 csvCell(r.volName),
                 csvCell((r.volDays || []).join(", ")),
                 csvCell((r.volMoments || []).join(", ")),
-                csvCell(r.volRole),
+                csvCell(parseVolunteerRoles(r).join(", ")),
                 csvCell(r.bbqChildren || 0),
                 csvCell(r.bbqAdults || 0),
                 csvCell(String(r.bbqCost || 0).replace(".", ",")),
