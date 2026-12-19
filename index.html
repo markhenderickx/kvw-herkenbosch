@@ -1482,7 +1482,7 @@
             if (!birthDateStr) return 0;
             const birth = new Date(birthDateStr);
             if (isNaN(birth.getTime())) return 0;
-            const ref = new Date("2026-08-17");
+            const ref = new Date();
             let age = ref.getFullYear() - birth.getFullYear();
             const m = ref.getMonth() - birth.getMonth();
             if (m < 0 || (m === 0 && ref.getDate() < birth.getDate())) {
