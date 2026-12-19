@@ -551,12 +551,21 @@
                             <div id="volRolesContainer" class="flex flex-wrap gap-2"></div>
                         </div>
 
-                        <div class="max-w-md">
-                            <label for="volName" class="block text-sm font-semibold text-slate-700 mb-1.5">Naam vrijwilliger <span class="text-rose-500">*</span></label>
-                            <input type="text" id="volName" placeholder="bijv. Marieke Jansen"
-                                oninput="clearVolNameError('volName', 'volNameError')"
-                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
-                            <p id="volNameError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="volName" class="block text-sm font-semibold text-slate-700 mb-1.5">Naam vrijwilliger <span class="text-rose-500">*</span></label>
+                                <input type="text" id="volName" placeholder="bijv. Marieke Jansen"
+                                    oninput="clearVolNameError('volName', 'volNameError')"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                <p id="volNameError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                            </div>
+                            <div>
+                                <label for="volPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">Telefoonnummer vrijwilliger <span class="text-rose-500">*</span></label>
+                                <input type="tel" id="volPhone" placeholder="0612345678 (exact 10 cijfers)"
+                                    oninput="validatePhoneLive('volPhone', 'volPhoneError')"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                <p id="volPhoneError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1125,10 +1134,17 @@
                             <p class="text-xs font-semibold text-slate-700 mb-1.5">Waar meehelpen? <span class="font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
                             <div id="editVolRolesContainer" class="flex flex-wrap gap-2 text-xs"></div>
                         </div>
-                        <div class="max-w-sm">
-                            <label for="editVolName" class="block text-xs font-semibold text-slate-700 mb-1">Naam vrijwilliger <span class="text-rose-500">*</span></label>
-                            <input type="text" id="editVolName" oninput="clearVolNameError('editVolName', 'editVolNameError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
-                            <p id="editVolNameError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="editVolName" class="block text-xs font-semibold text-slate-700 mb-1">Naam vrijwilliger <span class="text-rose-500">*</span></label>
+                                <input type="text" id="editVolName" oninput="clearVolNameError('editVolName', 'editVolNameError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                                <p id="editVolNameError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                            </div>
+                            <div>
+                                <label for="editVolPhone" class="block text-xs font-semibold text-slate-700 mb-1">Telefoonnummer vrijwilliger (10 cijfers) <span class="text-rose-500">*</span></label>
+                                <input type="tel" id="editVolPhone" placeholder="0612345678" oninput="validatePhoneLive('editVolPhone', 'editVolPhoneError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                                <p id="editVolPhoneError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1408,21 +1424,21 @@
         };
 
         const SAMPLE_REGISTRATIONS = [
-            { childName: "Daan Jansen", birthDate: "2016-04-12", address: "Dorpsstraat 14, 6075 AM Herkenbosch", parentPhone: "0612345601", emergencyName: "Oma Annie", emergencyPhone: "0687654301", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Bram Peeters", friend2: "Lucas Vermeer", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Marieke Jansen", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag"], volSchedule: { Maandag: ["Hele dag"], Woensdag: ["Hele dag"] }, volRole: "Groepsleiding", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
-            { childName: "Bram Peeters", birthDate: "2016-09-02", address: "Kerkstraat 5, 6075 AB Herkenbosch", parentPhone: "0612345602", emergencyName: "Jan Peeters", emergencyPhone: "0687654302", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Cash", kvwCost: 50, bbqCost: 0, totalCost: 50 },
-            { childName: "Lucas Vermeer", birthDate: "2015-11-20", address: "Molenweg 19, 6075 CE Herkenbosch", parentPhone: "0612345603", emergencyName: "Marie Vermeer", emergencyPhone: "0687654303", hasAllergies: "Ja", allergiesDetail: "Hooikoorts", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "Bram Peeters", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Pieter Vermeer", volDays: ["Dinsdag"], volMoments: ["Middag"], volSchedule: { Dinsdag: ["Middag"] }, volRole: "Spelbegeleiding", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
-            { childName: "Lisa de Vries", birthDate: "2019-09-23", address: "Roermondsestraat 8, 6075 AA Herkenbosch", parentPhone: "0612345604", emergencyName: "Mark de Vries", emergencyPhone: "0687654304", hasAllergies: "Ja", allergiesDetail: "Pinda's", hasMedication: "Nee", medicationDetail: "", friend1: "Fenna Bakker", friend2: "Saar Smit", extraInfo: "Heeft EpiPen bij zich", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 2, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 45, totalCost: 85 },
-            { childName: "Fenna Bakker", birthDate: "2019-03-14", address: "Beekstraat 22, 6075 BD Herkenbosch", parentPhone: "0612345605", emergencyName: "Petra Bakker", emergencyPhone: "0687654305", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Sanne Bakker", volDays: ["Maandag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"] }, volRole: "Knutselplein", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
-            { childName: "Saar Smit", birthDate: "2020-01-11", address: "Kasteellaan 7, 6075 EN Herkenbosch", parentPhone: "0612345606", emergencyName: "Tom Smit", emergencyPhone: "0687654306", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "Fenna Bakker", extraInfo: "", shirtSize: "116", sleepover: "nee", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 40, bbqCost: 0, totalCost: 40 },
-            { childName: "Noah Hendrix", birthDate: "2015-01-30", address: "Kasteellaan 21, 6075 EN Herkenbosch", parentPhone: "0612345607", emergencyName: "Tante Petra", emergencyPhone: "0687654307", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Ja", medicationDetail: "Pufje bij benauwdheid", friend1: "Sem Willems", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Bas Hendrix", volDays: ["Dinsdag"], volMoments: ["Ochtend", "Middag"], volSchedule: { Dinsdag: ["Ochtend", "Middag"] }, volRole: "Knutselplein", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 50, bbqCost: 0, totalCost: 50 },
-            { childName: "Sem Willems", birthDate: "2015-07-19", address: "Stationsweg 12, 6075 CA Herkenbosch", parentPhone: "0612345608", emergencyName: "Karin Willems", emergencyPhone: "0687654308", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Noah Hendrix", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 50, bbqCost: 35, totalCost: 85 },
-            { childName: "Evi Mulder", birthDate: "2018-05-16", address: "Beatrixstraat 9, 6075 BH Herkenbosch", parentPhone: "0612345610", emergencyName: "Anouk Mulder", emergencyPhone: "0687654310", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Tess Koning", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Anouk Mulder", volDays: ["Woensdag"], volMoments: ["Avond"], volSchedule: { Woensdag: ["Avond"] }, volRole: "BBQ helpen", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
-            { childName: "Tess Koning", birthDate: "2018-08-29", address: "Hoofdstraat 44, 6075 AA Herkenbosch", parentPhone: "0612345611", emergencyName: "Rob Koning", emergencyPhone: "0687654311", hasAllergies: "Ja", allergiesDetail: "Lactose", hasMedication: "Nee", medicationDetail: "", friend1: "Evi Mulder", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Cash", kvwCost: 40, bbqCost: 22.5, totalCost: 62.5 },
-            { childName: "Milan Vos", birthDate: "2017-02-05", address: "Meinweg 3, 6075 NA Herkenbosch", parentPhone: "0612345612", emergencyName: "Erik Vos", emergencyPhone: "0687654312", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Finn Meijer", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
-            { childName: "Finn Meijer", birthDate: "2017-06-18", address: "Schaapsweg 16, 6075 CM Herkenbosch", parentPhone: "0612345613", emergencyName: "Linda Meijer", emergencyPhone: "0687654313", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Milan Vos", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Linda Meijer", volDays: ["Maandag", "Dinsdag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"], Dinsdag: ["Ochtend"] }, volRole: "Limonade & fruit", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
-            { childName: "Sophie Peters", birthDate: "2016-12-03", address: "Europalaan 25, 6075 BK Herkenbosch", parentPhone: "0612345614", emergencyName: "Opa Henk", emergencyPhone: "0687654314", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lotte Kuipers", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Cash", kvwCost: 50, bbqCost: 0, totalCost: 50 },
-            { childName: "Lotte Kuipers", birthDate: "2016-10-27", address: "Veldstraat 11, 6075 BE Herkenbosch", parentPhone: "0612345615", emergencyName: "Jeroen Kuipers", emergencyPhone: "0687654315", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Sophie Peters", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 2, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 45, totalCost: 95 },
-            { childName: "Mees Brouwer", birthDate: "2019-07-08", address: "Bosstraat 4, 6075 CB Herkenbosch", parentPhone: "0612345616", emergencyName: "Ingrid Brouwer", emergencyPhone: "0687654316", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "", friend2: "", extraInfo: "Eerste keer KVW!", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 35, totalCost: 75 }
+            { childName: "Daan Jansen", birthDate: "2016-04-12", address: "Dorpsstraat 14, 6075 AM Herkenbosch", parentPhone: "0612345601", emergencyName: "Oma Annie", emergencyPhone: "0687654301", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Bram Peeters", friend2: "Lucas Vermeer", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Marieke Jansen", volPhone: "0612345601", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag"], volSchedule: { Maandag: ["Hele dag"], Woensdag: ["Hele dag"] }, volRole: "Groepsleiding", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
+            { childName: "Bram Peeters", birthDate: "2016-09-02", address: "Kerkstraat 5, 6075 AB Herkenbosch", parentPhone: "0612345602", emergencyName: "Jan Peeters", emergencyPhone: "0687654302", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Cash", kvwCost: 50, bbqCost: 0, totalCost: 50 },
+            { childName: "Lucas Vermeer", birthDate: "2015-11-20", address: "Molenweg 19, 6075 CE Herkenbosch", parentPhone: "0612345603", emergencyName: "Marie Vermeer", emergencyPhone: "0687654303", hasAllergies: "Ja", allergiesDetail: "Hooikoorts", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "Bram Peeters", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Pieter Vermeer", volPhone: "0612345603", volDays: ["Dinsdag"], volMoments: ["Middag"], volSchedule: { Dinsdag: ["Middag"] }, volRole: "Spelbegeleiding", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
+            { childName: "Lisa de Vries", birthDate: "2019-09-23", address: "Roermondsestraat 8, 6075 AA Herkenbosch", parentPhone: "0612345604", emergencyName: "Mark de Vries", emergencyPhone: "0687654304", hasAllergies: "Ja", allergiesDetail: "Pinda's", hasMedication: "Nee", medicationDetail: "", friend1: "Fenna Bakker", friend2: "Saar Smit", extraInfo: "Heeft EpiPen bij zich", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 2, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 45, totalCost: 85 },
+            { childName: "Fenna Bakker", birthDate: "2019-03-14", address: "Beekstraat 22, 6075 BD Herkenbosch", parentPhone: "0612345605", emergencyName: "Petra Bakker", emergencyPhone: "0687654305", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Sanne Bakker", volPhone: "0612345605", volDays: ["Maandag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"] }, volRole: "Knutselplein", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
+            { childName: "Saar Smit", birthDate: "2020-01-11", address: "Kasteellaan 7, 6075 EN Herkenbosch", parentPhone: "0612345606", emergencyName: "Tom Smit", emergencyPhone: "0687654306", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "Fenna Bakker", extraInfo: "", shirtSize: "116", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 40, bbqCost: 0, totalCost: 40 },
+            { childName: "Noah Hendrix", birthDate: "2015-01-30", address: "Kasteellaan 21, 6075 EN Herkenbosch", parentPhone: "0612345607", emergencyName: "Tante Petra", emergencyPhone: "0687654307", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Ja", medicationDetail: "Pufje bij benauwdheid", friend1: "Sem Willems", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Bas Hendrix", volPhone: "0612345607", volDays: ["Dinsdag"], volMoments: ["Ochtend", "Middag"], volSchedule: { Dinsdag: ["Ochtend", "Middag"] }, volRole: "Knutselplein", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 50, bbqCost: 0, totalCost: 50 },
+            { childName: "Sem Willems", birthDate: "2015-07-19", address: "Stationsweg 12, 6075 CA Herkenbosch", parentPhone: "0612345608", emergencyName: "Karin Willems", emergencyPhone: "0687654308", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Noah Hendrix", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 50, bbqCost: 35, totalCost: 85 },
+            { childName: "Evi Mulder", birthDate: "2018-05-16", address: "Beatrixstraat 9, 6075 BH Herkenbosch", parentPhone: "0612345610", emergencyName: "Anouk Mulder", emergencyPhone: "0687654310", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Tess Koning", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Anouk Mulder", volPhone: "0612345610", volDays: ["Woensdag"], volMoments: ["Avond"], volSchedule: { Woensdag: ["Avond"] }, volRole: "BBQ helpen", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
+            { childName: "Tess Koning", birthDate: "2018-08-29", address: "Hoofdstraat 44, 6075 AA Herkenbosch", parentPhone: "0612345611", emergencyName: "Rob Koning", emergencyPhone: "0687654311", hasAllergies: "Ja", allergiesDetail: "Lactose", hasMedication: "Nee", medicationDetail: "", friend1: "Evi Mulder", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Cash", kvwCost: 40, bbqCost: 22.5, totalCost: 62.5 },
+            { childName: "Milan Vos", birthDate: "2017-02-05", address: "Meinweg 3, 6075 NA Herkenbosch", parentPhone: "0612345612", emergencyName: "Erik Vos", emergencyPhone: "0687654312", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Finn Meijer", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
+            { childName: "Finn Meijer", birthDate: "2017-06-18", address: "Schaapsweg 16, 6075 CM Herkenbosch", parentPhone: "0612345613", emergencyName: "Linda Meijer", emergencyPhone: "0687654313", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Milan Vos", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Linda Meijer", volPhone: "0612345613", volDays: ["Maandag", "Dinsdag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"], Dinsdag: ["Ochtend"] }, volRole: "Limonade & fruit", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
+            { childName: "Sophie Peters", birthDate: "2016-12-03", address: "Europalaan 25, 6075 BK Herkenbosch", parentPhone: "0612345614", emergencyName: "Opa Henk", emergencyPhone: "0687654314", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lotte Kuipers", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Cash", kvwCost: 50, bbqCost: 0, totalCost: 50 },
+            { childName: "Lotte Kuipers", birthDate: "2016-10-27", address: "Veldstraat 11, 6075 BE Herkenbosch", parentPhone: "0612345615", emergencyName: "Jeroen Kuipers", emergencyPhone: "0687654315", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Sophie Peters", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 2, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 45, totalCost: 95 },
+            { childName: "Mees Brouwer", birthDate: "2019-07-08", address: "Bosstraat 4, 6075 CB Herkenbosch", parentPhone: "0612345616", emergencyName: "Ingrid Brouwer", emergencyPhone: "0687654316", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "", friend2: "", extraInfo: "Eerste keer KVW!", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 35, totalCost: 75 }
         ];
 
         // Applicatiestatus
@@ -2057,8 +2073,13 @@
             const checked = document.getElementById("isVolunteer").checked;
             document.getElementById("volunteerDetails").classList.toggle("hidden", !checked);
             document.getElementById("volName").required = checked;
-            if (!checked) clearVolNameError("volName", "volNameError");
-            else updateVolunteerDayMoments("vol");
+            document.getElementById("volPhone").required = checked;
+            if (!checked) {
+                clearVolNameError("volName", "volNameError");
+                clearVolNameError("volPhone", "volPhoneError");
+            } else {
+                updateVolunteerDayMoments("vol");
+            }
         }
 
         function adjustCount(inputId, delta) {
@@ -2107,6 +2128,7 @@
             const extraInfo = document.getElementById("extraInfo").value.trim();
             const isVolunteer = document.getElementById("isVolunteer").checked;
             const volName = isVolunteer ? document.getElementById("volName").value.trim() : "";
+            const volPhoneRaw = isVolunteer ? document.getElementById("volPhone").value.trim() : "";
 
             const errors = [];
             if (!childName) errors.push("Voornaam en achternaam");
@@ -2126,6 +2148,18 @@
                 vErr.classList.remove("hidden");
             } else {
                 clearVolNameError("volName", "volNameError");
+            }
+            if (isVolunteer && !isValidDutchPhone(volPhoneRaw)) {
+                errors.push("Telefoonnummer vrijwilliger (exact 10 cijfers, verplicht wanneer je meehelpt)");
+                document.getElementById("volPhone").classList.add("border-rose-500");
+                const vpErr = document.getElementById("volPhoneError");
+                const cleanedVp = cleanPhone(volPhoneRaw);
+                vpErr.textContent = cleanedVp
+                    ? "Vul exact 10 cijfers in (nu " + cleanedVp.length + " tekens)."
+                    : "Vul het telefoonnummer van de vrijwilliger in (exact 10 cijfers).";
+                vpErr.classList.remove("hidden");
+            } else {
+                clearVolNameError("volPhone", "volPhoneError");
             }
 
             if (errors.length > 0) {
@@ -2164,6 +2198,7 @@
                 sleepover,
                 isVolunteer,
                 volName,
+                volPhone: isVolunteer ? cleanPhone(volPhoneRaw) : "",
                 volDays: volData.volDays,
                 volMoments: volData.volMoments,
                 volSchedule: volData.volSchedule,
@@ -2205,7 +2240,9 @@
             toggleConditionalField("medication");
             document.getElementById("volunteerDetails").classList.add("hidden");
             document.getElementById("volName").required = false;
+            document.getElementById("volPhone").required = false;
             clearVolNameError("volName", "volNameError");
+            clearVolNameError("volPhone", "volPhoneError");
             updateVolunteerDayMoments("vol");
             renderVolunteerRoleCheckboxes("volRolesContainer", "volRoles", [], false);
             document.getElementById("parentPhoneError").classList.add("hidden");
@@ -2258,7 +2295,7 @@
             const fBbq = document.getElementById("filterBbqOnly").checked;
 
             const filtered = registrations.filter(r => {
-                const hay = (r.childName + " " + r.address + " " + r.parentPhone + " " + r.friend1 + " " + r.friend2).toLowerCase();
+                const hay = (r.childName + " " + r.address + " " + r.parentPhone + " " + r.friend1 + " " + r.friend2 + " " + (r.volName || "") + " " + (r.volPhone || "")).toLowerCase();
                 if (q && !hay.includes(q)) return false;
                 if (fSleep !== "all" && r.sleepover !== fSleep) return false;
                 if (fPay !== "all" && r.paymentMethod !== fPay) return false;
@@ -2332,7 +2369,7 @@
                     '<p><strong>Verdere info:</strong> ' + escapeHtml(r.extraInfo || "-") + '</p>' +
                     '<p><strong>Blijven slapen:</strong> ' + (r.sleepover === "ja" ? "Ja" : "Nee") + '</p>' +
                     '<p><strong>BBQ:</strong> ' + (r.bbqChildren || 0) + ' kind(eren), ' + (r.bbqAdults || 0) + ' volwassene(n)</p>' +
-                    '<p><strong>Vrijwilliger:</strong> ' + (r.isVolunteer ? ("Ja &mdash; " + escapeHtml(r.volName || "-") + '<br><span class="text-xs text-slate-600"><strong>Dagen &amp; momenten:</strong> ' + escapeHtml(formatVolunteerSchedule(r) || "-") + '</span><br><span class="text-xs text-slate-600"><strong>Hulp bij:</strong> ' + escapeHtml(parseVolunteerRoles(r).join(", ") || "-") + '</span>') : "Nee") + '</p>' +
+                    '<p><strong>Vrijwilliger:</strong> ' + (r.isVolunteer ? ("Ja &mdash; " + escapeHtml(r.volName || "-") + ' (' + escapeHtml(r.volPhone || "geen telefoonnummer") + ')<br><span class="text-xs text-slate-600"><strong>Dagen &amp; momenten:</strong> ' + escapeHtml(formatVolunteerSchedule(r) || "-") + '</span><br><span class="text-xs text-slate-600"><strong>Hulp bij:</strong> ' + escapeHtml(parseVolunteerRoles(r).join(", ") || "-") + '</span>') : "Nee") + '</p>' +
                 '</div>' +
                 '<div class="bg-slate-900 text-white p-4 rounded-2xl flex items-center justify-between">' +
                     '<span>Betaald via <strong>' + escapeHtml(r.paymentMethod) + '</strong></span>' +
@@ -2387,7 +2424,9 @@
             toggleEditVolunteerSection();
             updateVolunteerDayMoments("editVol");
             document.getElementById("editVolName").value = r.volName || "";
+            document.getElementById("editVolPhone").value = r.volPhone || "";
             clearVolNameError("editVolName", "editVolNameError");
+            clearVolNameError("editVolPhone", "editVolPhoneError");
             renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", parseVolunteerRoles(r), true);
 
             document.getElementById("editBbqChildren").value = r.bbqChildren || 0;
@@ -2417,8 +2456,13 @@
             const checked = document.getElementById("editIsVolunteer").checked;
             document.getElementById("editVolunteerDetails").classList.toggle("hidden", !checked);
             document.getElementById("editVolName").required = checked;
-            if (!checked) clearVolNameError("editVolName", "editVolNameError");
-            else updateVolunteerDayMoments("editVol");
+            document.getElementById("editVolPhone").required = checked;
+            if (!checked) {
+                clearVolNameError("editVolName", "editVolNameError");
+                clearVolNameError("editVolPhone", "editVolPhoneError");
+            } else {
+                updateVolunteerDayMoments("editVol");
+            }
         }
 
         function updateEditTotal() {
@@ -2453,6 +2497,7 @@
             const medicationDetail = document.getElementById("editMedicationDetail").value.trim();
             const isVolunteer = document.getElementById("editIsVolunteer").checked;
             const editVolName = isVolunteer ? document.getElementById("editVolName").value.trim() : "";
+            const editVolPhoneRaw = isVolunteer ? document.getElementById("editVolPhone").value.trim() : "";
 
             const errors = [];
             if (!childName) errors.push("Voornaam en achternaam");
@@ -2471,6 +2516,18 @@
                 evErr.classList.remove("hidden");
             } else {
                 clearVolNameError("editVolName", "editVolNameError");
+            }
+            if (isVolunteer && !isValidDutchPhone(editVolPhoneRaw)) {
+                errors.push("Telefoonnummer vrijwilliger (exact 10 cijfers, verplicht wanneer je meehelpt)");
+                document.getElementById("editVolPhone").classList.add("border-rose-500");
+                const evpErr = document.getElementById("editVolPhoneError");
+                const cleanedEvp = cleanPhone(editVolPhoneRaw);
+                evpErr.textContent = cleanedEvp
+                    ? "Vul exact 10 cijfers in (nu " + cleanedEvp.length + " tekens)."
+                    : "Vul het telefoonnummer van de vrijwilliger in (exact 10 cijfers).";
+                evpErr.classList.remove("hidden");
+            } else {
+                clearVolNameError("editVolPhone", "editVolPhoneError");
             }
 
             if (errors.length > 0) {
@@ -2505,6 +2562,7 @@
                 sleepover,
                 isVolunteer,
                 volName: editVolName,
+                volPhone: isVolunteer ? cleanPhone(editVolPhoneRaw) : "",
                 volDays: editVolData.volDays,
                 volMoments: editVolData.volMoments,
                 volSchedule: editVolData.volSchedule,
@@ -2860,7 +2918,7 @@
                 "Allergieën (Ja/Nee)", "Allergieën toelichting", "Medicatie (Ja/Nee)", "Medicatie toelichting",
                 "Maat T-shirt", "Vriendje 1", "Vriendje 2", "Noodcontact naam", "Noodcontact telefoon",
                 "Verdere informatie", "Blijft slapen", "KVW bedrag",
-                "Vrijwilliger", "Vrijwilliger naam", "Vrijwilliger dagen", "Vrijwilliger Maandag", "Vrijwilliger Dinsdag", "Vrijwilliger Woensdag", "Vrijwilliger hulp",
+                "Vrijwilliger", "Vrijwilliger naam", "Vrijwilliger telefoon", "Vrijwilliger dagen", "Vrijwilliger Maandag", "Vrijwilliger Dinsdag", "Vrijwilliger Woensdag", "Vrijwilliger hulp",
                 "BBQ kinderen", "BBQ volwassenen", "BBQ bedrag", "Totaalbedrag", "Betaalwijze", "Aanmelddatum"
             ];
 
@@ -2891,6 +2949,7 @@
                 csvCell(String(r.kvwCost || 0).replace(".", ",")),
                 csvCell(r.isVolunteer ? "Ja" : "Nee"),
                 csvCell(r.volName),
+                excelPhoneCell(r.volPhone),
                 csvCell(Object.keys(parseVolunteerSchedule(r)).join(", ")),
                 csvDayCell(r, "Maandag"),
                 csvDayCell(r, "Dinsdag"),
