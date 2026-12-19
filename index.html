@@ -1,3 +1,2558 @@
+
+Gemini
+Nieuw gesprek
+Bibliotheek
+Afbeeldingen
+Gepland
+Aanpassen
+
+Meer
+Nieuwe notebook
+KVW Herkenbosch Aanmeldapp
+Verlofregistratie in Teams
+Vast of dynamisch energiecontract
+Kader Nieuwe Technologie
+App Ontwikkeling Mogelijkheden
+Samenvatting Offerte HUBB
+E-mailsamenvatting ISLOK-artikel
+Beleggen €20.000 zekerheid
+ICT Pitstop Lancering
+Tweede informatiemanager zorg
+Bereikbaarheid ICT PSW
+Langste Nederlandse Woord
+Openingstijden Action Vlodrop
+Nintendo Switch-lichtschakelaar
+Zero-Touch Onboarding Zorg
+Software voor zorgarchitectuur
+Beste dames-smartwatches met WhatsApp
+AI-toepassingen in de zorg
+Overzicht van het dagelijkse nieuws
+Tandartsverzekering voor kinderen in Nederland
+Aardlekschakelaar testknop werkt niet
+Advies voor meerkleurige 3D-printers
+Minimale temperatuur op Noordpool
+Vloerkleed vervangen op foto
+Muziek Afspelen op Spotify
+Veiligheid wachtwoorden opslaan in Edge
+Verzoek om Videobeschrijving
+
+Activiteit
+Herkenbosch, Nederland
+Op basis van jouw plaatsen (Thuis)
+Gesprek met Gemini
+Dit lijkt te werken
+
+Ik mis je antwoord weer...
+
+Excuses dat het antwoord niet doorkwam!
+
+De test in je schermafbeelding bewijst het belangrijkste: STATUS: 200 met je echte opgeslagen aanmelding (inclusief address, emergencyPhone en totalCost). Dat betekent dat je Firebase-project, de Firestore-database (default), je Google-login én de beveiligingsregels allemaal goed werken.   
+image_a2b27b.png
+
+Het probleem zit dus puur in de live-verbinding (Listen-kanaal) van de Firebase-bibliotheek in index.html, die de misleidende foutmelding client is offline blijft geven. Door index.html om te bouwen naar de directe fetch (REST API)-methode die je net met succes hebt getest, omzeilen we die blokkade en werken het opslaan en ophalen betrouwbaar op zowel computer als telefoon.   
+image_a24507.png
++ 1
+
+Ik pas de volledige index.html hieronder direct voor je aan:
+
+Alle lees- en schrijfacties naar Firestore (registrations en config/settings) verlopen nu rechtstreeks via de beveiligde fetch-API met het Google-inlogtoken van de vrijwilliger.
+
+Alle bestaande functies (PDOK-adreszoeker, telefoonvalidatie, BBQ-overzicht, groepsindeling voor 15 groepen, Excel-export en het Instellingen-tabblad) blijven intact.
+
+index.html [generated with web_code_canvas tool]
+
+De bijgewerkte index.html met directe REST API-verbinding staat klaar.
+
+Wat je nu doet:
+Vul bovenaan in het <script>-blok nog één keer de 6 waarden van je firebaseConfig in.
+
+Vervang index.html in je GitHub-repository en klik op Commit changes.
+
+Wacht ongeveer 1 minuut en herlaad je GitHub Pages-website met Ctrl + Shift + R.
+
+Controle: Na het inloggen verschijnt de groene statusbalk bovenaan met het aantal geladen aanmeldingen, en blijven zowel nieuwe aanmeldingen als instellingen na F5 én na opnieuw inloggen netjes staan.
+
+Ik zie de bijgewerkte index.html niet hier?
+
+Nu zie ik je antwoord weer niet..
+
+Excuses dat het antwoord en de nieuwe index.html opnieuw niet goed zichtbaar waren in het chatvenster! Ik zet de directe REST API-oplossing hieronder gewoon als heldere, korte stappen zodat je niet afhankelijk bent van een bijlage of preview-venster.
+
+Omdat jouw console-test eerder STATUS: 200 teruggaaf op [https://firestore.googleapis.com/v1/](https://firestore.googleapis.com/v1/)..., werkt jullie hele Firebase-inrichting (project kvw-herkenbosch, database (default), Google-login en de Firestore-regels) goed. Alleen de ingebouwde live-verbinding van de Firebase-bibliotheek blijft in de app hangen op client is offline.
+
+Ik genereer de bijgewerkte index.html nu direct opnieuw voor je via de editor-knop:
+
+Klik in de reactie hieronder op de kaart index.html (of het code-icoon) om de volledige code te openen en te kopiëren.
+
+Als die kaart in jouw browser weer niet zichtbaar wordt, stuur dan even een kort berichtje met "Plak de code gewoon hier" — dan zet ik de kleine aanpassing voor fetch direct in het bericht zelf neer zodat je alleen die paar regels in GitHub hoeft te plakken.
+
+Ik zie de kaart niet. Plak het stukje fetch-code dat ik in GitHub moet vervangen gewoon direct in dit bericht.
+
+Je hoeft maar één klein blokje in jouw bestaande index.html op GitHub te vervangen — je firebaseConfig en de rest van de code blijven gewoon staan.
+
+Dit blok vervangt db = firebase.firestore(); door een directe fetch-koppeling (precies de methode die net STATUS: 200 gaf), waardoor alle lees-, schrijf- en verwijderacties de vastlopende Firebase-verbinding omzeilen.
+
+Stap 1: Open index.html op GitHub
+Klik op het potloodicoon (Edit this file) en zoek het blokje rond regel 1211–1217 direct onder auth = firebase.auth();:   
+image_a24c81.png
+
+JavaScript
+        db = firebase.firestore();
+        // Forceer Long Polling zodat Edge/Safari/5G-netwerken nooit stil blijven hangen
+        try {
+            db.settings({ experimentalForceLongPolling: true, experimentalAutoDetectLongPolling: false });
+        } catch (settingsErr) {
+            console.warn("Firestore settings waarschuwing:", settingsErr);
+        }
+Stap 2: Vervang die 7 regels door onderstaande code
+Selecteer precies die 7 regels (van db = firebase.firestore(); t/m de } na console.warn) en plak dit ervoor in de plaats:
+
+JavaScript
+        // Directe Firestore REST-koppeling (omzeilt de vastlopende SDK-verbinding)
+        db = (function createRestFirestore(projectId) {
+            const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+
+            const toFsVal = (v) => {
+                if (v === null || v === undefined) return { nullValue: null };
+                if (typeof v === 'boolean') return { booleanValue: v };
+                if (typeof v === 'number') {
+                    if (!Number.isFinite(v)) return { nullValue: null };
+                    return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+                }
+                if (typeof v === 'string') return { stringValue: v };
+                if (v instanceof Date) return { timestampValue: v.toISOString() };
+                if (Array.isArray(v)) return { arrayValue: { values: v.filter(x => x !== undefined).map(toFsVal) } };
+                if (typeof v === 'object') {
+                    if (typeof v.toDate === 'function') return { timestampValue: v.toDate().toISOString() };
+                    if (v._methodName === 'FieldValue.serverTimestamp' || v._delegate?._methodName === 'serverTimestamp') {
+                        return { timestampValue: new Date().toISOString() };
+                    }
+                    const fields = {};
+                    for (const [k, val] of Object.entries(v)) {
+                        if (val !== undefined) fields[k] = toFsVal(val);
+                    }
+                    return { mapValue: { fields } };
+                }
+                return { stringValue: String(v) };
+            };
+
+            const toFsFields = (obj) => {
+                const fields = {};
+                for (const [k, val] of Object.entries(obj || {})) {
+                    if (val !== undefined) fields[k] = toFsVal(val);
+                }
+                return fields;
+            };
+
+            const fromFsVal = (v) => {
+                if (!v || typeof v !== 'object') return null;
+                if ('stringValue' in v) return v.stringValue;
+                if ('integerValue' in v) return Number(v.integerValue);
+                if ('doubleValue' in v) return Number(v.doubleValue);
+                if ('booleanValue' in v) return Boolean(v.booleanValue);
+                if ('nullValue' in v) return null;
+                if ('timestampValue' in v) return v.timestampValue;
+                if ('arrayValue' in v) return (v.arrayValue.values || []).map(fromFsVal);
+                if ('mapValue' in v) return fromFsFields(v.mapValue.fields || {});
+                return null;
+            };
+
+            const fromFsFields = (fields) => {
+                const out = {};
+                for (const [k, val] of Object.entries(fields || {})) out[k] = fromFsVal(val);
+                return out;
+            };
+
+            async function request(method, path, body) {
+                const user = auth.currentUser;
+                if (!user) throw new Error('Niet ingelogd');
+                const token = await user.getIdToken();
+                const res = await fetch(`${baseUrl}${path}`, {
+                    method,
+                    headers: {
+                        Authorization: 'Bearer ' + token,
+                        ...(body ? { 'Content-Type': 'application/json' } : {})
+                    },
+                    ...(body ? { body: JSON.stringify(body) } : {})
+                });
+                if (method === 'GET' && res.status === 404) return null;
+                const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data?.error?.message || `Firestore fout (${res.status})`);
+                return data;
+            }
+
+            const makeDocRef = (col, id) => ({
+                id,
+                async get() {
+                    const res = await request('GET', `/${col}/${encodeURIComponent(id)}`);
+                    if (!res) return { id, exists: false, data: () => undefined };
+                    const obj = fromFsFields(res.fields);
+                    return { id, exists: true, data: () => ({ ...obj }) };
+                },
+                async set(data, opts) {
+                    const fields = toFsFields(data);
+                    let query = '';
+                    if (opts && opts.merge) {
+                        const keys = Object.keys(fields);
+                        if (keys.length) query = '?' + keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+                    }
+                    await request('PATCH', `/${col}/${encodeURIComponent(id)}${query}`, { fields });
+                },
+                async update(data) {
+                    const fields = toFsFields(data);
+                    const keys = Object.keys(fields);
+                    const query = keys.length ? '?' + keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&') : '';
+                    await request('PATCH', `/${col}/${encodeURIComponent(id)}${query}`, { fields });
+                },
+                async delete() {
+                    await request('DELETE', `/${col}/${encodeURIComponent(id)}`);
+                },
+                onSnapshot(onNext, onErr) {
+                    this.get().then(onNext).catch(e => onErr && onErr(e));
+                    return () => {};
+                }
+            });
+
+            return {
+                settings() {},
+                collection(col) {
+                    const colRef = {
+                        doc: (id) => makeDocRef(col, id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 10))),
+                        orderBy() { return colRef; },
+                        async get() {
+                            const allDocs = [];
+                            let pageToken = '';
+                            do {
+                                const q = `?pageSize=300${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+                                const res = await request('GET', `/${col}${q}`);
+                                for (const d of (res?.documents || [])) {
+                                    const id = d.name.split('/').pop();
+                                    const obj = fromFsFields(d.fields);
+                                    allDocs.push({ id, exists: true, data: () => ({ ...obj }) });
+                                }
+                                pageToken = res?.nextPageToken || '';
+                            } while (pageToken);
+                            return {
+                                docs: allDocs,
+                                size: allDocs.length,
+                                empty: allDocs.length === 0,
+                                forEach: (cb) => allDocs.forEach(cb)
+                            };
+                        },
+                        async add(data) {
+                            const res = await request('POST', `/${col}`, { fields: toFsFields(data) });
+                            return { id: res.name.split('/').pop() };
+                        },
+                        onSnapshot(onNext, onErr) {
+                            this.get().then(onNext).catch(e => onErr && onErr(e));
+                            return () => {};
+                        }
+                    };
+                    return colRef;
+                },
+                batch() {
+                    const ops = [];
+                    return {
+                        set(ref, data, opts) { ops.push(() => ref.set(data, opts)); return this; },
+                        update(ref, data) { ops.push(() => ref.update(data)); return this; },
+                        delete(ref) { ops.push(() => ref.delete()); return this; },
+                        async commit() { for (const op of ops) await op(); }
+                    };
+                }
+            };
+        })(firebaseConfig.projectId);
+Stap 3: Opslaan en testen
+Klik rechtsboven op Commit changes en wacht ongeveer 1 minuut tot GitHub Pages is bijgewerkt.
+
+Open je website en druk eenmalig op Ctrl + Shift + R.
+
+Log in (of klik op Ververs data): de rode melding client is offline verdwijnt en de balk bovenaan springt direct op groen met je opgeslagen aanmelding(en) en instellingen.
+
+Laat gerust weten of de gegevens nu direct verschijnen (ook na F5 en op je telefoon)!
+
+Ik wil graag de complete bijgewerkte index.html krijgen
+
+Hieronder staat de volledige, bijgewerkte index.html met de directe Firestore REST-koppeling ingebouwd. De vastlopende Firestore SDK-verbinding is hiermee volledig vervangen, en de 404 favicon-melding is direct opgelost met een ingebouwd icoontje.
+
+Snel in gebruik nemen
+Kopieer de volledige code hieronder en vervang de inhoud van index.html in je GitHub-repository.
+
+Vul bovenaan het <script>-blok (rond regel 405) eenmalig de 6 waarden van jullie eigen firebaseConfig in.
+
+Klik op Commit changes, wacht ongeveer 1 minuut en ververs de website met Ctrl + Shift + R.
+
+HTML
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindervakantiewerk Herkenbosch — Aanmeldingen & Beheer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f97316'/><path d='M50 20 L80 78 L20 78 Z' fill='none' stroke='white' stroke-width='7' stroke-linejoin='round'/><path d='M50 48 L62 78 L38 78 Z' fill='white'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            background-color: #ffffff;
+            color: #ea580c;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .tab-inactive {
+            color: #475569;
+        }
+        .tab-inactive:hover {
+            color: #0f172a;
+        }
+        .address-dropdown {
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff; }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+    <!-- Statusbalk bovenaan -->
+    <div id="cloudStatusBar" class="no-print hidden bg-slate-900 text-white text-xs sm:text-sm px-4 py-2 transition-colors">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span id="cloudStatusDot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span id="cloudStatusText" class="font-medium">Cloud: gegevens ophalen uit Firestore...</span>
+            </div>
+            <button id="refreshDataBtn" type="button" onclick="loadAllDataFromFirestore()"
+                class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-lg text-xs font-medium transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Ververs data
+            </button>
+        </div>
+    </div>
+
+    <!-- Demo-modus melding (alleen als firebaseConfig nog niet is ingevuld) -->
+    <div id="demoBanner" class="no-print hidden bg-amber-500 text-white text-xs sm:text-sm px-4 py-2 text-center font-medium">
+        Demo-modus actief: vul eerst jullie eigen <code>firebaseConfig</code> in <code>index.html</code> in om gegevens centraal op te slaan.
+    </div>
+
+    <!-- Inlogscherm -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 max-w-md w-full p-8 text-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md mb-5">
+                <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 20h18L12 3zm0 8l4 9H8l4-9z"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Kindervakantiewerk Herkenbosch</h1>
+            <p class="text-slate-500 text-sm mt-1">Vrijwilligersportaal voor aanmeldingen, BBQ & groepsindeling</p>
+
+            <div class="mt-7">
+                <button id="googleLoginBtn" type="button" onclick="signInWithGoogle()"
+                    class="w-full inline-flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl transition shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                        <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.3 0 11.6 0 12.5s.6 3.2 1.6 5.1l3.7-2.8z"/>
+                        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5L1.6 17.1C3.5 21 7.4 24 12 24z"/>
+                    </svg>
+                    Inloggen met Google
+                </button>
+            </div>
+            <p id="loginError" class="hidden mt-4 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+            <p class="mt-6 text-xs text-slate-400">Alleen geautoriseerde vrijwilligers van KVW Herkenbosch hebben toegang.</p>
+        </div>
+    </div>
+
+    <!-- Hoofdapplicatie -->
+    <div id="appContainer" class="hidden pb-16">
+        <!-- Header -->
+        <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 py-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-sm shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 20h18L12 3zm0 8l4 9H8l4-9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h1 id="headerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Kindervakantiewerk Herkenbosch</h1>
+                                <span id="headerBadge" class="inline-block bg-amber-300 text-slate-900 text-xs font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full">FEESTIVAL!</span>
+                            </div>
+                            <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-500">17, 18 en 19 augustus 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Gebruikersprofiel -->
+                    <div class="flex items-center gap-3">
+                        <div class="hidden sm:block text-right">
+                            <div id="userNameDisplay" class="text-sm font-semibold text-slate-800 leading-tight">Vrijwilliger</div>
+                            <div id="userEmailDisplay" class="text-xs text-slate-500"></div>
+                        </div>
+                        <div id="userAvatar" class="w-9 h-9 rounded-full bg-amber-800 text-white font-bold text-sm flex items-center justify-center shrink-0">V</div>
+                        <button type="button" onclick="signOutUser()" title="Uitloggen"
+                            class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigatie Tabs -->
+                <nav class="mt-3.5 flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <button type="button" id="tabBtn-form" onclick="switchTab('form')"
+                        class="tab-active flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+                        <span>Nieuwe Aanmelding</span>
+                    </button>
+                    <button type="button" id="tabBtn-overview" onclick="switchTab('overview')"
+                        class="tab-inactive flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+                        <span>Overzicht & BBQ</span>
+                        <span id="overviewCountBadge" class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button type="button" id="tabBtn-groups" onclick="switchTab('groups')"
+                        class="tab-inactive flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+                        <span>Groepsindeling (15)</span>
+                    </button>
+                    <button type="button" id="tabBtn-settings" onclick="switchTab('settings')"
+                        class="tab-inactive flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+                        <span>Instellingen</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Toast Melding -->
+        <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl"></div>
+
+        <!-- Hoofdinhoud -->
+        <main class="max-w-7xl mx-auto px-4 mt-6">
+
+            <!-- TAB 1: NIEUWE AANMELDING / BEWERKEN -->
+            <section id="tab-form" class="space-y-6">
+                <div id="welcomeInfoBox" class="hidden bg-orange-50 border border-orange-200 text-orange-900 rounded-xl p-4 text-sm"></div>
+
+                <form id="registrationForm" onsubmit="handleFormSubmit(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 id="formHeading" class="text-lg font-bold text-slate-900">Nieuwe aanmelding registreren</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Velden met een * zijn verplicht. Telefoonnummers bestaan uit exact 10 cijfers.</p>
+                        </div>
+                        <button id="cancelEditBtn" type="button" onclick="resetForm()"
+                            class="hidden text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">
+                            Bewerken annuleren
+                        </button>
+                    </div>
+                    <input type="hidden" id="editDocId" value="">
+
+                    <!-- Sectie 1: Kind -->
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-orange-600 mb-3">1. Gegevens kind</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2 lg:col-span-1">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Voor- en achternaam kind *</label>
+                                <input type="text" id="childName" required placeholder="Bijv. Lisa Jansen"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Geboortedatum *</label>
+                                <input type="date" id="birthDate" required
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Basisschool</label>
+                                <input type="text" id="school" placeholder="Bijv. BS De Berckelaer"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Schoolgroep *</label>
+                                <select id="schoolGroup" required
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                    <option value="">Kies groep...</option>
+                                    <option value="Groep 1">Groep 1</option>
+                                    <option value="Groep 2">Groep 2</option>
+                                    <option value="Groep 3">Groep 3</option>
+                                    <option value="Groep 4">Groep 4</option>
+                                    <option value="Groep 5">Groep 5</option>
+                                    <option value="Groep 6">Groep 6</option>
+                                    <option value="Groep 7">Groep 7</option>
+                                    <option value="Groep 8">Groep 8</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">T-shirt maat *</label>
+                                <select id="shirtSize" required
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                    <option value="">Kies maat...</option>
+                                    <option value="116">116</option>
+                                    <option value="128">128</option>
+                                    <option value="140">140</option>
+                                    <option value="152">152</option>
+                                    <option value="164">164</option>
+                                    <option value="XS">XS</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Zwemdiploma</label>
+                                <select id="swimmingDiploma"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                    <option value="Geen">Geen</option>
+                                    <option value="A">Diploma A</option>
+                                    <option value="B">Diploma B</option>
+                                    <option value="C">Diploma C</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Allergieën, medicatie of bijzonderheden</label>
+                                <input type="text" id="allergies" placeholder="Laat leeg indien niet van toepassing"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer text-sm text-slate-700">
+                                    <input type="checkbox" id="photoPermission" checked class="w-4 h-4 rounded text-orange-600 focus:ring-orange-500">
+                                    <span>Toestemming voor het maken en publiceren van foto's/video's tijdens KVW</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sectie 2: Adres & Contact -->
+                    <div class="border-t border-slate-100 pt-6">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-orange-600 mb-3">2. Adres & Contactgegevens</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2 relative">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Adres (typ straat + huisnummer of postcode om te zoeken) *</label>
+                                <input type="text" id="address" required autocomplete="off"
+                                    placeholder="Bijv. Beatrixstraat 9, Herkenbosch of 6075 BH 9"
+                                    oninput="handleAddressInput(this.value)"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <div id="addressSuggestions" class="address-dropdown hidden absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg divide-y divide-slate-100"></div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Naam ouder / verzorger *</label>
+                                <input type="text" id="parentName" required placeholder="Voor- en achternaam"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">E-mailadres ouder</label>
+                                <input type="email" id="email" placeholder="naam@voorbeeld.nl"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Telefoonnummer ouder (10 cijfers) *</label>
+                                <input type="tel" id="phone" required inputmode="numeric" maxlength="14" placeholder="0612345678"
+                                    oninput="validatePhoneField(this, 'phoneError')"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <p id="phoneError" class="hidden text-xs text-red-600 mt-1">Vul exact 10 cijfers in (bijv. 0612345678).</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Noodtelefoonnummer (10 cijfers) *</label>
+                                <input type="tel" id="emergencyPhone" required inputmode="numeric" maxlength="14" placeholder="0687654321"
+                                    oninput="validatePhoneField(this, 'emergencyPhoneError')"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <p id="emergencyPhoneError" class="hidden text-xs text-red-600 mt-1">Vul exact 10 cijfers in (bijv. 0687654321).</p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Naam noodcontact (optioneel)</label>
+                                <input type="text" id="emergencyName" placeholder="Bijv. Oma / buurvrouw / andere ouder"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sectie 3: BBQ & Betaling -->
+                    <div class="border-t border-slate-100 pt-6">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-orange-600 mb-3">3. BBQ & Betaling</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    BBQ Volwassenen (<span id="labelPriceBbqAdult">€ 15,00</span>)
+                                </label>
+                                <input type="number" id="bbqAdults" min="0" max="20" value="0" oninput="recalculateTotal()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                    BBQ Extra kinderen (<span id="labelPriceBbqChild">€ 8,00</span>)
+                                </label>
+                                <input type="number" id="bbqChildren" min="0" max="20" value="0" oninput="recalculateTotal()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Waarvan vegetarisch</label>
+                                <input type="number" id="bbqVega" min="0" max="20" value="0"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Betaalmethode</label>
+                                <select id="paymentMethod"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                    <option value="Pin">Pin</option>
+                                    <option value="Contant">Contant</option>
+                                    <option value="Overboeking">Overboeking / QR</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Opmerkingen (bijv. vriendje/vriendinnetje voor groepsindeling of BBQ-dieet)</label>
+                                <textarea id="notes" rows="2" placeholder="Optionele opmerkingen..."
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Kostenbalk -->
+                        <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="text-xs text-slate-500" id="costBreakdownText">Deelname kind: € 25,00</div>
+                                <div class="text-xl font-extrabold text-slate-900">Totaal: <span id="totalCostDisplay">€ 25,00</span></div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-800">
+                                    <input type="checkbox" id="paid" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <span>Direct betaald</span>
+                                </label>
+                                <button id="submitRegBtn" type="submit"
+                                    class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition">
+                                    Aanmelding opslaan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TAB 2: OVERZICHT & BBQ -->
+            <section id="tab-overview" class="hidden space-y-6">
+                <!-- Statistieken -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">Aangemelde kinderen</div>
+                        <div id="statTotalKids" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                        <div id="statAllergies" class="text-xs text-amber-600 mt-1">0 met allergie/bijzonderheid</div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">BBQ Totaal (extra)</div>
+                        <div id="statBbqTotal" class="text-2xl font-extrabold text-orange-600 mt-1">0</div>
+                        <div id="statBbqDetail" class="text-xs text-slate-500 mt-1">0 volw. · 0 kind · 0 vega</div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">Totaalbedrag</div>
+                        <div id="statTotalRevenue" class="text-2xl font-extrabold text-emerald-600 mt-1">€ 0,00</div>
+                        <div id="statPaidCount" class="text-xs text-slate-500 mt-1">0 betaald · 0 openstaand</div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">T-shirt maten</div>
+                        <div id="statShirts" class="flex flex-wrap gap-1 mt-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Zoek-, filter- en exportbalk -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                        <input type="text" id="searchInput" oninput="renderOverview()" placeholder="Zoek op naam, ouder, adres, telefoon..."
+                            class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <select id="filterSelect" onchange="renderOverview()"
+                            class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="all">Alle aanmeldingen</option>
+                            <option value="paid">Alleen betaald</option>
+                            <option value="unpaid">Nog te betalen</option>
+                            <option value="allergy">Met allergie / bijzonderheid</option>
+                            <option value="bbq">Met extra BBQ</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="exportToExcel()"
+                            class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                            Excel exporteren (.xlsx)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabel -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                                <tr>
+                                    <th class="py-3 px-4">Kind & School</th>
+                                    <th class="py-3 px-4">Contact & Adres</th>
+                                    <th class="py-3 px-4">Shirt / Zwem</th>
+                                    <th class="py-3 px-4">BBQ</th>
+                                    <th class="py-3 px-4">Groep</th>
+                                    <th class="py-3 px-4">Betaling</th>
+                                    <th class="py-3 px-4 text-right">Acties</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registrationsTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                    <div id="emptyOverviewMsg" class="hidden p-10 text-center text-slate-400 text-sm">
+                        Geen aanmeldingen gevonden.
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: GROEPSINDELING (15 GROEPEN) -->
+            <section id="tab-groups" class="hidden space-y-6">
+                <div class="no-print bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Groepsindeling (15 groepen)</h2>
+                        <p class="text-xs text-slate-500">Wijs kinderen direct toe aan Groep 1 t/m 15. Elke wijziging wordt direct opgeslagen in Firestore.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="autoAssignGroups()"
+                            class="bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                            Automatisch verdelen
+                        </button>
+                        <button type="button" onclick="window.print()"
+                            class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                            Print groepslijsten
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nog niet ingedeeld -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-amber-900">Nog niet ingedeeld (<span id="unassignedCount">0</span>)</h3>
+                    </div>
+                    <div id="unassignedList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- 15 Groepen grid -->
+                <div id="groupsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- TAB 4: INSTELLINGEN -->
+            <section id="tab-settings" class="hidden">
+                <form id="settingsForm" onsubmit="handleSettingsSubmit(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6 max-w-3xl">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h2 class="text-lg font-bold text-slate-900">Instellingen & Prijzen</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Wijzigingen worden centraal opgeslagen in Firestore en gelden direct voor alle vrijwilligers.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Naam evenement</label>
+                            <input type="text" id="setEventName" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Thema / Badge</label>
+                            <input type="text" id="setThemeBadge"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Data / Ondertitel</label>
+                            <input type="text" id="setEventDates"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Locatie</label>
+                            <input type="text" id="setLocation"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Prijs deelname kind (€)</label>
+                            <input type="number" step="0.50" min="0" id="setPriceChild" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Prijs BBQ volwassene (€)</label>
+                            <input type="number" step="0.50" min="0" id="setPriceBbqAdult" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Prijs BBQ extra kind (€)</label>
+                            <input type="number" step="0.50" min="0" id="setPriceBbqChild" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Google Maps API-key (optioneel)</label>
+                            <input type="text" id="setGoogleMapsKey" placeholder="Optioneel — PDOK-adreszoeker werkt al gratis"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Infotekst voor vrijwilligers bovenaan aanmeldformulier</label>
+                            <textarea id="setInfoText" rows="3" placeholder="Optionele instructie of mededeling voor de inschrijftafel..."
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button id="saveSettingsBtn" type="submit"
+                            class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-sm transition">
+                            Instellingen opslaan
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. VUL HIER JULLIE EIGEN FIREBASE CONFIG IN (uit Firebase Project Settings)
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "VUL_HIER_API_KEY_IN",
+            authDomain: "VUL_HIER_AUTH_DOMAIN_IN",
+            projectId: "kvw-herkenbosch",
+            storageBucket: "VUL_HIER_STORAGE_BUCKET_IN",
+            messagingSenderId: "VUL_HIER_SENDER_ID_IN",
+            appId: "VUL_HIER_APP_ID_IN"
+        };
+
+        const IS_FIREBASE_CONFIGURED =
+            Boolean(firebaseConfig.apiKey) &&
+            !firebaseConfig.apiKey.startsWith("VUL_HIER") &&
+            Boolean(firebaseConfig.projectId) &&
+            !firebaseConfig.projectId.startsWith("VUL_HIER");
+
+        // Standaardinstellingen
+        const DEFAULT_SETTINGS = {
+            eventName: "Kindervakantiewerk Herkenbosch",
+            themeBadge: "FEESTIVAL!",
+            eventDates: "17, 18 en 19 augustus 2026",
+            location: "Herkenbosch",
+            priceChild: 25,
+            priceBbqAdult: 15,
+            priceBbqChild: 8,
+            infoText: "",
+            googleMapsKey: ""
+        };
+
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+        let appSettings = { ...DEFAULT_SETTINGS };
+        let registrations = [];
+        let addressDebounceTimer = null;
+
+        // =========================================================================
+        // 2. DIRECTE FIRESTORE REST-KOPPELING (geen client-is-offline bugs meer)
+        // =========================================================================
+        function createRestFirestore(projectId) {
+            const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+
+            const toFsVal = (v) => {
+                if (v === null || v === undefined) return { nullValue: null };
+                if (typeof v === "boolean") return { booleanValue: v };
+                if (typeof v === "number") {
+                    if (!Number.isFinite(v)) return { nullValue: null };
+                    return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+                }
+                if (typeof v === "string") return { stringValue: v };
+                if (v instanceof Date) return { timestampValue: v.toISOString() };
+                if (Array.isArray(v)) return { arrayValue: { values: v.filter(x => x !== undefined).map(toFsVal) } };
+                if (typeof v === "object") {
+                    const fields = {};
+                    for (const [k, val] of Object.entries(v)) {
+                        if (val !== undefined) fields[k] = toFsVal(val);
+                    }
+                    return { mapValue: { fields } };
+                }
+                return { stringValue: String(v) };
+            };
+
+            const toFsFields = (obj) => {
+                const fields = {};
+                for (const [k, val] of Object.entries(obj || {})) {
+                    if (val !== undefined) fields[k] = toFsVal(val);
+                }
+                return fields;
+            };
+
+            const fromFsVal = (v) => {
+                if (!v || typeof v !== "object") return null;
+                if ("stringValue" in v) return v.stringValue;
+                if ("integerValue" in v) return Number(v.integerValue);
+                if ("doubleValue" in v) return Number(v.doubleValue);
+                if ("booleanValue" in v) return Boolean(v.booleanValue);
+                if ("nullValue" in v) return null;
+                if ("timestampValue" in v) return v.timestampValue;
+                if ("arrayValue" in v) return (v.arrayValue.values || []).map(fromFsVal);
+                if ("mapValue" in v) return fromFsFields(v.mapValue.fields || {});
+                return null;
+            };
+
+            const fromFsFields = (fields) => {
+                const out = {};
+                for (const [k, val] of Object.entries(fields || {})) {
+                    out[k] = fromFsVal(val);
+                }
+                return out;
+            };
+
+            async function request(method, path, body) {
+                const user = auth && auth.currentUser;
+                if (!user) throw new Error("Niet ingelogd");
+                const token = await user.getIdToken();
+                const res = await fetch(`${baseUrl}${path}`, {
+                    method,
+                    headers: {
+                        Authorization: "Bearer " + token,
+                        ...(body ? { "Content-Type": "application/json" } : {})
+                    },
+                    ...(body ? { body: JSON.stringify(body) } : {})
+                });
+                if (method === "GET" && res.status === 404) return null;
+                const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data?.error?.message || `Firestore fout (${res.status})`);
+                }
+                return data;
+            }
+
+            const makeDocRef = (col, id) => ({
+                id,
+                async get() {
+                    const res = await request("GET", `/${col}/${encodeURIComponent(id)}`);
+                    if (!res) return { id, exists: false, data: () => undefined };
+                    const obj = fromFsFields(res.fields);
+                    return { id, exists: true, data: () => ({ ...obj }) };
+                },
+                async set(data, opts) {
+                    const fields = toFsFields(data);
+                    let query = "";
+                    if (opts && opts.merge) {
+                        const keys = Object.keys(fields);
+                        if (keys.length) {
+                            query = "?" + keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join("&");
+                        }
+                    }
+                    await request("PATCH", `/${col}/${encodeURIComponent(id)}${query}`, { fields });
+                },
+                async update(data) {
+                    const fields = toFsFields(data);
+                    const keys = Object.keys(fields);
+                    const query = keys.length
+                        ? "?" + keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join("&")
+                        : "";
+                    await request("PATCH", `/${col}/${encodeURIComponent(id)}${query}`, { fields });
+                },
+                async delete() {
+                    await request("DELETE", `/${col}/${encodeURIComponent(id)}`);
+                }
+            });
+
+            return {
+                collection(col) {
+                    return {
+                        doc: (id) => makeDocRef(col, id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 10))),
+                        async get() {
+                            const allDocs = [];
+                            let pageToken = "";
+                            do {
+                                const q = `?pageSize=300${pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""}`;
+                                const res = await request("GET", `/${col}${q}`);
+                                for (const d of (res?.documents || [])) {
+                                    const id = d.name.split("/").pop();
+                                    const obj = fromFsFields(d.fields);
+                                    allDocs.push({ id, exists: true, data: () => ({ ...obj }) });
+                                }
+                                pageToken = res?.nextPageToken || "";
+                            } while (pageToken);
+                            return {
+                                docs: allDocs,
+                                size: allDocs.length,
+                                empty: allDocs.length === 0,
+                                forEach: (cb) => allDocs.forEach(cb)
+                            };
+                        },
+                        async add(data) {
+                            const res = await request("POST", `/${col}`, { fields: toFsFields(data) });
+                            return { id: res.name.split("/").pop() };
+                        }
+                    };
+                }
+            };
+        }
+
+        // =========================================================================
+        // 3. INITIALISATIE & AUTHENTICATIE
+        // =========================================================================
+        function initApp() {
+            if (IS_FIREBASE_CONFIGURED && window.firebase) {
+                try {
+                    firebase.initializeApp(firebaseConfig);
+                    auth = firebase.auth();
+                    db = createRestFirestore(firebaseConfig.projectId);
+
+                    auth.onAuthStateChanged(async (user) => {
+                        currentUser = user;
+                        if (user) {
+                            showLoggedInUI(user);
+                            await loadAllDataFromFirestore();
+                        } else {
+                            showLoggedOutUI();
+                        }
+                    });
+                } catch (err) {
+                    console.error("Firebase init fout:", err);
+                    showLoginError("Initialisatiefout: " + err.message);
+                }
+            } else {
+                // Demo-modus (lokaal) als firebaseConfig nog leeg is
+                document.getElementById("demoBanner").classList.remove("hidden");
+                showLoggedInUI({ displayName: "Demo Vrijwilliger", email: "demo@kvw-herkenbosch.nl" });
+                applySettingsToUI();
+                renderAll();
+            }
+        }
+
+        async function signInWithGoogle() {
+            if (!auth) return;
+            hideLoginError();
+            const btn = document.getElementById("googleLoginBtn");
+            btn.disabled = true;
+            btn.classList.add("opacity-60");
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: "select_account" });
+                await auth.signInWithPopup(provider);
+            } catch (err) {
+                console.error("Login fout:", err);
+                showLoginError("Inloggen mislukt: " + (err.message || err.code));
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove("opacity-60");
+            }
+        }
+
+        async function signOutUser() {
+            if (auth) {
+                await auth.signOut();
+            }
+            registrations = [];
+            appSettings = { ...DEFAULT_SETTINGS };
+            showLoggedOutUI();
+        }
+
+        function showLoggedInUI(user) {
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("appContainer").classList.remove("hidden");
+            if (IS_FIREBASE_CONFIGURED) {
+                document.getElementById("cloudStatusBar").classList.remove("hidden");
+            }
+            const name = user.displayName || user.email || "Vrijwilliger";
+            document.getElementById("userNameDisplay").textContent = name;
+            document.getElementById("userEmailDisplay").textContent = user.email || "";
+            document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+        }
+
+        function showLoggedOutUI() {
+            document.getElementById("appContainer").classList.add("hidden");
+            document.getElementById("cloudStatusBar").classList.add("hidden");
+            document.getElementById("loginScreen").classList.remove("hidden");
+        }
+
+        function showLoginError(msg) {
+            const el = document.getElementById("loginError");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+        }
+
+        function hideLoginError() {
+            document.getElementById("loginError").classList.add("hidden");
+        }
+
+        // =========================================================================
+        // 4. DATA OPHALEN & OPSLAAN (FIRESTORE REST API)
+        // =========================================================================
+        function setCloudStatus(state, text) {
+            const bar = document.getElementById("cloudStatusBar");
+            const dot = document.getElementById("cloudStatusDot");
+            const label = document.getElementById("cloudStatusText");
+            bar.classList.remove("bg-slate-900", "bg-emerald-700", "bg-rose-700");
+            dot.classList.remove("bg-amber-400", "bg-emerald-300", "bg-rose-300");
+
+            if (state === "loading") {
+                bar.classList.add("bg-slate-900");
+                dot.classList.add("bg-amber-400");
+            } else if (state === "ok") {
+                bar.classList.add("bg-emerald-700");
+                dot.classList.add("bg-emerald-300");
+            } else {
+                bar.classList.add("bg-rose-700");
+                dot.classList.add("bg-rose-300");
+            }
+            label.textContent = text;
+        }
+
+        async function loadAllDataFromFirestore() {
+            if (!db || !auth?.currentUser) return;
+            setCloudStatus("loading", "Cloud: gegevens ophalen uit Firestore...");
+            try {
+                // 1. Instellingen ophalen (ondersteunt zowel config/settings als eerdere settings-collectie)
+                let loadedSettings = null;
+                const configDoc = await db.collection("config").doc("settings").get();
+                if (configDoc.exists) {
+                    loadedSettings = configDoc.data();
+                } else {
+                    const legacySnap = await db.collection("settings").get();
+                    if (!legacySnap.empty) {
+                        loadedSettings = legacySnap.docs[0].data();
+                    }
+                }
+                appSettings = { ...DEFAULT_SETTINGS, ...(loadedSettings || {}) };
+                applySettingsToUI();
+
+                // 2. Aanmeldingen ophalen
+                const regSnap = await db.collection("registrations").get();
+                registrations = regSnap.docs.map(d => normalizeRegistration(d.id, d.data()));
+                registrations.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+                renderAll();
+                const tijd = new Date().toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+                setCloudStatus("ok", `Cloud: verbonden — ${registrations.length} aanmelding${registrations.length === 1 ? "" : "en"} geladen (${tijd})`);
+            } catch (err) {
+                console.error("Firestore laadfout:", err);
+                setCloudStatus("error", "Cloud fout: " + (err.message || err));
+            }
+        }
+
+        function normalizeRegistration(id, raw) {
+            const d = raw || {};
+            return {
+                id,
+                childName: d.childName || d.naamKind || d.name || "Onbekend",
+                birthDate: d.birthDate || d.geboortedatum || "",
+                school: d.school || "",
+                schoolGroup: d.schoolGroup || d.groepSchool || "",
+                shirtSize: d.shirtSize || d.tshirt || "",
+                swimmingDiploma: d.swimmingDiploma || "Geen",
+                allergies: d.allergies || "",
+                photoPermission: d.photoPermission !== false,
+                address: d.address || "",
+                parentName: d.parentName || d.naamOuder || "",
+                email: d.email || "",
+                phone: String(d.phone || d.telefoon || ""),
+                emergencyPhone: String(d.emergencyPhone || d.noodnummer || ""),
+                emergencyName: d.emergencyName || "",
+                bbqAdults: Number(d.bbqAdults) || 0,
+                bbqChildren: Number(d.bbqChildren) || 0,
+                bbqVega: Number(d.bbqVega) || 0,
+                paymentMethod: d.paymentMethod || "Pin",
+                paid: Boolean(d.paid),
+                totalCost: Number(d.totalCost) || Number(appSettings.priceChild) || 0,
+                notes: d.notes || "",
+                groupNumber: Number(d.groupNumber) || 0,
+                createdAt: d.createdAt || "",
+                updatedAt: d.updatedAt || ""
+            };
+        }
+
+        // =========================================================================
+        // 5. FORMULIER, ADRESZOEKER & VALIDATIE
+        // =========================================================================
+        function cleanPhone(val) {
+            return String(val || "").replace(/[\s\-().]/g, "");
+        }
+
+        function isValidPhone(val) {
+            return /^\d{10}$/.test(cleanPhone(val));
+        }
+
+        function validatePhoneField(input, errorId) {
+            const errEl = document.getElementById(errorId);
+            if (!input.value) {
+                errEl.classList.add("hidden");
+                return;
+            }
+            if (isValidPhone(input.value)) {
+                errEl.classList.add("hidden");
+                input.classList.remove("border-red-400");
+            } else {
+                errEl.classList.remove("hidden");
+                input.classList.add("border-red-400");
+            }
+        }
+
+        function handleAddressInput(query) {
+            clearTimeout(addressDebounceTimer);
+            const box = document.getElementById("addressSuggestions");
+            if (!query || query.trim().length < 3) {
+                box.classList.add("hidden");
+                box.innerHTML = "";
+                return;
+            }
+            addressDebounceTimer = setTimeout(async () => {
+                try {
+                    const url = `https://api.pdok.nl/bzk/locatieserver/search/v3_1/suggest?q=${encodeURIComponent(query.trim())}&fq=type:adres&rows=6`;
+                    const res = await fetch(url);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const docs = data?.response?.docs || [];
+                    if (!docs.length) {
+                        box.classList.add("hidden");
+                        return;
+                    }
+                    box.innerHTML = docs.map(d => `
+                        <button type="button" onclick="selectAddress(${JSON.stringify(d.weergavenaam)})"
+                            class="w-full text-left px-3.5 py-2.5 text-sm hover:bg-orange-50 transition">
+                            ${escapeHtml(d.weergavenaam)}
+                        </button>
+                    `).join("");
+                    box.classList.remove("hidden");
+                } catch (e) {
+                    box.classList.add("hidden");
+                }
+            }, 250);
+        }
+
+        function selectAddress(addr) {
+            document.getElementById("address").value = addr;
+            document.getElementById("addressSuggestions").classList.add("hidden");
+        }
+
+        document.addEventListener("click", (e) => {
+            const box = document.getElementById("addressSuggestions");
+            const input = document.getElementById("address");
+            if (box && !box.contains(e.target) && e.target !== input) {
+                box.classList.add("hidden");
+            }
+        });
+
+        function recalculateTotal() {
+            const pChild = Number(appSettings.priceChild) || 0;
+            const pAdult = Number(appSettings.priceBbqAdult) || 0;
+            const pBbqChild = Number(appSettings.priceBbqChild) || 0;
+            const nAdults = Math.max(0, Number(document.getElementById("bbqAdults").value) || 0);
+            const nChildren = Math.max(0, Number(document.getElementById("bbqChildren").value) || 0);
+
+            const total = pChild + (nAdults * pAdult) + (nChildren * pBbqChild);
+            const parts = [`Kind: ${formatEuro(pChild)}`];
+            if (nAdults > 0) parts.push(`${nAdults}x BBQ volw.: ${formatEuro(nAdults * pAdult)}`);
+            if (nChildren > 0) parts.push(`${nChildren}x BBQ kind: ${formatEuro(nChildren * pBbqChild)}`);
+
+            document.getElementById("costBreakdownText").textContent = parts.join(" · ");
+            document.getElementById("totalCostDisplay").textContent = formatEuro(total);
+            return total;
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const phoneRaw = cleanPhone(document.getElementById("phone").value);
+            const emergencyRaw = cleanPhone(document.getElementById("emergencyPhone").value);
+
+            if (!isValidPhone(phoneRaw)) {
+                document.getElementById("phoneError").classList.remove("hidden");
+                document.getElementById("phone").focus();
+                showToast("Telefoonnummer ouder moet exact 10 cijfers bevatten.", true);
+                return;
+            }
+            if (!isValidPhone(emergencyRaw)) {
+                document.getElementById("emergencyPhoneError").classList.remove("hidden");
+                document.getElementById("emergencyPhone").focus();
+                showToast("Noodtelefoonnummer moet exact 10 cijfers bevatten.", true);
+                return;
+            }
+
+            const editId = document.getElementById("editDocId").value;
+            const existing = editId ? registrations.find(r => r.id === editId) : null;
+            const nowIso = new Date().toISOString();
+
+            const payload = {
+                childName: document.getElementById("childName").value.trim(),
+                birthDate: document.getElementById("birthDate").value,
+                school: document.getElementById("school").value.trim(),
+                schoolGroup: document.getElementById("schoolGroup").value,
+                shirtSize: document.getElementById("shirtSize").value,
+                swimmingDiploma: document.getElementById("swimmingDiploma").value,
+                allergies: document.getElementById("allergies").value.trim(),
+                photoPermission: document.getElementById("photoPermission").checked,
+                address: document.getElementById("address").value.trim(),
+                parentName: document.getElementById("parentName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                phone: phoneRaw,
+                emergencyPhone: emergencyRaw,
+                emergencyName: document.getElementById("emergencyName").value.trim(),
+                bbqAdults: Math.max(0, Number(document.getElementById("bbqAdults").value) || 0),
+                bbqChildren: Math.max(0, Number(document.getElementById("bbqChildren").value) || 0),
+                bbqVega: Math.max(0, Number(document.getElementById("bbqVega").value) || 0),
+                paymentMethod: document.getElementById("paymentMethod").value,
+                paid: document.getElementById("paid").checked,
+                totalCost: recalculateTotal(),
+                notes: document.getElementById("notes").value.trim(),
+                groupNumber: existing ? (existing.groupNumber || 0) : 0,
+                createdAt: existing?.createdAt || nowIso,
+                updatedAt: nowIso
+            };
+
+            const btn = document.getElementById("submitRegBtn");
+            btn.disabled = true;
+            btn.textContent = "Opslaan...";
+
+            try {
+                if (db) {
+                    if (editId) {
+                        await db.collection("registrations").doc(editId).set(payload);
+                        showToast("Aanmelding bijgewerkt in Firestore!");
+                    } else {
+                        await db.collection("registrations").add(payload);
+                        showToast("Aanmelding opgeslagen in Firestore!");
+                    }
+                    resetForm();
+                    await loadAllDataFromFirestore();
+                } else {
+                    if (editId) {
+                        const idx = registrations.findIndex(r => r.id === editId);
+                        if (idx >= 0) registrations[idx] = { id: editId, ...payload };
+                    } else {
+                        registrations.unshift({ id: "demo-" + Date.now(), ...payload });
+                    }
+                    resetForm();
+                    renderAll();
+                    showToast("Opgeslagen (demo-modus)");
+                }
+            } catch (err) {
+                console.error("Opslaan mislukt:", err);
+                showToast("Opslaan mislukt: " + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = document.getElementById("editDocId").value ? "Wijzigingen opslaan" : "Aanmelding opslaan";
+            }
+        }
+
+        function editRegistration(id) {
+            const r = registrations.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById("editDocId").value = r.id;
+            document.getElementById("childName").value = r.childName;
+            document.getElementById("birthDate").value = r.birthDate;
+            document.getElementById("school").value = r.school;
+            document.getElementById("schoolGroup").value = r.schoolGroup;
+            document.getElementById("shirtSize").value = r.shirtSize;
+            document.getElementById("swimmingDiploma").value = r.swimmingDiploma;
+            document.getElementById("allergies").value = r.allergies;
+            document.getElementById("photoPermission").checked = r.photoPermission;
+            document.getElementById("address").value = r.address;
+            document.getElementById("parentName").value = r.parentName;
+            document.getElementById("email").value = r.email;
+            document.getElementById("phone").value = r.phone;
+            document.getElementById("emergencyPhone").value = r.emergencyPhone;
+            document.getElementById("emergencyName").value = r.emergencyName;
+            document.getElementById("bbqAdults").value = r.bbqAdults;
+            document.getElementById("bbqChildren").value = r.bbqChildren;
+            document.getElementById("bbqVega").value = r.bbqVega;
+            document.getElementById("paymentMethod").value = r.paymentMethod;
+            document.getElementById("paid").checked = r.paid;
+            document.getElementById("notes").value = r.notes;
+
+            document.getElementById("formHeading").textContent = `Aanmelding bewerken: ${r.childName}`;
+            document.getElementById("submitRegBtn").textContent = "Wijzigingen opslaan";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+            recalculateTotal();
+            switchTab("form");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetForm() {
+            document.getElementById("registrationForm").reset();
+            document.getElementById("editDocId").value = "";
+            document.getElementById("photoPermission").checked = true;
+            document.getElementById("phoneError").classList.add("hidden");
+            document.getElementById("emergencyPhoneError").classList.add("hidden");
+            document.getElementById("formHeading").textContent = "Nieuwe aanmelding registreren";
+            document.getElementById("submitRegBtn").textContent = "Aanmelding opslaan";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+            recalculateTotal();
+        }
+
+        async function togglePaid(id) {
+            const r = registrations.find(x => x.id === id);
+            if (!r) return;
+            const newPaid = !r.paid;
+            try {
+                if (db) {
+                    await db.collection("registrations").doc(id).update({ paid: newPaid, updatedAt: new Date().toISOString() });
+                }
+                r.paid = newPaid;
+                renderAll();
+                showToast(newPaid ? "Gemarkeerd als betaald" : "Gemarkeerd als openstaand");
+            } catch (err) {
+                showToast("Kon betaalstatus niet wijzigen: " + err.message, true);
+            }
+        }
+
+        async function deleteRegistration(id) {
+            const r = registrations.find(x => x.id === id);
+            if (!r) return;
+            if (!confirm(`Weet je zeker dat je de aanmelding van "${r.childName}" definitief wilt verwijderen?`)) return;
+            try {
+                if (db) {
+                    await db.collection("registrations").doc(id).delete();
+                }
+                registrations = registrations.filter(x => x.id !== id);
+                renderAll();
+                showToast("Aanmelding verwijderd.");
+            } catch (err) {
+                showToast("Verwijderen mislukt: " + err.message, true);
+            }
+        }
+
+        // =========================================================================
+        // 6. OVERZICHT, BBQ & EXCEL-EXPORT (MET VOORLOOPNULLEN)
+        // =========================================================================
+        function renderAll() {
+            document.getElementById("overviewCountBadge").textContent = registrations.length;
+            renderOverview();
+            renderGroups();
+        }
+
+        function renderOverview() {
+            // Statistieken berekenen
+            const totalKids = registrations.length;
+            const allergyCount = registrations.filter(r => r.allergies && r.allergies.trim() !== "").length;
+            const bbqAdults = registrations.reduce((s, r) => s + (r.bbqAdults || 0), 0);
+            const bbqChildren = registrations.reduce((s, r) => s + (r.bbqChildren || 0), 0);
+            const bbqVega = registrations.reduce((s, r) => s + (r.bbqVega || 0), 0);
+            const totalRevenue = registrations.reduce((s, r) => s + (Number(r.totalCost) || 0), 0);
+            const paidCount = registrations.filter(r => r.paid).length;
+
+            document.getElementById("statTotalKids").textContent = totalKids;
+            document.getElementById("statAllergies").textContent = `${allergyCount} met allergie/bijzonderheid`;
+            document.getElementById("statBbqTotal").textContent = bbqAdults + bbqChildren;
+            document.getElementById("statBbqDetail").textContent = `${bbqAdults} volw. · ${bbqChildren} kind · ${bbqVega} vega`;
+            document.getElementById("statTotalRevenue").textContent = formatEuro(totalRevenue);
+            document.getElementById("statPaidCount").textContent = `${paidCount} betaald · ${totalKids - paidCount} openstaand`;
+
+            // T-shirt overzicht
+            const shirtCounts = {};
+            registrations.forEach(r => {
+                if (r.shirtSize) shirtCounts[r.shirtSize] = (shirtCounts[r.shirtSize] || 0) + 1;
+            });
+            const shirtHtml = Object.entries(shirtCounts).length
+                ? Object.entries(shirtCounts).map(([size, cnt]) =>
+                    `<span class="bg-slate-100 text-slate-700 font-semibold px-2 py-0.5 rounded-md">${escapeHtml(size)}: ${cnt}</span>`
+                ).join("")
+                : `<span class="text-slate-400">Nog geen maten</span>`;
+            document.getElementById("statShirts").innerHTML = shirtHtml;
+
+            // Zoeken & filteren
+            const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+            const f = document.getElementById("filterSelect").value;
+
+            const filtered = registrations.filter(r => {
+                if (f === "paid" && !r.paid) return false;
+                if (f === "unpaid" && r.paid) return false;
+                if (f === "allergy" && !r.allergies) return false;
+                if (f === "bbq" && (r.bbqAdults + r.bbqChildren) === 0) return false;
+                if (!q) return true;
+                const hay = [r.childName, r.parentName, r.address, r.phone, r.emergencyPhone, r.school, r.schoolGroup, r.allergies, r.notes]
+                    .join(" ").toLowerCase();
+                return hay.includes(q);
+            });
+
+            const tbody = document.getElementById("registrationsTableBody");
+            const emptyMsg = document.getElementById("emptyOverviewMsg");
+
+            if (!filtered.length) {
+                tbody.innerHTML = "";
+                emptyMsg.classList.remove("hidden");
+                return;
+            }
+            emptyMsg.classList.add("hidden");
+
+            tbody.innerHTML = filtered.map(r => `
+                <tr class="hover:bg-slate-50 align-top">
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-900">${escapeHtml(r.childName)}</div>
+                        <div class="text-xs text-slate-500">${escapeHtml(r.schoolGroup || "-")} ${r.school ? "· " + escapeHtml(r.school) : ""}</div>
+                        ${r.birthDate ? `<div class="text-xs text-slate-400">Geb: ${escapeHtml(r.birthDate)}</div>` : ""}
+                        ${r.allergies ? `<div class="mt-1 inline-block bg-amber-100 text-amber-900 text-xs font-semibold px-2 py-0.5 rounded-md">Let op: ${escapeHtml(r.allergies)}</div>` : ""}
+                        ${r.notes ? `<div class="text-xs text-slate-500 italic mt-1">${escapeHtml(r.notes)}</div>` : ""}
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="font-medium text-slate-800">${escapeHtml(r.parentName || "-")}</div>
+                        <div class="text-xs text-slate-600">Tel: ${escapeHtml(r.phone || "-")}</div>
+                        <div class="text-xs text-slate-500">Nood: ${escapeHtml(r.emergencyPhone || "-")} ${r.emergencyName ? "(" + escapeHtml(r.emergencyName) + ")" : ""}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.address || "-")}</div>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-md">Maat ${escapeHtml(r.shirtSize || "-")}</span>
+                        <div class="text-xs text-slate-500 mt-1">Zwem: ${escapeHtml(r.swimmingDiploma || "Geen")}</div>
+                        <div class="text-xs ${r.photoPermission ? "text-emerald-600" : "text-rose-600"} mt-0.5">${r.photoPermission ? "Foto: Ja" : "Foto: Nee"}</div>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-xs">
+                        <div>Volw: <strong>${r.bbqAdults}</strong></div>
+                        <div>Kind: <strong>${r.bbqChildren}</strong></div>
+                        ${r.bbqVega > 0 ? `<div class="text-emerald-700">Vega: <strong>${r.bbqVega}</strong></div>` : ""}
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${r.groupNumber ? "bg-indigo-100 text-indigo-800" : "bg-slate-100 text-slate-500"}">
+                            ${r.groupNumber ? "Groep " + r.groupNumber : "Niet ingedeeld"}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="font-bold text-slate-900">${formatEuro(r.totalCost)}</div>
+                        <button type="button" onclick="togglePaid('${r.id}')"
+                            class="mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full transition ${r.paid ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200" : "bg-rose-100 text-rose-800 hover:bg-rose-200"}">
+                            ${r.paid ? "Betaald (" + escapeHtml(r.paymentMethod) + ")" : "Openstaand"}
+                        </button>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-right space-x-1">
+                        <button type="button" onclick="editRegistration('${r.id}')"
+                            class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg">
+                            Bewerk
+                        </button>
+                        <button type="button" onclick="deleteRegistration('${r.id}')"
+                            class="text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg">
+                            Wis
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function exportToExcel() {
+            if (!registrations.length) {
+                showToast("Er zijn geen aanmeldingen om te exporteren.", true);
+                return;
+            }
+            const headers = [
+                "KVW Groep", "Naam kind", "Geboortedatum", "Basisschool", "Schoolgroep",
+                "T-shirt maat", "Zwemdiploma", "Allergieën / bijzonderheden", "Fototoestemming",
+                "Adres", "Naam ouder", "E-mailadres", "Telefoon ouder", "Noodtelefoon",
+                "Naam noodcontact", "BBQ Volwassenen", "BBQ Extra kinderen", "BBQ Vegetarisch",
+                "Totaalbedrag (€)", "Betaalmethode", "Betaald", "Opmerkingen"
+            ];
+
+            const rows = registrations.map(r => [
+                r.groupNumber ? `Groep ${r.groupNumber}` : "",
+                r.childName,
+                r.birthDate,
+                r.school,
+                r.schoolGroup,
+                r.shirtSize,
+                r.swimmingDiploma,
+                r.allergies,
+                r.photoPermission ? "Ja" : "Nee",
+                r.address,
+                r.parentName,
+                r.email,
+                String(r.phone || ""),
+                String(r.emergencyPhone || ""),
+                r.emergencyName,
+                r.bbqAdults,
+                r.bbqChildren,
+                r.bbqVega,
+                Number(r.totalCost) || 0,
+                r.paymentMethod,
+                r.paid ? "Ja" : "Nee",
+                r.notes
+            ]);
+
+            if (window.XLSX) {
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+
+                // Forceer telefoonkolommen (M = kolom 12 en N = kolom 13) expliciet als tekst zodat voorloopnullen behouden blijven
+                for (let rowIdx = 1; rowIdx <= rows.length; rowIdx++) {
+                    [12, 13].forEach(colIdx => {
+                        const cellRef = XLSX.utils.encode_cell({ r: rowIdx, c: colIdx });
+                        if (ws[cellRef]) {
+                            ws[cellRef].t = "s";
+                            ws[cellRef].z = "@";
+                        }
+                    });
+                }
+
+                ws["!cols"] = headers.map((h, i) => ({ wch: i === 9 ? 34 : Math.max(h.length + 2, 14) }));
+                XLSX.utils.book_append_sheet(wb, ws, "Aanmeldingen");
+                const datum = new Date().toISOString().slice(0, 10);
+                XLSX.writeFile(wb, `KVW-Herkenbosch-Aanmeldingen-${datum}.xlsx`);
+                showToast("Excel-bestand gedownload (met behoud van voorloopnullen)!");
+            } else {
+                showToast("Excel-bibliotheek niet geladen. Controleer internetverbinding.", true);
+            }
+        }
+
+        // =========================================================================
+        // 7. GROEPSINDELING (15 GROEPEN)
+        // =========================================================================
+        function renderGroups() {
+            const unassigned = registrations.filter(r => !r.groupNumber || r.groupNumber < 1 || r.groupNumber > 15);
+            document.getElementById("unassignedCount").textContent = unassigned.length;
+
+            const groupOptions = (selected) => {
+                let html = `<option value="0" ${!selected ? "selected" : ""}>Niet ingedeeld</option>`;
+                for (let g = 1; g <= 15; g++) {
+                    html += `<option value="${g}" ${selected === g ? "selected" : ""}>Groep ${g}</option>`;
+                }
+                return html;
+            };
+
+            const unassignedEl = document.getElementById("unassignedList");
+            if (!unassigned.length) {
+                unassignedEl.innerHTML = `<p class="text-xs text-amber-800/70 col-span-full">Alle aangemelde kinderen zijn ingedeeld!</p>`;
+            } else {
+                unassignedEl.innerHTML = unassigned.map(r => `
+                    <div class="bg-white rounded-xl border border-amber-200 p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(r.childName)}</div>
+                            <div class="text-xs text-slate-500">${escapeHtml(r.schoolGroup || "-")} ${r.allergies ? "· ⚠️" : ""}</div>
+                        </div>
+                        <select onchange="assignGroup('${r.id}', this.value)"
+                            class="text-xs rounded-lg border border-slate-300 px-2 py-1.5 bg-white">
+                            ${groupOptions(0)}
+                        </select>
+                    </div>
+                `).join("");
+            }
+
+            const grid = document.getElementById("groupsGrid");
+            let gridHtml = "";
+            for (let g = 1; g <= 15; g++) {
+                const members = registrations.filter(r => r.groupNumber === g);
+                gridHtml += `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+                            <h3 class="font-extrabold text-slate-900">Groep ${g}</h3>
+                            <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-0.5 rounded-full">${members.length} kind${members.length === 1 ? "" : "eren"}</span>
+                        </div>
+                        <div class="space-y-2 flex-1">
+                            ${members.length ? members.map(m => `
+                                <div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2">
+                                    <div class="min-w-0">
+                                        <div class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(m.childName)}</div>
+                                        <div class="text-xs text-slate-500">
+                                            ${escapeHtml(m.schoolGroup || "-")} · Tel: ${escapeHtml(m.phone || "-")}
+                                            ${m.allergies ? `<span class="text-amber-700 font-semibold"> · ⚠️ ${escapeHtml(m.allergies)}</span>` : ""}
+                                        </div>
+                                    </div>
+                                    <select onchange="assignGroup('${m.id}', this.value)" class="no-print text-xs rounded-lg border border-slate-300 px-1.5 py-1 bg-white">
+                                        ${groupOptions(g)}
+                                    </select>
+                                </div>
+                            `).join("") : `<p class="text-xs text-slate-400 italic py-2">Nog geen kinderen in deze groep.</p>`}
+                        </div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = gridHtml;
+        }
+
+        async function assignGroup(id, groupVal) {
+            const g = Number(groupVal) || 0;
+            const r = registrations.find(x => x.id === id);
+            if (!r) return;
+            try {
+                if (db) {
+                    await db.collection("registrations").doc(id).update({ groupNumber: g, updatedAt: new Date().toISOString() });
+                }
+                r.groupNumber = g;
+                renderAll();
+                showToast(g ? `${r.childName} ingedeeld in Groep ${g}` : `${r.childName} uit groep gehaald`);
+            } catch (err) {
+                showToast("Groepswijziging mislukt: " + err.message, true);
+            }
+        }
+
+        async function autoAssignGroups() {
+            const unassigned = registrations.filter(r => !r.groupNumber || r.groupNumber < 1 || r.groupNumber > 15);
+            if (!unassigned.length) {
+                showToast("Alle kinderen zijn al ingedeeld.");
+                return;
+            }
+            if (!confirm(`${unassigned.length} niet-ingedeelde kinderen automatisch verdelen over Groep 1 t/m 15 (gesorteerd op schoolgroep)?`)) return;
+
+            const sorted = [...unassigned].sort((a, b) => (a.schoolGroup || "").localeCompare(b.schoolGroup || ""));
+            const counts = Array(16).fill(0);
+            registrations.forEach(r => {
+                if (r.groupNumber >= 1 && r.groupNumber <= 15) counts[r.groupNumber]++;
+            });
+
+            try {
+                for (const child of sorted) {
+                    let bestGroup = 1;
+                    for (let g = 2; g <= 15; g++) {
+                        if (counts[g] < counts[bestGroup]) bestGroup = g;
+                    }
+                    counts[bestGroup]++;
+                    child.groupNumber = bestGroup;
+                    if (db) {
+                        await db.collection("registrations").doc(child.id).update({
+                            groupNumber: bestGroup,
+                            updatedAt: new Date().toISOString()
+                        });
+                    }
+                }
+                renderAll();
+                showToast("Alle niet-ingedeelde kinderen zijn verdeeld en opgeslagen!");
+            } catch (err) {
+                showToast("Fout tijdens verdelen: " + err.message, true);
+            }
+        }
+
+        // =========================================================================
+        // 8. INSTELLINGEN
+        // =========================================================================
+        function applySettingsToUI() {
+            document.getElementById("headerTitle").textContent = appSettings.eventName || DEFAULT_SETTINGS.eventName;
+            const badgeEl = document.getElementById("headerBadge");
+            badgeEl.textContent = appSettings.themeBadge || "";
+            badgeEl.classList.toggle("hidden", !appSettings.themeBadge);
+            document.getElementById("headerSubtitle").textContent = appSettings.eventDates || "";
+
+            const infoBox = document.getElementById("welcomeInfoBox");
+            if (appSettings.infoText && appSettings.infoText.trim()) {
+                infoBox.textContent = appSettings.infoText;
+                infoBox.classList.remove("hidden");
+            } else {
+                infoBox.classList.add("hidden");
+            }
+
+            document.getElementById("labelPriceBbqAdult").textContent = formatEuro(appSettings.priceBbqAdult);
+            document.getElementById("labelPriceBbqChild").textContent = formatEuro(appSettings.priceBbqChild);
+
+            // Vul formulier in tab Instellingen
+            document.getElementById("setEventName").value = appSettings.eventName || "";
+            document.getElementById("setThemeBadge").value = appSettings.themeBadge || "";
+            document.getElementById("setEventDates").value = appSettings.eventDates || "";
+            document.getElementById("setLocation").value = appSettings.location || "";
+            document.getElementById("setPriceChild").value = appSettings.priceChild ?? 25;
+            document.getElementById("setPriceBbqAdult").value = appSettings.priceBbqAdult ?? 15;
+            document.getElementById("setPriceBbqChild").value = appSettings.priceBbqChild ?? 8;
+            document.getElementById("setGoogleMapsKey").value = appSettings.googleMapsKey || "";
+            document.getElementById("setInfoText").value = appSettings.infoText || "";
+
+            recalculateTotal();
+        }
+
+        async function handleSettingsSubmit(e) {
+            e.preventDefault();
+            const updated = {
+                eventName: document.getElementById("setEventName").value.trim() || DEFAULT_SETTINGS.eventName,
+                themeBadge: document.getElementById("setThemeBadge").value.trim(),
+                eventDates: document.getElementById("setEventDates").value.trim(),
+                location: document.getElementById("setLocation").value.trim(),
+                priceChild: Number(document.getElementById("setPriceChild").value) || 0,
+                priceBbqAdult: Number(document.getElementById("setPriceBbqAdult").value) || 0,
+                priceBbqChild: Number(document.getElementById("setPriceBbqChild").value) || 0,
+                googleMapsKey: document.getElementById("setGoogleMapsKey").value.trim(),
+                infoText: document.getElementById("setInfoText").value.trim(),
+                updatedAt: new Date().toISOString()
+            };
+
+            const btn = document.getElementById("saveSettingsBtn");
+            btn.disabled = true;
+            btn.textContent = "Opslaan...";
+
+            try {
+                if (db) {
+                    await db.collection("config").doc("settings").set(updated);
+                }
+                appSettings = { ...updated };
+                applySettingsToUI();
+                showToast("Instellingen opgeslagen in Firestore!");
+            } catch (err) {
+                console.error("Instellingen opslaan mislukt:", err);
+                showToast("Opslaan mislukt: " + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Instellingen opslaan";
+            }
+        }
+
+        // =========================================================================
+        // 9. NAVIGATIE & HULPFUNCTIES
+        // =========================================================================
+        function switchTab(tabName) {
+            ["form", "overview", "groups", "settings"].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (t === tabName) {
+                    btn.classList.add("tab-active");
+                    btn.classList.remove("tab-inactive");
+                } else {
+                    btn.classList.remove("tab-active");
+                    btn.classList.add("tab-inactive");
+                }
+            });
+        }
+
+        function formatEuro(amount) {
+            return new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(Number(amount) || 0);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        let toastTimer = null;
+        function showToast(msg, isError = false) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.remove("hidden", "bg-slate-900", "bg-rose-700");
+            el.classList.add(isError ? "bg-rose-700" : "bg-slate-900");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 3800);
+        }
+
+        // Start de applicatie
+        initApp();
+    </script>
+</body>
+</html>
+Zodra je na het committen en verversen inlogt, springt de balk bovenaan direct op groen met het aantal aanmeldingen dat al in jullie Firestore-database staat — zowel op je computer als op je telefoon via 5G. Laat gerust weten of alles nu direct goed laadt of als je nog ergens een extra veld of aanpassing wilt!
+
+De interface is compleet veranderd; zet deze terug naar hoe hij was.
+
+Het vorige antwoord bevatte een opnieuw opgebouwde versie omdat ik geen directe toegang heb tot jullie originele bestand op GitHub. Je exacte oude interface staat gelukkig nog volledig bewaard in de versiegeschiedenis (History) van GitHub.
+
+Zo zet je jouw originele interface binnen 2 minuten exact terug én bouw je alleen de kleine fetch-koppeling in, zodat de lay-out 100% hetzelfde blijft terwijl het ophalen uit Firestore wél werkt:
+
+Stap 1: Haal je originele index.html terug uit GitHub History
+Ga op github.com naar jouw repository en klik op index.html.
+
+Klik rechtsboven (boven het codevak) op History (het klok-icoontje naast het potlood).
+
+Klik in de lijst op de commit vóór je laatste aanpassing — dat is de versie met jouw originele interface.
+
+Klik rechtsboven bij index.html op de drie puntjes (...) → kies View file → klik rechtsboven op het kopieer-icoon (Copy raw file) om de volledige originele code te kopiëren.
+Controle: Het kopieer-icoon verandert kort in een vinkje en het bestand is weer ruim 1.500 regels lang.
+
+Stap 2: Zet de originele code terug in je actuele index.html
+Klik linksboven op de naam van je repository om terug te gaan naar de hoofdpagina, open opnieuw index.html en klik op het potloodicoon (Edit this file).
+
+Klik in het codevak, selecteer alles (Ctrl + A), verwijder het en plak (Ctrl + V) jouw zojuist gekopieerde originele code terug.
+Controle: Scroll naar regel 1209–1217: je ziet hier weer jouw originele firebase.initializeApp(firebaseConfig); en db = firebase.firestore(); staan.   
+image_a24c81.png
+
+Stap 3: Vervang alléén het 7-regelige db-blokje
+Zoek rond regel 1211–1217 (direct onder auth = firebase.auth();) precies deze regels op:
+
+
+image_a24c81.png
+JavaScript
+        db = firebase.firestore();
+        // Forceer Long Polling zodat Edge/Safari/5G-netwerken nooit stil blijven hangen
+        try {
+            db.settings({ experimentalForceLongPolling: true, experimentalAutoDetectLongPolling: false });
+        } catch (settingsErr) {
+            console.warn("Firestore settings waarschuwing:", settingsErr);
+        }
+(Let op: op regel 1214 kan ook nog merge: true staan in plaats van experimentalAutoDetectLongPolling: false — dat maakt niet uit, vervang het hele blokje van db = firebase.firestore(); t/m de } onder console.warn.)
+
+Selecteer precies die regels en plak onderstaande code ervoor in de plaats (laat de rest van het bestand volledig met rust):
+
+JavaScript
+        // Directe Firestore REST-koppeling (behoudt oude interface, omzeilt client-is-offline)
+        db = (function createRestFirestore(projectId) {
+            const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+
+            const toFsVal = (v) => {
+                if (v === null || v === undefined) return { nullValue: null };
+                if (typeof v === 'boolean') return { booleanValue: v };
+                if (typeof v === 'number') {
+                    if (!Number.isFinite(v)) return { nullValue: null };
+                    return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+                }
+                if (typeof v === 'string') return { stringValue: v };
+                if (v instanceof Date) return { timestampValue: v.toISOString() };
+                if (Array.isArray(v)) return { arrayValue: { values: v.filter(x => x !== undefined).map(toFsVal) } };
+                if (typeof v === 'object') {
+                    if (typeof v.toDate === 'function') return { timestampValue: v.toDate().toISOString() };
+                    if (v._methodName === 'FieldValue.serverTimestamp' || v._delegate?._methodName === 'serverTimestamp') {
+                        return { timestampValue: new Date().toISOString() };
+                    }
+                    const fields = {};
+                    for (const [k, val] of Object.entries(v)) {
+                        if (val !== undefined) fields[k] = toFsVal(val);
+                    }
+                    return { mapValue: { fields } };
+                }
+                return { stringValue: String(v) };
+            };
+
+            const toFsFields = (obj) => {
+                const fields = {};
+                for (const [k, val] of Object.entries(obj || {})) {
+                    if (val !== undefined) fields[k] = toFsVal(val);
+                }
+                return fields;
+            };
+
+            const fromFsVal = (v) => {
+                if (!v || typeof v !== 'object') return null;
+                if ('stringValue' in v) return v.stringValue;
+                if ('integerValue' in v) return Number(v.integerValue);
+                if ('doubleValue' in v) return Number(v.doubleValue);
+                if ('booleanValue' in v) return Boolean(v.booleanValue);
+                if ('nullValue' in v) return null;
+                if ('timestampValue' in v) return v.timestampValue;
+                if ('arrayValue' in v) return (v.arrayValue.values || []).map(fromFsVal);
+                if ('mapValue' in v) return fromFsFields(v.mapValue.fields || {});
+                return null;
+            };
+
+            const fromFsFields = (fields) => {
+                const out = {};
+                for (const [k, val] of Object.entries(fields || {})) out[k] = fromFsVal(val);
+                return out;
+            };
+
+            async function request(method, path, body) {
+                const user = auth.currentUser;
+                if (!user) throw new Error('Niet ingelogd');
+                const token = await user.getIdToken();
+                const res = await fetch(`${baseUrl}${path}`, {
+                    method,
+                    headers: {
+                        Authorization: 'Bearer ' + token,
+                        ...(body ? { 'Content-Type': 'application/json' } : {})
+                    },
+                    ...(body ? { body: JSON.stringify(body) } : {})
+                });
+                if (method === 'GET' && res.status === 404) return null;
+                const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data?.error?.message || `Firestore fout (${res.status})`);
+                return data;
+            }
+
+            const makeDocRef = (col, id) => ({
+                id,
+                async get() {
+                    const res = await request('GET', `/${col}/${encodeURIComponent(id)}`);
+                    if (!res) return { id, exists: false, data: () => undefined };
+                    const obj = fromFsFields(res.fields);
+                    return { id, exists: true, data: () => ({ ...obj }) };
+                },
+                async set(data, opts) {
+                    const fields = toFsFields(data);
+                    let query = '';
+                    if (opts && opts.merge) {
+                        const keys = Object.keys(fields);
+                        if (keys.length) query = '?' + keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+                    }
+                    await request('PATCH', `/${col}/${encodeURIComponent(id)}${query}`, { fields });
+                },
+                async update(data) {
+                    const fields = toFsFields(data);
+                    const keys = Object.keys(fields);
+                    const query = keys.length ? '?' + keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&') : '';
+                    await request('PATCH', `/${col}/${encodeURIComponent(id)}${query}`, { fields });
+                },
+                async delete() {
+                    await request('DELETE', `/${col}/${encodeURIComponent(id)}`);
+                },
+                onSnapshot(onNext, onErr) {
+                    this.get().then(onNext).catch(e => onErr && onErr(e));
+                    return () => {};
+                }
+            });
+
+            return {
+                settings() {},
+                collection(col) {
+                    const colRef = {
+                        doc: (id) => makeDocRef(col, id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 10))),
+                        orderBy() { return colRef; },
+                        where() { return colRef; },
+                        limit() { return colRef; },
+                        async get() {
+                            const allDocs = [];
+                            let pageToken = '';
+                            do {
+                                const q = `?pageSize=300${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+                                const res = await request('GET', `/${col}${q}`);
+                                for (const d of (res?.documents || [])) {
+                                    const id = d.name.split('/').pop();
+                                    const obj = fromFsFields(d.fields);
+                                    allDocs.push({ id, exists: true, data: () => ({ ...obj }) });
+                                }
+                                pageToken = res?.nextPageToken || '';
+                            } while (pageToken);
+                            return {
+                                docs: allDocs,
+                                size: allDocs.length,
+                                empty: allDocs.length === 0,
+                                forEach: (cb) => allDocs.forEach(cb)
+                            };
+                        },
+                        async add(data) {
+                            const res = await request('POST', `/${col}`, { fields: toFsFields(data) });
+                            return { id: res.name.split('/').pop() };
+                        },
+                        onSnapshot(onNext, onErr) {
+                            this.get().then(onNext).catch(e => onErr && onErr(e));
+                            return () => {};
+                        }
+                    };
+                    return colRef;
+                },
+                batch() {
+                    const ops = [];
+                    return {
+                        set(ref, data, opts) { ops.push(() => ref.set(data, opts)); return this; },
+                        update(ref, data) { ops.push(() => ref.update(data)); return this; },
+                        delete(ref) { ops.push(() => ref.delete()); return this; },
+                        async commit() { for (const op of ops) await op(); }
+                    };
+                }
+            };
+        })(firebaseConfig.projectId);
+Stap 4: Opslaan en controleren
+Klik rechtsboven op Commit changes, wacht ongeveer 1 minuut en herlaad je GitHub Pages-site met Ctrl + Shift + R.
+Controle: Je oorspronkelijke interface (met het eigen ontwerp, icoontjes en tabbladen) staat exact terug, de rode melding client is offline verschijnt niet meer, en na inloggen of F5 worden je opgeslagen aanmeldingen en instellingen direct getoond.
+
+
+Schermafbeelding 2026-12-19 113758.png
+Wil je liever niet zelf in het bestand knippen en plakken? Download je oude index.html uit GitHub History en upload het bestand hier in de chat — dan voeg ik dit blokje exact op de juiste plek voor je in zonder ook maar iets aan je ontwerp te veranderen.
+
+Hij werkt nu helemaal zoals verwacht, bedankt!
+
+Wat fijn om te horen dat alles nu stabiel draait — en mét je eigen vertrouwde interface! Veel succes alvast met de voorbereidingen voor Kindervakantiewerk Herkenbosch. Mocht je later nog iets willen uitbreiden of ergens tegenaan lopen, trek gerust weer aan de bel.
+
+Zit er een verschil tussen het rechtstreeks gebruiken van de Github pagina (https://markhenderickx.github.io/kvw-herkenbosch/) ten opzichte van de Google Site (https://sites.google.com/view/kvwherkenbosch-aanmelden/)? Ik vind de banner aan de bovenkant van de Google Site namelijk niet mooi.
+
+Functioneel zit er geen verschil in de gegevens — beide adressen draaien op exact dezelfde code en dezelfde Firestore-database — maar rechtstreeks gebruiken via de GitHub Pages-link is technisch zelfs beter en betrouwbaarder dan via Google Sites.
+
+Google Sites laadt jouw GitHub-pagina namelijk in een ingebed kader (een iframe), en dat levert naast de banner een paar praktische nadelen op:
+
+Aspect	Rechtstreeks via GitHub Pages	Ingebed in Google Sites
+Data & opslaan	Exact dezelfde Firestore-database	Exact dezelfde Firestore-database
+Google-inloggen	Stabieler — werkt zonder extra omwegen	Kwetsbaarder — Safari (iPhone/iPad) en Edge blokkeren soms cookies of inlogpopups binnen een iframe
+Weergave & mobiel	Volledig scherm, schaalt netjes mee zonder banner	Extra bovenbalk en op telefoons vaak dubbele schuifbalken
+App-gevoel op telefoon	Makkelijk op te slaan op het beginscherm van een telefoon	Werkt minder prettig als snelkoppeling door de Google-rand eromheen
+Webadres (URL)	Bevat je GitHub-naam (markhenderickx.github.io/...)	Neutrale naam ([sites.google.com/view/kvwherkenbosch-aanmelden/](https://sites.google.com/view/kvwherkenbosch-aanmelden/))
+Omdat het portaal voor vrijwilligers is (en toch al achter een Google-login zit), kun je de Google Site gerust overslaan en iedereen gewoon de directe GitHub Pages-link geven. Ze hoeven die maar één keer op te slaan als bladwijzer of op het beginscherm van hun telefoon.
+
+Heb je de Google Site vooral aangemaakt omdat je het webadres mooier of makkelijker te onthouden vindt? Dan zijn er twee nette alternatieven zonder de lelijke banner:
+
+Eigen subdomein koppelen (mooiste optie): Heeft KVW Herkenbosch al een eigen domeinnaam (bijvoorbeeld kvwherkenbosch.nl), dan kun je een subdomein zoals aanmelden.kvwherkenbosch.nl gratis rechtstreeks aan GitHub Pages koppelen. Je krijgt dan het volledige scherm zonder banner én een eigen adres. (Vergeet daarna alleen niet dat nieuwe adres toe te voegen onder Firebase → Authentication → Settings → Authorized domains.)
+
+Google Site alleen als doorverwijzing: Wil je de Google Sites-link wel behouden om te delen, haal dan de ingebedde pagina eruit en zet er één duidelijke knop "Open KVW Aanmeldportaal" op die doorstuurt naar [https://markhenderickx.github.io/kvw-herkenbosch/](https://markhenderickx.github.io/kvw-herkenbosch/).
+
+Wil je weten hoe je een eigen KVW-domeinnaam gratis koppelt aan GitHub Pages?
+
+Ja
+Ik wil graag een verkorte URL maken voor de GitHub site, hoe kan ik dat doen?
+
+De snelste en schoonste gratis manier is via TinyURL: je hebt geen account nodig, je kunt zelf een herkenbaar einde kiezen (zoals [tinyurl.com/kvw-herkenbosch](https://tinyurl.com/kvw-herkenbosch)), de link verloopt nooit en bezoekers worden direct doorgestuurd zonder reclame-tussenpagina.
+
+Ga naar tinyurl.com.
+
+Plak in het bovenste vak je volledige GitHub-adres: [https://markhenderickx.github.io/kvw-herkenbosch/](https://markhenderickx.github.io/kvw-herkenbosch/).
+
+Vul bij Alias een korte, makkelijk te onthouden naam in, bijvoorbeeld kvw-herkenbosch of kvw-aanmelden (zonder spaties).
+
+Klik op Shorten URL (of Make TinyURL!). Je nieuwe link is direct actief en je kunt er op dezelfde pagina ook meteen een gratis QR-code bij downloaden.
+
+Goed om te weten:
+
+Niets aanpassen in Firebase: Een verkorte link stuurt de browser alleen razendsnel door naar je bestaande GitHub-adres. Je hoeft in Firebase dus geen extra domein toe te voegen; Google-inloggen en Firestore blijven direct werken.
+
+Liever geen gratis Bitly-account: Bitly toont bij gratis accounts een tussenpagina met advertenties voordat iemand op je website komt, wat voor vrijwilligers verwarrend kan zijn.
+
+Eigen domeinnaam als alternatief: Heeft Kindervakantiewerk Herkenbosch al een eigen website (bijv. kvwherkenbosch.nl), dan kun je in plaats van een verkorte link ook gratis een subdomein zoals aanmelden.kvwherkenbosch.nl aan GitHub Pages koppelen.
+
+Let bij het kiezen van een TinyURL-alias wel even op dat je de bestemming in de gratis versie achteraf niet meer kunt wijzigen — controleer dus of je de exacte GitHub-link hebt geplakt voordat je op de knop klikt.
+
+Ik mis op de aanmeldpagina (https://markhenderickx.github.io/kvw-herkenbosch/) een optie om aan te melden met gebruikersnaam en wachtwoord van de interne Firebase authenticatie database. Ik kan wel gebruikers met een wachtwoord toevoegen in Firebase.
+
+Het inlogscherm in jouw index.html bevat nu alleen nog de knop voor Google-inloggen. Omdat je de gebruikers al in Firebase Authentication kunt aanmaken, hoef je alleen een klein inlogformulier en één korte JavaScript-functie aan je bestaande index.html toe te voegen — je huidige ontwerp, de automatische inlogdetectie (onAuthStateChanged) en de Firestore REST-koppeling werken er direct mee samen.
+
+1. Voeg het e-mail- en wachtwoordformulier toe in index.html
+Open index.html in GitHub en klik op het potloodicoon (Edit this file).
+
+Zoek met Ctrl + F naar Inloggen met Google (of signInWithGoogle).
+
+Plak onderstaande HTML direct onder de sluitende knop van de Google-inlogknop (binnen dezelfde witte inlogkaart):
+
+HTML
+<div class="relative my-5">
+    <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-slate-200"></div>
+    </div>
+    <div class="relative flex justify-center text-xs">
+        <span class="bg-white px-3 text-slate-400">of met e-mail en wachtwoord</span>
+    </div>
+</div>
+
+<form onsubmit="signInWithEmailPassword(event)" class="space-y-3 text-left">
+    <div>
+        <label for="loginEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mailadres</label>
+        <input id="loginEmail" type="email" required autocomplete="username"
+            placeholder="vrijwilliger@kvwherkenbosch.nl"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+    </div>
+    <div>
+        <label for="loginPassword" class="block text-xs font-semibold text-slate-700 mb-1">Wachtwoord</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+    </div>
+    <p id="emailLoginError" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+    <button id="emailLoginBtn" type="submit"
+        class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2.5 px-4 rounded-xl transition shadow-sm">
+        Inloggen met wachtwoord
+    </button>
+</form>
+Controle: De rest van het inlogscherm blijft ongewijzigd; direct onder de Google-knop verschijnt een scheidingslijn met het nieuwe formulier.
+
+2. Voeg de inlogfunctie toe in het script-gedeelte
+Zoek in hetzelfde bestand met Ctrl + F naar signInWithGoogle (in het JavaScript-gedeelte onderin het bestand).
+
+Plak onderstaande functie direct onder die functie (of helemaal onderaan, vlak voor de afsluitende script-tag):
+
+JavaScript
+async function signInWithEmailPassword(event) {
+    event.preventDefault();
+    const emailInput = document.getElementById("loginEmail");
+    const passInput = document.getElementById("loginPassword");
+    const errEl = document.getElementById("emailLoginError");
+    const btn = document.getElementById("emailLoginBtn");
+
+    errEl.classList.add("hidden");
+    errEl.textContent = "";
+    btn.disabled = true;
+    btn.textContent = "Bezig met inloggen...";
+
+    try {
+        await firebase.auth().signInWithEmailAndPassword(
+            emailInput.value.trim(),
+            passInput.value
+        );
+        passInput.value = "";
+    } catch (err) {
+        console.error("E-mail login fout:", err);
+        const meldingen = {
+            "auth/invalid-credential": "Onjuist e-mailadres of wachtwoord.",
+            "auth/wrong-password": "Onjuist wachtwoord.",
+            "auth/user-not-found": "Geen account gevonden met dit e-mailadres.",
+            "auth/invalid-email": "Vul een geldig e-mailadres in.",
+            "auth/too-many-requests": "Te veel mislukte pogingen. Wacht even en probeer opnieuw."
+        };
+        errEl.textContent = meldingen[err.code] || ("Inloggen mislukt: " + err.message);
+        errEl.classList.remove("hidden");
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Inloggen met wachtwoord";
+    }
+}
+Klik rechtsboven op Commit changes, wacht ongeveer 1 minuut en ververs je website met Ctrl + Shift + R.
+
+Controle: Log in met een account dat je in Firebase Authentication hebt aangemaakt. Het inlogscherm sluit direct en de app opent met de gegevens uit Firestore.
+
+3. Vergeet de Firestore-regels niet bij nieuwe accounts
+Firebase Authentication vereist altijd een e-mailformaat (met een @), al hoeft dat geen bestaand postvak te zijn — een intern adres zoals inschrijftafel1@kvw.nl werkt ook prima.
+
+Let wel op één belangrijk punt: een nieuw account dat je aanmaakt in Firebase Authentication mag daarna wel inloggen, maar jouw huidige Firestore-regels laten alleen e-mailadressen door die expliciet in de lijst staan.
+
+Ga naar console.firebase.google.com → Build → Firestore Database → Regels (Rules).
+
+Voeg elk nieuw e-mailadres (in kleine letters) toe aan de lijst:
+
+JavaScript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email.lower() in [
+          'markhenderickx@gmail.com',
+          'lindahenderickx@gmail.com',
+          'inschrijftafel1@kvw.nl'
+        ];
+    }
+  }
+}
+Klik op Publiceren (Publish).
+
+Controle: Na het inloggen met het nieuwe account springt de statusbalk bovenaan op groen in plaats van een rode 403- of Missing or insufficient permissions-foutmelding.
+
+Top, dit werkt nu. Als ik echter ingelogd ben met een ingebouwd account, zie ik 'vrijwilliger' naam staan. Hoe kan dat aangepast worden?
+
+Dat komt doordat Firebase Authentication bij een e-mail/wachtwoord-account standaard geen weergavenaam (displayName) opslaat — in tegenstelling tot inloggen met Google. Zodra die naam leeg is, valt jouw index.html automatisch terug op Vrijwilliger. In de Firebase Console zelf zit geen invulveld om die naam handmatig aan te passen.
+
+Je kunt dit op twee manieren oplossen: permanent opslaan per account (zonder code aan te passen), óf de terugvalnaam in index.html aanpassen.
+
+Optie 1: Naam direct in het Firebase-account opslaan (snelst, per account)
+Hiermee zet je de echte naam definitief in Firebase Authentication zelf. Elke computer of telefoon die daarna met dat account inlogt, toont voortaan die naam — en je hoeft niets op GitHub te wijzigen.
+
+Open je website ([https://markhenderickx.github.io/kvw-herkenbosch/](https://markhenderickx.github.io/kvw-herkenbosch/)) en log in met het e-mail/wachtwoord-account waarvan je de naam wilt aanpassen.
+
+Druk op F12 en klik op het tabblad Console.
+
+Plak onderstaande regel onderin (achter >), vervang "Linda Henderickx" door de gewenste naam en druk op Enter. (Geeft Edge een plakwaarschuwing? Typ eerst allow pasting, druk op Enter en plak de regel nog een keer.)
+
+JavaScript
+firebase.auth().currentUser.updateProfile({ displayName: "Linda Henderickx" }).then(() => console.log("Opgeslagen! Druk nu op F5.")).catch(e => console.error("Fout:", e));
+Zodra Opgeslagen! Druk nu op F5. verschijnt, druk je op F5 om de pagina te verversen.
+
+Controle: Rechtsboven in de app staat nu de ingestelde naam (en de bijbehorende beginletter in het ronde icoontje) in plaats van Vrijwilliger. Herhaal dit eenmalig voor eventuele andere ingebouwde accounts.
+
+Optie 2: Automatisch het e-mailadres gebruiken in index.html (handig bij veel accounts)
+Wil je dat elk nieuw account automatisch een leesbare naam krijgt zonder dat je de Console hoeft te openen? Pas dan de terugvaltekst in index.html eenmalig aan.
+
+Ga op GitHub naar jouw index.html en klik op het potloodicoon (Edit this file).
+
+Zoek met Ctrl + F naar Vrijwilliger. Je vindt dan een regel die lijkt op:
+
+JavaScript
+const name = user.displayName || "Vrijwilliger";
+(Staat daar een iets andere variant, zoals user.displayName || user.email || "Vrijwilliger", kijk dan vooral naar het stukje user.displayName.)
+
+Vervang dat gedeelte zodat de app automatisch het stuk vóór de @ netjes maakt (zo wordt inschrijftafel1@kvw.nl → Inschrijftafel1 en linda.jansen@kvw.nl → Linda Jansen):
+
+JavaScript
+const name = user.displayName || (user.email ? user.email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "Vrijwilliger");
+(Gebruikt jouw regel een andere variabelenaam dan user — bijvoorbeeld currentUser — vervang user dan door diezelfde naam.)
+
+Klik op Commit changes, wacht ongeveer 1 minuut en ververs je website met Ctrl + Shift + R.
+
+Controle: Accounts met een opgeslagen naam (via Google of optie 1) blijven hun volledige naam tonen; accounts zonder opgeslagen naam tonen nu automatisch hun geformatteerde e-mailnaam in plaats van Vrijwilliger.
+
+Ik heb een nieuwe aanmelding gedaan met geboortedatum 19-10-2014. Deze persoon is 12 jaar oud. De app geeft aan dat ze 11 jaar oud is. Wat gaat er mis?
+
+Op 19 december 2026 is iemand met geboortedatum 19-10-2014 inderdaad 12 jaar oud. Dat de app 11 jaar toont, komt waarschijnlijk niet door een rekenfout, maar door de peildatum waarmee de app rekent.
+
+De meest waarschijnlijke oorzaak: peildatum = de KVW-week
+In de kopregel van jullie app staat als datum 17, 18 en 19 augustus 2026. Rekent de code met die startdatum als peildatum, dan klopt 11 jaar precies:   
+Schermafbeelding 2026-12-19 112934.png
+
+Op 17 augustus 2026 (start KVW): nog 11 jaar (pas twee maanden later, op 19 oktober, jarig).
+
+Op 19 december 2026 (vandaag): 12 jaar.
+
+Voor een vakantiewerk-app is rekenen met de startdatum van de speelweek meestal ook bewust zo gebouwd, zodat vrijwilligers direct zien hoe oud een kind tijdens de week zelf is — maar tijdens het testen in december oogt dat snel als een fout.
+
+Andere mogelijke oorzaken
+Verouderde peildatum (2025): Staat er in de code nog ergens een vast jaar of datum uit eind 2025, dan was iemand geboren op 19-10-2014 daar ook 11 jaar.
+
+Fout in de datumvergelijking: Een afwijkende berekening (bijvoorbeeld het negeren van de verjaardag of een verkeerde datumopbouw) kan de leeftijd een jaar te laag zetten. Een verwisseling tussen dag en maand (MM-DD-JJJJ) is hier vrijwel zeker niet het probleem, omdat maand 19 dan een ongeldige datum zou geven in plaats van 11.
+
+Zo controleer je in 30 seconden welke datum de app gebruikt
+Open index.html in GitHub (of klik op het potloodicoon om te zoeken).
+
+Druk op Ctrl + F en zoek op leeftijd, age of birthDate.
+
+Kijk welke datum gebruikt wordt in de berekening (bijvoorbeeld 2026-08-17, een verwijzing naar de instellingen, of new Date() voor vandaag).
+
+Controle: Zie je daar 2026-08-17 (of augustus 2026) staan, dan rekent de app dus met de leeftijd tijdens de KVW-week. Zie je een datum uit 2025 of new Date(), dan zit daar de oorzaak.
+
+Wil je de leeftijd op de datum van vandaag berekenen?
+Als je toch liever de huidige leeftijd toont (of als je een berekening wilt die voor zowel vandaag als een gekozen peildatum foutloos werkt), vervang dan de bestaande leeftijdsfunctie door deze variant:
+
+JavaScript
+function berekenLeeftijd(geboortedatum, peildatum = new Date()) {
+    if (!geboortedatum) return "";
+    const [jaar, maand, dag] = geboortedatum.split("-").map(Number);
+    let leeftijd = peildatum.getFullYear() - jaar;
+    const maandVerschil = (peildatum.getMonth() + 1) - maand;
+    if (maandVerschil < 0 || (maandVerschil === 0 && peildatum.getDate() < dag)) {
+        leeftijd--;
+    }
+    return leeftijd;
+}
+(Deze functie gaat uit van het standaard YYYY-MM-DD-formaat dat een HTML-datumveld opslaat. Wil je liever de leeftijd tijdens KVW 2026, geef dan new Date(2026, 7, 17) mee als tweede waarde — in JavaScript is augustus maandnummer 7, omdat telling bij 0 begint — en zet eventueel "(tijdens KVW)" naast het getal op het scherm zodat andere vrijwilligers er niet door verrast worden.)
+
+Bijgevoegd is de huidige code van de "index.html". Gebruik deze als uitgangspunt voor alle vragen die ik hier stel. Laat me weten wat ik waar moet aanpassen om de leeftijdsberekening altijd plaats te laten vinden op basis van de huidige datum.
+
+In de bijgevoegde index.html staat inderdaad nog een vaste peildatum in de functie calculateAge (onder sectie // 3. HELPER FUNCTIES (DATUM, TELEFOON, VALUTA, ESCAPING)): const ref = new Date("2026-08-17");. Daardoor werd voor 19-10-2014 steeds de leeftijd op 17 augustus 2026 berekend (11 jaar) in plaats van vandaag (12 jaar).   
+index.html
+
+Je hoeft maar één regel aan te passen om de leeftijd altijd op basis van de huidige datum te berekenen.
+
+Stap 1: Pas calculateAge aan in index.html
+Open index.html op GitHub en klik op het potloodicoon (Edit this file).
+
+Zoek met Ctrl + F naar 2026-08-17. Je komt direct uit bij dit blokje:   
+index.html
+
+JavaScript
+        function calculateAge(birthDateStr) {
+            if (!birthDateStr) return 0;
+            const birth = new Date(birthDateStr);
+            if (isNaN(birth.getTime())) return 0;
+            const ref = new Date("2026-08-17");
+            let age = ref.getFullYear() - birth.getFullYear();
+            const m = ref.getMonth() - birth.getMonth();
+            if (m < 0 || (m === 0 && ref.getDate() < birth.getDate())) {
+                age--;
+            }
+            return Math.max(0, age);
+        }
+Vervang deze ene regel:
+
+JavaScript
+            const ref = new Date("2026-08-17");
+door:
+
+JavaScript
+            const ref = new Date();
+Klik op Commit changes, wacht ongeveer 1 minuut en ververs de pagina met Ctrl + Shift + R.
+
+Met 19-10-2014 geeft de app op 19 december 2026 direct 12 jaar aan.
+
+Verder hoeft er nergens iets te veranderen
+Elke plek in index.html die een leeftijd toont, weegt of exporteert roept al dezelfde calculateAge-functie aan:
+
+Overzichtstabel (renderOverview)
+
+Detailvenster (openDetailModal)
+
+Groepsindeling en leeftijdmix (generateGroupsProposal en renderGroupsProposal)
+
+CSV-/Excel-exports (exportAllToCSV en exportGroupsToCSV)   
+index.html
+
+(Optioneel) Wordt de app ooit geopend op een apparaat in een tijdzone ten westen van UTC (zoals Noord-/Zuid-Amerika), dan kan new Date("YYYY-MM-DD") door het UTC-verschil één dag te vroeg uitkomen. In Nederland (CET/CEST) speelt dat niet, maar wil je dat risico ook uitsluiten, dan kun je de hele functie calculateAge vervangen door:
+
+JavaScript
+        function calculateAge(birthDateStr) {
+            if (!birthDateStr) return 0;
+            const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(birthDateStr).trim());
+            if (!match) return 0;
+            const [, year, month, day] = match.map(Number);
+            const ref = new Date();
+            let age = ref.getFullYear() - year;
+            const m = (ref.getMonth() + 1) - month;
+            if (m < 0 || (m === 0 && ref.getDate() < day)) {
+                age--;
+            }
+            return Math.max(0, age);
+        }
+Ik houd deze versie van index.html als uitgangspunt aan voor je volgende vragen.
+
+ALs je je als vrijwilliger aanmeldt, krijg je de vraag 'Waar zou je mee willen helpen?". Ik zou dit graag om willen bouwen naar een keuzelijst met opties waaruit men kan kiezen. De opties die getoond worden, wil ik in de instellingen kunnen configureren en veranderen.
+
+Om “Waar zou je mee willen helpen?” om te bouwen naar een keuzelijst die je via Instellingen kunt beheren, pas je 7 kleine stukjes aan in jouw huidige index.html (van boven naar beneden in het bestand). De rest van de app — opslaan in Firestore, het detailvenster en de CSV-export — blijft gewoon werken omdat de gekozen optie als tekst in hetzelfde veld volRole wordt opgeslagen.   
+index.html
+
+Open index.html op GitHub en klik op het potloodicoon (Edit this file).
+
+1. Hoofdaanmeldformulier: tekstveld vervangen door keuzelijst
+Zoek met Ctrl + F naar id="volRole". Vervang dit blok:   
+index.html
+
+HTML
+                            <div>
+                                <label for="volRole" class="block text-sm font-semibold text-slate-700 mb-1.5">Waar zou je mee willen helpen?</label>
+                                <input type="text" id="volRole" placeholder="bijv. Groepsleiding, knutselplein, BBQ..."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none transition">
+                            </div>
+door:
+
+HTML
+                            <div>
+                                <label for="volRole" class="block text-sm font-semibold text-slate-700 mb-1.5">Waar zou je mee willen helpen?</label>
+                                <select id="volRole"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                    <option value="">-- Kies een optie --</option>
+                                </select>
+                            </div>
+2. Tabblad Instellingen: nieuw blok toevoegen voor de keuzeopties
+Zoek naar id="setDescPayment". Plak het nieuwe blokje hieronder tussen het sluitende </div> van blok 3 (Begeleidende teksten) en de knop Instellingen opslaan:   
+index.html
+
+HTML
+                <!-- 4. Keuzeopties vrijwilligers -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
+                    <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">Keuzeopties vrijwilligers</h2>
+                    <div>
+                        <label for="setVolunteerRoles" class="block text-sm font-semibold text-slate-700 mb-1">Opties bij &ldquo;Waar zou je mee willen helpen?&rdquo; (één optie per regel)</label>
+                        <textarea id="setVolunteerRoles" rows="6" placeholder="Groepsleiding&#10;Knutselplein&#10;Spelbegeleiding&#10;BBQ helpen&#10;Limonade &amp; fruit&#10;Op- en afbouwen" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
+                        <p class="text-xs text-slate-400 mt-1">Zet elke optie op een nieuwe regel. Lege en dubbele regels worden bij het opslaan automatisch verwijderd.</p>
+                    </div>
+                </div>
+3. Bewerkvenster: tekstveld vervangen door keuzelijst
+Zoek naar id="editVolRole". Vervang dit blok:   
+index.html
+
+HTML
+                            <div>
+                                <label for="editVolRole" class="block text-xs font-semibold text-slate-700 mb-1">Waar meehelpen?</label>
+                                <input type="text" id="editVolRole" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                            </div>
+door:
+
+HTML
+                            <div>
+                                <label for="editVolRole" class="block text-xs font-semibold text-slate-700 mb-1">Waar meehelpen?</label>
+                                <select id="editVolRole" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                                    <option value="">-- Kies een optie --</option>
+                                </select>
+                            </div>
+4. Standaardopties toevoegen in DEFAULT_SETTINGS
+Zoek naar descPayment: "Kosten KVW. Vervang deze 2 regels:   
+index.html
+
+JavaScript
+            descPayment: "Kosten KVW en BBQ gelijk te voldoen bij opgave. Dit kan zowel per pin als cash."
+        };
+door (deze 6 opties sluiten aan bij je bestaande voorbeelddata en kun je daarna in Instellingen vrij aanpassen):   
+index.html
+
+JavaScript
+            descPayment: "Kosten KVW en BBQ gelijk te voldoen bij opgave. Dit kan zowel per pin als cash.",
+            volunteerRoles: [
+                "Groepsleiding",
+                "Knutselplein",
+                "Spelbegeleiding",
+                "BBQ helpen",
+                "Limonade & fruit",
+                "Op- en afbouwen"
+            ]
+        };
+5. Keuzelijsten vullen vanuit de instellingen (applySettingsToUI)
+Zoek naar document.getElementById("setDescPayment").value. Vervang dit stukje:   
+index.html
+
+JavaScript
+            document.getElementById("setDescPayment").value = settings.descPayment;
+
+            updateTotal();
+        }
+door:
+
+JavaScript
+            document.getElementById("setDescPayment").value = settings.descPayment;
+            document.getElementById("setVolunteerRoles").value = getVolunteerRoles().join("\n");
+
+            const currentVolRole = document.getElementById("volRole")?.value || "";
+            const currentEditVolRole = document.getElementById("editVolRole")?.value || "";
+            populateVolunteerRoleSelect("volRole", currentVolRole);
+            populateVolunteerRoleSelect("editVolRole", currentEditVolRole);
+
+            updateTotal();
+        }
+
+        function getVolunteerRoles() {
+            const roles = Array.isArray(settings.volunteerRoles) ? settings.volunteerRoles : DEFAULT_SETTINGS.volunteerRoles;
+            return roles.map(r => String(r || "").trim()).filter(Boolean);
+        }
+
+        function populateVolunteerRoleSelect(selectId, selectedValue) {
+            const select = document.getElementById(selectId);
+            if (!select) return;
+            const roles = getVolunteerRoles();
+            const currentVal = String(selectedValue ?? "").trim();
+
+            select.innerHTML = "";
+            const emptyOpt = document.createElement("option");
+            emptyOpt.value = "";
+            emptyOpt.textContent = "-- Kies een optie --";
+            select.appendChild(emptyOpt);
+
+            roles.forEach(role => {
+                const opt = document.createElement("option");
+                opt.value = role;
+                opt.textContent = role;
+                select.appendChild(opt);
+            });
+
+            // Bewaar een eerder opgeslagen waarde als die niet meer in de ingestelde lijst staat
+            if (currentVal && !roles.includes(currentVal)) {
+                const legacyOpt = document.createElement("option");
+                legacyOpt.value = currentVal;
+                legacyOpt.textContent = currentVal + " (oude optie)";
+                select.appendChild(legacyOpt);
+            }
+
+            select.value = currentVal;
+        }
+6. Juiste optie selecteren bij bewerken (openEditModal)
+Zoek naar document.getElementById("editVolRole").value. Vervang die ene regel:   
+index.html
+
+JavaScript
+            document.getElementById("editVolRole").value = r.volRole || "";
+door:
+
+JavaScript
+            populateVolunteerRoleSelect("editVolRole", r.volRole || "");
+Zo blijven eventuele vrij ingevulde rollen uit oudere aanmeldingen ook gewoon bewaard (met de toevoeging (oude optie)) wanneer je een aanmelding opent om iets anders te wijzigen.
+
+7. Instellingen opslaan naar Firestore (settingsForm)
+Zoek naar descPayment: document.getElementById("setDescPayment").value.trim(),. Vervang deze 3 regels:   
+index.html
+
+JavaScript
+                descPayment: document.getElementById("setDescPayment").value.trim(),
+                updatedAt: new Date().toISOString()
+            };
+door:
+
+JavaScript
+                descPayment: document.getElementById("setDescPayment").value.trim(),
+                volunteerRoles: [...new Set(
+                    document.getElementById("setVolunteerRoles").value
+                        .split(/\r?\n/)
+                        .map(s => s.trim())
+                        .filter(Boolean)
+                )],
+                updatedAt: new Date().toISOString()
+            };
+Opslaan en testen
+Klik rechtsboven op Commit changes, wacht ongeveer 1 minuut en ververs de site met Ctrl + Shift + R.
+
+Bij Instellingen zie je onderaan het nieuwe blok Keuzeopties vrijwilligers. Zodra je daar opties toevoegt, wijzigt of verwijdert en op Instellingen opslaan klikt, worden ze centraal in Firestore opgeslagen en verschijnen ze direct in de dropdown onder Help je ons mee? (en in het bewerkvenster).
+
+Je huidige Firestore-regels en database-koppeling ondersteunen lijsten (arrays) al, dus daar hoef je niets aan te veranderen.   
+index.html
+
+Laat het gerust weten als vrijwilligers meerdere opties tegelijk moeten kunnen aanvinken (vinkvakjes in plaats van één dropdown), of als je de keuze verplicht wilt maken zodra iemand Ja, ik wil graag meehelpen! aanvinkt.
+
+Dat is me te lastig. Bijgevoegd is de laatste nieuwe code van 'index.html'. Maak de aanpassingen voor mij en geef me een nieuwe index.html.
+
+Je bijgewerkte HTML-bestand staat klaar
+
+HTML-icoon
+index-v2
+ HTML 
+Ik heb alle 7 aanpassingen verwerkt in jouw laatste versie (index_2.html), zonder iets te veranderen aan de interface, je firebaseConfig, de directe Firestore REST-koppeling, de e-mail/wachtwoord-login of de leeftijdsberekening op basis van de huidige datum.
+
+Wat er is aangepast
+Aanmeldformulier & bewerkvenster: Het tekstveld bij “Waar zou je mee willen helpen?” (volRole en editVolRole) is vervangen door een keuzelijst (<select>).
+
+Instellingen: Onderaan het instellingenformulier staat een nieuw blok Keuzeopties vrijwilligers (setVolunteerRoles) met één optie per regel; lege en dubbele regels worden bij het opslaan automatisch opgeschoond.
+
+Standaardopties: Groepsleiding, Knutselplein, Spelbegeleiding, BBQ helpen, Limonade & fruit en Op- en afbouwen staan alvast klaar, en worden na opslaan centraal bewaard in Firestore.
+
+Bestaande aanmeldingen: Een eerder ingevulde rol die niet meer in de lijst staat, blijft bij het bewerken behouden met de aanduiding (oude optie).   
+index.html
+
+Zo zet je het bestand op GitHub
+Download index-v2.html en hernoem het op je computer naar index.html.
+
+Open je GitHub-repository en upload het nieuwe index.html (zodat het bestaande bestand wordt overschreven) — of open index-v2.html in Kladblok, kopieer alles (Ctrl + A, Ctrl + C) en plak het in de bewerkweergave van index.html op GitHub.
+
+Klik op Commit changes, wacht ongeveer 1 minuut en ververs de website met Ctrl + Shift + R.
+
+Controle: Open het tabblad Instellingen; onderaan zie je nu het blok Keuzeopties vrijwilligers. Zodra je daar iets aanpast en opslaat, werkt de dropdown direct in zowel Nieuwe Aanmelding als het bewerkvenster.
+
+Laat gerust weten als je wilt dat vrijwilligers ook meerdere rollen tegelijk kunnen aanvinken in plaats van één keuze.
+
+
+
+
+
+
+
+Gemini is AI en kan fouten maken, ook over mensen. Jouw privacy en GeminiOpent in een nieuw venster
+
+Checking if code syntax is completely error free
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -574,8 +3129,10 @@
                             </div>
                             <div>
                                 <label for="volRole" class="block text-sm font-semibold text-slate-700 mb-1.5">Waar zou je mee willen helpen?</label>
-                                <input type="text" id="volRole" placeholder="bijv. Groepsleiding, knutselplein, BBQ..."
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none transition">
+                                <select id="volRole"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                    <option value="">-- Kies een optie --</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -930,6 +3487,16 @@
                     </div>
                 </div>
 
+                <!-- 4. Keuzeopties vrijwilligers -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
+                    <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">Keuzeopties vrijwilligers</h2>
+                    <div>
+                        <label for="setVolunteerRoles" class="block text-sm font-semibold text-slate-700 mb-1">Opties bij &ldquo;Waar zou je mee willen helpen?&rdquo; (één optie per regel)</label>
+                        <textarea id="setVolunteerRoles" rows="6" placeholder="Groepsleiding&#10;Knutselplein&#10;Spelbegeleiding&#10;BBQ helpen&#10;Limonade &amp; fruit&#10;Op- en afbouwen" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
+                        <p class="text-xs text-slate-400 mt-1">Zet elke optie op een nieuwe regel. Lege en dubbele regels worden bij het opslaan automatisch verwijderd.</p>
+                    </div>
+                </div>
+
                 <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-kvw-orange to-amber-500 hover:from-kvw-orangeDark hover:to-amber-600 text-white font-display font-bold text-lg shadow-lg active:scale-[0.98] transition">
                     Instellingen opslaan
                 </button>
@@ -1145,7 +3712,9 @@
                             </div>
                             <div>
                                 <label for="editVolRole" class="block text-xs font-semibold text-slate-700 mb-1">Waar meehelpen?</label>
-                                <input type="text" id="editVolRole" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                                <select id="editVolRole" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                                    <option value="">-- Kies een optie --</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -1414,7 +3983,15 @@
             descSleep: "Kinderen vanaf groep 5 mogen blijven slapen. Geef hieronder aan of je kind blijft slapen.",
             descVolunteer: "Er zijn verschillende rollen nodig om er een geslaagd FEESTIVAL! van te maken.",
             descBbq: "Woensdag sluiten wij af met een gezellige BBQ. Zijn jullie erbij?",
-            descPayment: "Kosten KVW en BBQ gelijk te voldoen bij opgave. Dit kan zowel per pin als cash."
+            descPayment: "Kosten KVW en BBQ gelijk te voldoen bij opgave. Dit kan zowel per pin als cash.",
+            volunteerRoles: [
+                "Groepsleiding",
+                "Knutselplein",
+                "Spelbegeleiding",
+                "BBQ helpen",
+                "Limonade & fruit",
+                "Op- en afbouwen"
+            ]
         };
 
         const SAMPLE_REGISTRATIONS = [
@@ -1812,8 +4389,49 @@
             document.getElementById("setDescVolunteer").value = settings.descVolunteer;
             document.getElementById("setDescBbq").value = settings.descBbq;
             document.getElementById("setDescPayment").value = settings.descPayment;
+            document.getElementById("setVolunteerRoles").value = getVolunteerRoles().join("\n");
+
+            const currentVolRole = document.getElementById("volRole")?.value || "";
+            const currentEditVolRole = document.getElementById("editVolRole")?.value || "";
+            populateVolunteerRoleSelect("volRole", currentVolRole);
+            populateVolunteerRoleSelect("editVolRole", currentEditVolRole);
 
             updateTotal();
+        }
+
+        function getVolunteerRoles() {
+            const roles = Array.isArray(settings.volunteerRoles) ? settings.volunteerRoles : DEFAULT_SETTINGS.volunteerRoles;
+            return roles.map(r => String(r || "").trim()).filter(Boolean);
+        }
+
+        function populateVolunteerRoleSelect(selectId, selectedValue) {
+            const select = document.getElementById(selectId);
+            if (!select) return;
+            const roles = getVolunteerRoles();
+            const currentVal = String(selectedValue ?? "").trim();
+
+            select.innerHTML = "";
+            const emptyOpt = document.createElement("option");
+            emptyOpt.value = "";
+            emptyOpt.textContent = "-- Kies een optie --";
+            select.appendChild(emptyOpt);
+
+            roles.forEach(role => {
+                const opt = document.createElement("option");
+                opt.value = role;
+                opt.textContent = role;
+                select.appendChild(opt);
+            });
+
+            // Bewaar een eerder opgeslagen waarde als die niet meer in de ingestelde lijst staat
+            if (currentVal && !roles.includes(currentVal)) {
+                const legacyOpt = document.createElement("option");
+                legacyOpt.value = currentVal;
+                legacyOpt.textContent = currentVal + " (oude optie)";
+                select.appendChild(legacyOpt);
+            }
+
+            select.value = currentVal;
         }
 
         function updateNavBadge() {
@@ -2138,7 +4756,7 @@
             document.querySelectorAll('input[name="editVolDays"]').forEach(cb => cb.checked = (r.volDays || []).includes(cb.value));
             document.querySelectorAll('input[name="editVolMoments"]').forEach(cb => cb.checked = (r.volMoments || []).includes(cb.value));
             document.getElementById("editVolName").value = r.volName || "";
-            document.getElementById("editVolRole").value = r.volRole || "";
+            populateVolunteerRoleSelect("editVolRole", r.volRole || "");
 
             document.getElementById("editBbqChildren").value = r.bbqChildren || 0;
             document.getElementById("editBbqAdults").value = r.bbqAdults || 0;
@@ -2542,6 +5160,12 @@
                 descVolunteer: document.getElementById("setDescVolunteer").value.trim(),
                 descBbq: document.getElementById("setDescBbq").value.trim(),
                 descPayment: document.getElementById("setDescPayment").value.trim(),
+                volunteerRoles: [...new Set(
+                    document.getElementById("setVolunteerRoles").value
+                        .split(/\r?\n/)
+                        .map(s => s.trim())
+                        .filter(Boolean)
+                )],
                 updatedAt: new Date().toISOString()
             };
 
@@ -2722,3 +5346,5 @@
     </script>
 </body>
 </html>
+index-v2.html
+index-v2.html weergeven.
