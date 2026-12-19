@@ -162,7 +162,7 @@
 
             
             <p class="text-[11px] text-slate-400">
-                Alleen vrijwilligers die zijn toegevoegd in de Firebase Firestore Rules krijgen toegang tot de database.
+                Alleen geautoriseerde gebruikers hebben toegang tot deze pagina!
             </p>
         </div>
     </div>
@@ -1687,7 +1687,7 @@
                 mob.classList.add("hidden");
                 return;
             }
-            document.getElementById("userNameDesktop").textContent = user.displayName || "Vrijwilliger";
+            document.getElementById("userNameDesktop").textContent = user.displayName || (user.email ? user.email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "Vrijwilliger");
             document.getElementById("userEmailDesktop").textContent = user.email || "";
             const photoD = document.getElementById("userPhotoDesktop");
             const photoM = document.getElementById("userPhotoMobile");
