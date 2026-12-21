@@ -232,7 +232,7 @@
                     </button>
                     <button type="button" data-tab="groepen" onclick="switchTab('groepen')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
-                        <span>Groepsindeling (15)</span>
+                        <span>Groepsindeling (<span id="navGroupsCount">15</span>)</span>
                     </button>
                     <button type="button" id="tabBtnInstellingen" data-tab="instellingen" onclick="switchTab('instellingen')" class="hidden tab-btn flex-1 shrink-0 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -791,14 +791,14 @@
         </section>
 
         <!-- ===================================================== -->
-        <!-- TAB 3: GROEPSINDELING (15 GROEPJES)                   -->
+        <!-- TAB 3: GROEPSINDELING                                 -->
         <!-- ===================================================== -->
         <section id="tab-groepen" class="tab-panel hidden fade-in space-y-6">
             <div class="bg-gradient-to-r from-kvw-teal to-teal-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold">Groepsindeling</h2>
-                    <p class="text-white/90 text-sm mt-1">
-                        Automatisch voorstel op basis van vriendjes-voorkeuren, gelijkmatige groepsgroottes en gemixte leeftijden.
+                    <p id="groupsHeaderSubtitle" class="text-white/90 text-sm mt-1">
+                        Overzicht van de actuele groepsindeling op basis van vriendjes-voorkeuren en leeftijden.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 mt-4">
                         <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-2xl border border-white/20">
@@ -806,19 +806,23 @@
                             <span id="grpTotalKids" class="font-display text-xl font-bold">0</span>
                         </div>
                         <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-2xl border border-white/20">
+                            <span class="text-xs text-white/80 block">Ingedeeld</span>
+                            <span id="grpAssignedStats" class="font-display text-xl font-bold">0 / 0</span>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-2xl border border-white/20">
                             <span class="text-xs text-white/80 block">Gehonoreerde voorkeuren</span>
                             <span id="grpMatchStats" class="font-display text-xl font-bold">0 / 0 (0%)</span>
                         </div>
-                        <div class="bg-white/15 backdrop-blur px-3.5 py-2 rounded-2xl border border-white/20 flex items-center gap-2">
+                        <div id="groupCountWrap" class="hidden bg-white/15 backdrop-blur px-3.5 py-2 rounded-2xl border border-white/20 items-center gap-2">
                             <label for="groupCountInput" class="text-xs text-white/90 font-semibold">Aantal groepjes:</label>
-                            <input type="number" id="groupCountInput" value="15" min="2" max="30" onchange="generateGroupsProposal(true)"
+                            <input type="number" id="groupCountInput" value="15" min="2" max="30" onchange="handleGroupCountChange()"
                                 class="w-14 text-center py-1 rounded-lg bg-white text-slate-900 font-bold text-sm outline-none">
                         </div>
                     </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
-                    <button type="button" onclick="generateGroupsProposal(true)" class="py-3 px-5 rounded-2xl bg-kvw-yellow hover:bg-amber-300 text-slate-900 font-display font-bold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <button id="generateGroupsBtn" type="button" onclick="generateGroupsProposal(true)" class="hidden py-3 px-5 rounded-2xl bg-kvw-yellow hover:bg-amber-300 text-slate-900 font-display font-bold text-sm shadow-md active:scale-[0.98] transition items-center justify-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
                         <span>Nieuw voorstel genereren</span>
                     </button>
@@ -827,6 +831,34 @@
                         <span>Exporteer groepsindeling (Excel)</span>
                     </button>
                 </div>
+            </div>
+
+            <!-- Banner bij onopgeslagen conceptvoorstel (alleen zichtbaar voor beheerders) -->
+            <div id="unsavedProposalBanner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 fade-in">
+                <div class="text-sm text-amber-950">
+                    <p class="font-bold">Conceptvoorstel actief (nog niet opgeslagen)</p>
+                    <p class="text-xs text-amber-900 mt-0.5">Je kunt hieronder eerst nog kinderen verplaatsen. Klik op <strong>Indeling opslaan</strong> om de groepsnummers bij alle kinderen vast te leggen.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button id="discardGroupsProposalBtn" type="button" onclick="discardGroupsProposal()" class="px-4 py-2.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-semibold text-sm transition">
+                        Annuleren
+                    </button>
+                    <button id="saveGroupsProposalBtn" type="button" onclick="saveGroupsProposal()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
+                        Indeling opslaan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Info-melding als nog niet alle/geen kinderen zijn ingedeeld -->
+            <div id="groupsInfoBanner" class="hidden bg-sky-50 border border-sky-200 text-sky-900 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium"></div>
+
+            <!-- Niet-ingedeelde kinderen -->
+            <div id="unassignedGroupsBox" class="hidden bg-amber-50/70 border border-amber-200 rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display font-bold text-amber-950 text-base sm:text-lg">Nog niet ingedeeld</h3>
+                    <span id="grpUnassignedCount" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 font-bold text-xs">0</span>
+                </div>
+                <div id="unassignedGroupsList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
             </div>
 
             <div id="groupsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
@@ -1130,6 +1162,27 @@
                             <label for="editExtraInfo" class="block text-xs font-semibold text-slate-700 mb-1">Verdere informatie</label>
                             <textarea id="editExtraInfo" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Groepsindeling (alleen wijzigbaar door beheerder) -->
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <h4 class="font-display font-bold text-slate-800 text-sm uppercase tracking-wider">Groepsindeling</h4>
+                    <div id="editGroupAdminWrap" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <label for="editGroupNumber" class="block text-xs font-semibold text-indigo-950">Ingedeeld in groep</label>
+                            <p class="text-[11px] text-indigo-800/80">Kies een groepsnummer en klik onderaan op &ldquo;Wijzigingen opslaan&rdquo;.</p>
+                        </div>
+                        <select id="editGroupNumber" class="w-full sm:w-48 px-3.5 py-2 rounded-xl border border-indigo-300 bg-white focus:border-kvw-orange outline-none text-sm font-semibold text-slate-800">
+                            <option value="0">Niet ingedeeld</option>
+                        </select>
+                    </div>
+                    <div id="editGroupReadonlyWrap" class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-600">Groep:</span>
+                            <span id="editGroupReadonlyBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Nog niet ingedeeld</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Alleen een beheerder kan het groepsnummer aanpassen.</span>
                     </div>
                 </div>
 
@@ -1476,7 +1529,8 @@
                 "Op- en afbouwen"
             ],
             authorizedGoogleUsers: [],
-            settingsAdmins: []
+            settingsAdmins: [],
+            groupCount: 15
         };
 
         const SAMPLE_REGISTRATIONS = [
@@ -1501,6 +1555,7 @@
         let settings = { ...DEFAULT_SETTINGS };
         let registrations = [];
         let currentGroupsProposal = [];
+        let hasUnsavedGroupProposal = false;
         let confirmCallback = null;
 
         // ============================================================
@@ -1722,6 +1777,8 @@
             currentUser = null;
             currentSignInProvider = "";
             settings = { ...DEFAULT_SETTINGS };
+            currentGroupsProposal = [];
+            hasUnsavedGroupProposal = false;
             updateSettingsAccessUI();
             document.getElementById("dbStatusBar").classList.add("hidden");
             document.getElementById("permissionDeniedBanner").classList.add("hidden");
@@ -1909,7 +1966,9 @@
                 updateNavBadge();
                 renderOverview();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
-                    generateGroupsProposal(false);
+                    if (!hasUnsavedGroupProposal) {
+                        renderGroups();
+                    }
                 }
 
                 setDbStatus("connected", "Cloud: verbonden — " + list.length + " aanmelding" + (list.length === 1 ? "" : "en") + " geladen");
@@ -2013,6 +2072,79 @@
             return getSettingsAdmins().includes(email);
         }
 
+        function getConfiguredGroupCount() {
+            const raw = parseInt(settings.groupCount, 10);
+            const base = Number.isFinite(raw) ? raw : 15;
+            return Math.max(2, Math.min(30, base));
+        }
+
+        function getChildGroupNumber(record) {
+            const num = parseInt(record?.groupNumber, 10);
+            return Number.isFinite(num) && num >= 1 ? num : 0;
+        }
+
+        function formatGroupLabel(groupNum) {
+            const num = parseInt(groupNum, 10) || 0;
+            return num >= 1 ? ("Groep " + num) : "Nog niet ingedeeld";
+        }
+
+        function getMaxGroupOptionCount(extraNum) {
+            const configured = getConfiguredGroupCount();
+            const inputVal = parseInt(document.getElementById("groupCountInput")?.value, 10) || 0;
+            const highestAssigned = registrations.reduce((max, r) => Math.max(max, getChildGroupNumber(r)), 0);
+            const proposalCount = hasUnsavedGroupProposal ? currentGroupsProposal.length : 0;
+            return Math.max(configured, inputVal, highestAssigned, proposalCount, parseInt(extraNum, 10) || 0, 2);
+        }
+
+        function populateGroupSelect(selectEl, selectedGroupNum, maxGroups) {
+            if (!selectEl) return;
+            const selected = parseInt(selectedGroupNum, 10) || 0;
+            const limit = Math.max(maxGroups || getMaxGroupOptionCount(selected), selected, 2);
+            selectEl.innerHTML = "";
+
+            const noneOpt = document.createElement("option");
+            noneOpt.value = "0";
+            noneOpt.textContent = "Niet ingedeeld";
+            selectEl.appendChild(noneOpt);
+
+            for (let i = 1; i <= limit; i++) {
+                const opt = document.createElement("option");
+                opt.value = String(i);
+                opt.textContent = "Groep " + i;
+                selectEl.appendChild(opt);
+            }
+            selectEl.value = String(selected);
+        }
+
+        function updateGroupsAdminUI() {
+            const isAdmin = canAccessSettings(currentUser);
+            const genBtn = document.getElementById("generateGroupsBtn");
+            const countWrap = document.getElementById("groupCountWrap");
+            const subtitle = document.getElementById("groupsHeaderSubtitle");
+            const unsavedBanner = document.getElementById("unsavedProposalBanner");
+
+            if (genBtn) {
+                genBtn.classList.toggle("hidden", !isAdmin);
+                genBtn.classList.toggle("flex", isAdmin);
+            }
+            if (countWrap) {
+                countWrap.classList.toggle("hidden", !isAdmin);
+                countWrap.classList.toggle("flex", isAdmin);
+            }
+            if (subtitle) {
+                subtitle.textContent = isAdmin
+                    ? "Overzicht van de opgeslagen groepsindeling. Als beheerder kun je een nieuw voorstel genereren of per kind het groepsnummer aanpassen."
+                    : "Overzicht van de actuele groepsindeling. Alleen een beheerder kan een voorstel genereren of groepsnummers aanpassen.";
+            }
+            if (!isAdmin && hasUnsavedGroupProposal) {
+                hasUnsavedGroupProposal = false;
+                currentGroupsProposal = [];
+            }
+            if (unsavedBanner) {
+                unsavedBanner.classList.toggle("hidden", !(isAdmin && hasUnsavedGroupProposal));
+            }
+        }
+
         function updateSettingsAccessUI() {
             const hasAccess = canAccessSettings(currentUser);
             const tabBtn = document.getElementById("tabBtnInstellingen");
@@ -2023,6 +2155,10 @@
             }
             if (!hasAccess && tabPanel && !tabPanel.classList.contains("hidden")) {
                 switchTab("aanmelden");
+            }
+            updateGroupsAdminUI();
+            if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                renderGroups();
             }
         }
 
@@ -2072,8 +2208,8 @@
 
             if (tabName === "overzicht") renderOverview();
             if (tabName === "groepen") {
-                if (currentGroupsProposal.length === 0) generateGroupsProposal(false);
-                else renderGroupsProposal();
+                updateGroupsAdminUI();
+                renderGroups();
             }
         }
 
@@ -2112,6 +2248,12 @@
             document.getElementById("setDescBbq").value = settings.descBbq;
             document.getElementById("setDescPayment").value = settings.descPayment;
             document.getElementById("setVolunteerRoles").value = getVolunteerRoles().join("\n");
+            const navGroupsCountEl = document.getElementById("navGroupsCount");
+            if (navGroupsCountEl) navGroupsCountEl.textContent = String(getConfiguredGroupCount());
+            const groupCountInputEl = document.getElementById("groupCountInput");
+            if (groupCountInputEl && !hasUnsavedGroupProposal) {
+                groupCountInputEl.value = String(getConfiguredGroupCount());
+            }
             const googleUsersTextarea = document.getElementById("setAuthorizedGoogleUsers");
             if (googleUsersTextarea) {
                 googleUsersTextarea.value = getAuthorizedGoogleUsers().join("\n");
@@ -2515,7 +2657,8 @@
                 paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
                 kvwCost,
                 bbqCost,
-                totalCost: kvwCost + bbqCost
+                totalCost: kvwCost + bbqCost,
+                groupNumber: 0
             };
 
             if (IS_FIREBASE_CONFIGURED && db) {
@@ -2532,9 +2675,11 @@
             } else {
                 newEntry.id = "DEMO-" + Date.now();
                 registrations.unshift(newEntry);
-                currentGroupsProposal = [];
                 updateNavBadge();
                 renderOverview();
+                if (!document.getElementById("tab-groepen").classList.contains("hidden") && !hasUnsavedGroupProposal) {
+                    renderGroups();
+                }
                 resetRegistrationForm();
                 showToast("Aanmelding van " + newEntry.childName + " opgeslagen (Demo-modus)!");
             }
@@ -2601,7 +2746,9 @@
             const fBbq = document.getElementById("filterBbqOnly").checked;
 
             const filtered = registrations.filter(r => {
-                const hay = (r.childName + " " + r.address + " " + r.parentPhone + " " + r.friend1 + " " + r.friend2 + " " + (r.volName || "") + " " + (r.volPhone || "")).toLowerCase();
+                const gNum = getChildGroupNumber(r);
+                const gLabel = gNum ? ("groep " + gNum + " groep" + gNum) : "niet ingedeeld geen groep";
+                const hay = (r.childName + " " + r.address + " " + r.parentPhone + " " + r.friend1 + " " + r.friend2 + " " + (r.volName || "") + " " + (r.volPhone || "") + " " + gLabel).toLowerCase();
                 if (q && !hay.includes(q)) return false;
                 if (fSleep !== "all" && r.sleepover !== fSleep) return false;
                 if (fPay !== "all" && r.paymentMethod !== fPay) return false;
@@ -2622,9 +2769,16 @@
             tbody.innerHTML = filtered.map(r => {
                 const friendsText = [r.friend1, r.friend2].filter(Boolean).join(", ") || "-";
                 const hasBbq = ((Number(r.bbqChildren) || 0) + (Number(r.bbqAdults) || 0)) > 0;
+                const gNum = getChildGroupNumber(r);
+                const groupBadge = gNum >= 1
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">Groep ' + gNum + '</span>'
+                    : '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-semibold">Geen groep</span>';
                 return '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="py-3.5 px-4">' +
-                        '<p class="font-semibold text-slate-900">' + escapeHtml(r.childName) + '</p>' +
+                        '<div class="flex items-center gap-1.5 flex-wrap">' +
+                            '<p class="font-semibold text-slate-900">' + escapeHtml(r.childName) + '</p>' +
+                            groupBadge +
+                        '</div>' +
                         '<p class="text-xs text-slate-400">' + escapeHtml(r.parentPhone) + '</p>' +
                     '</td>' +
                     '<td class="py-3.5 px-4 font-medium">' + calculateAge(r.birthDate) + ' jaar</td>' +
@@ -2658,9 +2812,31 @@
         function openDetailModal(id) {
             const r = registrations.find(x => x.id === id);
             if (!r) return;
+            const gNum = getChildGroupNumber(r);
+            const isAdmin = canAccessSettings(currentUser);
+            const groupBadgeClass = gNum >= 1
+                ? "inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold"
+                : "inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-xs font-semibold";
+            const groupRowHtml = isAdmin
+                ? '<div class="col-span-2 flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-0.5 border-b border-slate-200">' +
+                      '<div class="flex items-center gap-2">' +
+                          '<span class="text-xs font-semibold text-slate-500">KVW Groep:</span>' +
+                          '<span id="detailGroupBadge" class="' + groupBadgeClass + '">' + escapeHtml(formatGroupLabel(gNum)) + '</span>' +
+                      '</div>' +
+                      '<div class="flex items-center gap-2">' +
+                          '<label for="detailGroupSelect" class="text-[11px] font-semibold text-slate-500">Wijzig:</label>' +
+                          '<select id="detailGroupSelect" class="px-2.5 py-1 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800 outline-none focus:border-kvw-orange"></select>' +
+                      '</div>' +
+                  '</div>'
+                : '<div class="col-span-2 flex items-center justify-between gap-2 pb-2.5 mb-0.5 border-b border-slate-200">' +
+                      '<span class="text-xs font-semibold text-slate-500">KVW Groep</span>' +
+                      '<span id="detailGroupBadge" class="' + groupBadgeClass + '">' + escapeHtml(formatGroupLabel(gNum)) + '</span>' +
+                  '</div>';
+
             document.getElementById("detailModalTitle").textContent = r.childName;
             document.getElementById("detailModalBody").innerHTML =
                 '<div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-4 rounded-2xl">' +
+                    groupRowHtml +
                     '<div><span class="text-xs text-slate-400 block">Geboortedatum / Leeftijd</span><span class="font-semibold">' + escapeHtml(r.birthDate) + ' (' + calculateAge(r.birthDate) + ' jr)</span></div>' +
                     '<div><span class="text-xs text-slate-400 block">Maat T-shirt</span><span class="font-semibold">' + escapeHtml(r.shirtSize) + '</span></div>' +
                     '<div class="col-span-2"><span class="text-xs text-slate-400 block">Woonadres</span><span class="font-semibold">' + escapeHtml(r.address) + '</span></div>' +
@@ -2681,6 +2857,13 @@
                     '<span>Betaald via <strong>' + escapeHtml(r.paymentMethod) + '</strong></span>' +
                     '<span class="font-display font-bold text-xl text-kvw-yellow">' + formatEuro(r.totalCost) + '</span>' +
                 '</div>';
+            if (isAdmin) {
+                const sel = document.getElementById("detailGroupSelect");
+                populateGroupSelect(sel, gNum, getMaxGroupOptionCount(gNum));
+                sel.addEventListener("change", () => {
+                    updateChildGroup(r.id, parseInt(sel.value, 10) || 0, sel, true);
+                });
+            }
             document.getElementById("detailModal").classList.remove("hidden");
         }
 
@@ -2713,6 +2896,24 @@
             document.querySelector('input[name="editHasMedication"][value="' + (r.hasMedication === "Ja" ? "Ja" : "Nee") + '"]').checked = true;
             document.getElementById("editMedicationDetail").value = r.medicationDetail || "";
             toggleEditConditionalField("medication");
+
+            const editGroupNum = getChildGroupNumber(r);
+            const canEditGroup = canAccessSettings(currentUser);
+            const editGroupAdminWrap = document.getElementById("editGroupAdminWrap");
+            const editGroupReadonlyWrap = document.getElementById("editGroupReadonlyWrap");
+            if (canEditGroup) {
+                editGroupAdminWrap.classList.remove("hidden");
+                editGroupReadonlyWrap.classList.add("hidden");
+                populateGroupSelect(document.getElementById("editGroupNumber"), editGroupNum, getMaxGroupOptionCount(editGroupNum));
+            } else {
+                editGroupAdminWrap.classList.add("hidden");
+                editGroupReadonlyWrap.classList.remove("hidden");
+                const roBadge = document.getElementById("editGroupReadonlyBadge");
+                roBadge.textContent = formatGroupLabel(editGroupNum);
+                roBadge.className = editGroupNum >= 1
+                    ? "inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold"
+                    : "inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-xs font-semibold";
+            }
 
             document.querySelector('input[name="editSleepover"][value="' + (r.sleepover === "ja" ? "ja" : "nee") + '"]').checked = true;
 
@@ -2883,21 +3084,47 @@
                 updatedAt: new Date().toISOString()
             };
 
+            if (canAccessSettings(currentUser)) {
+                updatedData.groupNumber = parseInt(document.getElementById("editGroupNumber").value, 10) || 0;
+            }
+
+            const syncEditedChildInProposal = (updatedChild) => {
+                if (!hasUnsavedGroupProposal) return;
+                currentGroupsProposal.forEach(g => {
+                    g.members = g.members.filter(m => m.id !== updatedChild.id);
+                });
+                const gNum = canAccessSettings(currentUser)
+                    ? getChildGroupNumber(updatedChild)
+                    : getChildGroupNumber(registrations[idx]);
+                if (gNum >= 1) {
+                    let targetGroup = currentGroupsProposal.find(g => g.number === gNum);
+                    if (targetGroup) targetGroup.members.push(updatedChild);
+                }
+            };
+
             if (IS_FIREBASE_CONFIGURED && db) {
                 try {
                     await db.collection("registrations").doc(id).update(updatedData);
-                    currentGroupsProposal = [];
+                    const merged = { ...registrations[idx], ...updatedData };
+                    syncEditedChildInProposal(merged);
                     closeEditModal();
                     showToast("Aanmelding van " + childName + " bijgewerkt!");
                     await loadAllDataFromFirestore(false);
+                    if (hasUnsavedGroupProposal && !document.getElementById("tab-groepen").classList.contains("hidden")) {
+                        renderGroups();
+                    }
                 } catch (err) {
                     setDbStatus("error", "Cloud bijwerken mislukt: " + err.message);
                     showToast("Bijwerken mislukt: " + err.message, "error");
                 }
             } else {
-                registrations[idx] = { ...registrations[idx], ...updatedData };
-                currentGroupsProposal = [];
+                const merged = { ...registrations[idx], ...updatedData };
+                syncEditedChildInProposal(merged);
+                registrations[idx] = merged;
                 renderOverview();
+                if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                    renderGroups();
+                }
                 closeEditModal();
                 showToast("Aanmelding van " + childName + " bijgewerkt (Demo-modus)!");
             }
@@ -2928,18 +3155,28 @@
                 if (IS_FIREBASE_CONFIGURED && db) {
                     try {
                         await db.collection("registrations").doc(id).delete();
-                        currentGroupsProposal = [];
+                        if (hasUnsavedGroupProposal) {
+                            currentGroupsProposal.forEach(g => { g.members = g.members.filter(m => m.id !== id); });
+                        }
                         showToast("Aanmelding verwijderd.");
                         await loadAllDataFromFirestore(false);
+                        if (hasUnsavedGroupProposal && !document.getElementById("tab-groepen").classList.contains("hidden")) {
+                            renderGroups();
+                        }
                     } catch (err) {
                         setDbStatus("error", "Cloud verwijderen mislukt: " + err.message);
                         showToast("Verwijderen mislukt: " + err.message, "error");
                     }
                 } else {
                     registrations = registrations.filter(x => x.id !== id);
-                    currentGroupsProposal = [];
+                    if (hasUnsavedGroupProposal) {
+                        currentGroupsProposal.forEach(g => { g.members = g.members.filter(m => m.id !== id); });
+                    }
                     updateNavBadge();
                     renderOverview();
+                    if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                        renderGroups();
+                    }
                     showToast("Aanmelding verwijderd (Demo-modus).");
                 }
             });
@@ -2957,6 +3194,8 @@
                         registrations.forEach(r => batch.delete(db.collection("registrations").doc(r.id)));
                         await batch.commit();
                         currentGroupsProposal = [];
+                        hasUnsavedGroupProposal = false;
+                        updateGroupsAdminUI();
                         showToast("Alle aanmeldingen gewist uit Firestore.");
                         await loadAllDataFromFirestore(false);
                     } catch (err) {
@@ -2966,8 +3205,13 @@
                 } else {
                     registrations = [];
                     currentGroupsProposal = [];
+                    hasUnsavedGroupProposal = false;
+                    updateGroupsAdminUI();
                     updateNavBadge();
                     renderOverview();
+                    if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                        renderGroups();
+                    }
                     showToast("Alle aanmeldingen gewist (Demo-modus).");
                 }
             });
@@ -2984,10 +3228,12 @@
                         const batch = db.batch();
                         SAMPLE_REGISTRATIONS.forEach(item => {
                             const ref = db.collection("registrations").doc();
-                            batch.set(ref, { ...item, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
+                            batch.set(ref, { ...item, groupNumber: 0, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
                         });
                         await batch.commit();
                         currentGroupsProposal = [];
+                        hasUnsavedGroupProposal = false;
+                        updateGroupsAdminUI();
                         showToast("15 test-aanmeldingen toegevoegd aan Firestore!");
                         await loadAllDataFromFirestore(false);
                     } catch (err) {
@@ -2997,18 +3243,23 @@
                 } else {
                     const now = Date.now();
                     SAMPLE_REGISTRATIONS.forEach((item, i) => {
-                        registrations.push({ ...item, id: "DEMO-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
+                        registrations.push({ ...item, groupNumber: 0, id: "DEMO-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
                     });
                     currentGroupsProposal = [];
+                    hasUnsavedGroupProposal = false;
+                    updateGroupsAdminUI();
                     updateNavBadge();
                     renderOverview();
+                    if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                        renderGroups();
+                    }
                     showToast("15 test-aanmeldingen toegevoegd (Demo-modus)!");
                 }
             });
         }
 
         // ============================================================
-        // 10. TAB 3: GROEPSINDELING (15 GROEPJES)
+        // 10. TAB 3: GROEPSINDELING (OPGESLAGEN + CONCEPTVOORSTEL)
         // ============================================================
         function findChildByName(queryName) {
             const q = String(queryName || "").trim().toLowerCase();
@@ -3019,8 +3270,58 @@
             return match || null;
         }
 
+        function handleGroupCountChange() {
+            const input = document.getElementById("groupCountInput");
+            const val = Math.max(2, Math.min(30, parseInt(input.value, 10) || getConfiguredGroupCount()));
+            input.value = String(val);
+            if (!hasUnsavedGroupProposal) {
+                renderGroups();
+            }
+        }
+
+        function getSavedGroupsSnapshot() {
+            const numGroups = getMaxGroupOptionCount(0);
+            const groups = Array.from({ length: numGroups }, (_, i) => ({
+                number: i + 1,
+                members: []
+            }));
+            const unassigned = [];
+
+            registrations.forEach(r => {
+                const gNum = getChildGroupNumber(r);
+                if (gNum >= 1 && gNum <= numGroups) {
+                    groups[gNum - 1].members.push(r);
+                } else {
+                    unassigned.push(r);
+                }
+            });
+            return { groups, unassigned, numGroups };
+        }
+
+        function getActiveGroupsSnapshot() {
+            if (hasUnsavedGroupProposal && currentGroupsProposal.length > 0) {
+                const placedIds = new Set();
+                currentGroupsProposal.forEach(g => g.members.forEach(m => placedIds.add(m.id)));
+                const unassigned = registrations.filter(r => !placedIds.has(r.id));
+                return {
+                    groups: currentGroupsProposal,
+                    unassigned,
+                    numGroups: currentGroupsProposal.length
+                };
+            }
+            return getSavedGroupsSnapshot();
+        }
+
         function generateGroupsProposal(showNotification) {
-            const numGroups = Math.max(2, Math.min(30, parseInt(document.getElementById("groupCountInput").value, 10) || 15));
+            if (!canAccessSettings(currentUser)) {
+                showToast("Alleen een beheerder mag een voorstel voor de groepsindeling genereren.", "error");
+                return;
+            }
+
+            const inputEl = document.getElementById("groupCountInput");
+            const numGroups = Math.max(2, Math.min(30, parseInt(inputEl?.value, 10) || getConfiguredGroupCount()));
+            if (inputEl) inputEl.value = String(numGroups);
+
             const groups = Array.from({ length: numGroups }, (_, i) => ({
                 number: i + 1,
                 members: []
@@ -3028,7 +3329,10 @@
 
             if (registrations.length === 0) {
                 currentGroupsProposal = groups;
-                renderGroupsProposal();
+                hasUnsavedGroupProposal = false;
+                updateGroupsAdminUI();
+                renderGroups();
+                if (showNotification) showToast("Er zijn nog geen aanmeldingen om in te delen.", "error");
                 return;
             }
 
@@ -3093,50 +3397,311 @@
             });
 
             currentGroupsProposal = groups;
-            renderGroupsProposal();
-            if (showNotification) showToast("Nieuw voorstel voor " + numGroups + " groepjes gegenereerd!");
+            hasUnsavedGroupProposal = true;
+            updateGroupsAdminUI();
+            renderGroups();
+            if (showNotification) {
+                showToast("Conceptvoorstel voor " + numGroups + " groepjes gegenereerd. Klik op 'Indeling opslaan' om vast te leggen.");
+            }
         }
 
-        function renderGroupsProposal() {
-            const grid = document.getElementById("groupsGrid");
+        function discardGroupsProposal() {
+            hasUnsavedGroupProposal = false;
+            currentGroupsProposal = [];
+            const inputEl = document.getElementById("groupCountInput");
+            if (inputEl) inputEl.value = String(getConfiguredGroupCount());
+            updateGroupsAdminUI();
+            renderGroups();
+            showToast("Conceptvoorstel geannuleerd; opgeslagen indeling hersteld.");
+        }
+
+        async function saveGroupsProposal() {
+            if (!canAccessSettings(currentUser)) {
+                showToast("Alleen een beheerder mag de groepsindeling opslaan.", "error");
+                return;
+            }
+            if (!hasUnsavedGroupProposal || currentGroupsProposal.length === 0) return;
+
+            const saveBtn = document.getElementById("saveGroupsProposalBtn");
+            const discardBtn = document.getElementById("discardGroupsProposalBtn");
+            const genBtn = document.getElementById("generateGroupsBtn");
+            const setBusy = (busy, label) => {
+                if (saveBtn) {
+                    saveBtn.disabled = busy;
+                    saveBtn.textContent = label || "Indeling opslaan";
+                }
+                if (discardBtn) discardBtn.disabled = busy;
+                if (genBtn) genBtn.disabled = busy;
+            };
+
+            const assignedMap = new Map();
+            currentGroupsProposal.forEach(g => {
+                g.members.forEach(m => assignedMap.set(m.id, g.number));
+            });
+
+            const numGroups = Math.max(2, Math.min(30, currentGroupsProposal.length));
+            const changes = registrations
+                .map(r => ({
+                    reg: r,
+                    oldGroup: getChildGroupNumber(r),
+                    newGroup: assignedMap.get(r.id) || 0
+                }))
+                .filter(c => c.oldGroup !== c.newGroup);
+
+            const groupCountChanged = numGroups !== getConfiguredGroupCount();
+            if (changes.length === 0 && !groupCountChanged) {
+                hasUnsavedGroupProposal = false;
+                currentGroupsProposal = [];
+                updateGroupsAdminUI();
+                renderGroups();
+                showToast("Er waren geen wijzigingen om op te slaan.");
+                return;
+            }
+
+            const nowIso = new Date().toISOString();
+            setBusy(true, "Opslaan...");
+
+            try {
+                if (IS_FIREBASE_CONFIGURED && db) {
+                    if (groupCountChanged) {
+                        await db.collection("config").doc("settings").set(
+                            { groupCount: numGroups, updatedAt: nowIso },
+                            { merge: true }
+                        );
+                        settings.groupCount = numGroups;
+                    }
+                    for (let i = 0; i < changes.length; i++) {
+                        setBusy(true, "Opslaan (" + (i + 1) + "/" + changes.length + ")...");
+                        const c = changes[i];
+                        await db.collection("registrations").doc(c.reg.id).update({
+                            groupNumber: c.newGroup,
+                            updatedAt: nowIso
+                        });
+                        c.reg.groupNumber = c.newGroup;
+                        c.reg.updatedAt = nowIso;
+                    }
+                    hasUnsavedGroupProposal = false;
+                    currentGroupsProposal = [];
+                    applySettingsToUI();
+                    renderOverview();
+                    renderGroups();
+                    showToast("Groepsindeling opgeslagen (" + changes.length + " aanmelding" + (changes.length === 1 ? "" : "en") + " bijgewerkt)!");
+                    await loadAllDataFromFirestore(false);
+                } else {
+                    settings.groupCount = numGroups;
+                    changes.forEach(c => {
+                        c.reg.groupNumber = c.newGroup;
+                        c.reg.updatedAt = nowIso;
+                    });
+                    hasUnsavedGroupProposal = false;
+                    currentGroupsProposal = [];
+                    applySettingsToUI();
+                    renderOverview();
+                    renderGroups();
+                    showToast("Groepsindeling opgeslagen (Demo-modus, " + changes.length + " bijgewerkt)!");
+                }
+            } catch (err) {
+                console.error("Fout bij opslaan groepsindeling:", err);
+                setDbStatus("error", "Cloud groepsindeling opslaan mislukt: " + (err.message || err));
+                showToast("Opslaan van groepsindeling mislukt: " + (err.message || err), "error");
+            } finally {
+                setBusy(false, "Indeling opslaan");
+            }
+        }
+
+        async function updateChildGroup(childId, newGroupNumRaw, selectEl, fromDetailModal) {
+            if (!canAccessSettings(currentUser)) {
+                showToast("Alleen een beheerder mag het groepsnummer aanpassen.", "error");
+                return;
+            }
+            const child = registrations.find(r => r.id === childId);
+            if (!child) return;
+
+            const newGroupNum = Math.max(0, parseInt(newGroupNumRaw, 10) || 0);
+            const oldGroupNum = getChildGroupNumber(child);
+            if (newGroupNum === oldGroupNum) return;
+
+            if (selectEl) selectEl.disabled = true;
+            const nowIso = new Date().toISOString();
+
+            try {
+                if (IS_FIREBASE_CONFIGURED && db) {
+                    await db.collection("registrations").doc(childId).update({
+                        groupNumber: newGroupNum,
+                        updatedAt: nowIso
+                    });
+                }
+                child.groupNumber = newGroupNum;
+                child.updatedAt = nowIso;
+
+                if (hasUnsavedGroupProposal) {
+                    currentGroupsProposal.forEach(g => {
+                        g.members = g.members.filter(m => m.id !== childId);
+                    });
+                    if (newGroupNum >= 1) {
+                        const targetGroup = currentGroupsProposal.find(g => g.number === newGroupNum);
+                        if (targetGroup) targetGroup.members.push(child);
+                    }
+                }
+
+                if (fromDetailModal) {
+                    const badge = document.getElementById("detailGroupBadge");
+                    if (badge) {
+                        badge.textContent = formatGroupLabel(newGroupNum);
+                        badge.className = newGroupNum >= 1
+                            ? "inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold"
+                            : "inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-xs font-semibold";
+                    }
+                }
+
+                renderOverview();
+                if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
+                    renderGroups();
+                }
+
+                const destLabel = newGroupNum >= 1 ? ("Groep " + newGroupNum) : "Nog niet ingedeeld";
+                showToast(child.childName + " verplaatst naar " + destLabel + (IS_FIREBASE_CONFIGURED && db ? "." : " (Demo-modus)."));
+            } catch (err) {
+                console.error("Groepsnummer wijzigen mislukt:", err);
+                if (selectEl) selectEl.value = String(oldGroupNum);
+                setDbStatus("error", "Cloud groepswijziging mislukt: " + (err.message || err));
+                showToast("Groepsnummer aanpassen mislukt: " + (err.message || err), "error");
+            } finally {
+                if (selectEl) selectEl.disabled = false;
+            }
+        }
+
+        function moveChildInProposal(childId, newGroupNumRaw) {
+            if (!canAccessSettings(currentUser) || !hasUnsavedGroupProposal) return;
+            const child = registrations.find(r => r.id === childId);
+            if (!child) return;
+
+            const newGroupNum = Math.max(0, parseInt(newGroupNumRaw, 10) || 0);
+            currentGroupsProposal.forEach(g => {
+                g.members = g.members.filter(m => m.id !== childId);
+            });
+            if (newGroupNum >= 1) {
+                const targetGroup = currentGroupsProposal.find(g => g.number === newGroupNum);
+                if (targetGroup) targetGroup.members.push(child);
+            }
+            renderGroups();
+        }
+
+        function buildGroupMemberCardHtml(m, assignedGroupNum, groupByChildId, isAdmin, maxGroupOptions) {
+            const prefs = [m.friend1, m.friend2].map(s => String(s || "").trim()).filter(s => s && s.toLowerCase() !== "geen");
+            const badgeMeta = prefs.map(pName => {
+                const target = findChildByName(pName);
+                if (!target) {
+                    return { matched: false, html: '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">' + escapeHtml(pName) + ' (niet gevonden)</span>' };
+                }
+                const targetGroup = groupByChildId.get(target.id) || 0;
+                if (assignedGroupNum >= 1 && targetGroup === assignedGroupNum) {
+                    return { matched: true, html: '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">&#10003; ' + escapeHtml(target.childName) + '</span>' };
+                }
+                const reason = targetGroup >= 1 ? ("Groep " + targetGroup) : "niet ingedeeld";
+                return { matched: false, html: '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">' + escapeHtml(target.childName) + ' (' + reason + ')</span>' };
+            });
+
+            const sleepBadge = m.sleepover === "ja"
+                ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">Slaapt</span>'
+                : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">Dag</span>';
+
+            let optionsHtml = '<option value="0"' + (assignedGroupNum === 0 ? ' selected' : '') + '>Niet ingedeeld</option>';
+            for (let i = 1; i <= maxGroupOptions; i++) {
+                optionsHtml += '<option value="' + i + '"' + (assignedGroupNum === i ? ' selected' : '') + '>Groep ' + i + '</option>';
+            }
+
+            const selectHtml = isAdmin
+                ? '<div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">' +
+                      '<span class="text-[11px] text-slate-500 font-medium">Groep:</span>' +
+                      '<select data-group-child-id="' + escapeHtml(m.id) + '" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-semibold text-slate-800 outline-none focus:border-kvw-orange">' + optionsHtml + '</select>' +
+                  '</div>'
+                : '';
+
+            const html = '<div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                    '<button type="button" data-group-detail-id="' + escapeHtml(m.id) + '" class="font-semibold text-sm text-slate-900 hover:text-kvw-orange text-left transition truncate">' + escapeHtml(m.childName) + '</button>' +
+                    '<div class="flex items-center gap-1.5 shrink-0">' +
+                        sleepBadge +
+                        '<span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-600">' + calculateAge(m.birthDate) + ' jr</span>' +
+                    '</div>' +
+                '</div>' +
+                (badgeMeta.length ? '<div class="flex flex-wrap gap-1 mt-1.5">' + badgeMeta.map(b => b.html).join("") + '</div>' : '') +
+                selectHtml +
+            '</div>';
+
+            return {
+                html,
+                totalPrefs: badgeMeta.length,
+                matchedPrefs: badgeMeta.filter(b => b.matched).length
+            };
+        }
+
+        function renderGroups() {
+            const isAdmin = canAccessSettings(currentUser);
+            updateGroupsAdminUI();
+
+            const snapshot = getActiveGroupsSnapshot();
+            const groups = snapshot.groups;
+            const unassigned = snapshot.unassigned;
+            const maxGroupOptions = Math.max(groups.length, getMaxGroupOptionCount(0));
+
+            const groupByChildId = new Map();
+            groups.forEach(g => g.members.forEach(m => groupByChildId.set(m.id, g.number)));
+            unassigned.forEach(m => groupByChildId.set(m.id, 0));
+
             let totalPrefs = 0;
             let matchedPrefs = 0;
 
-            const cardsHtml = currentGroupsProposal.map(g => {
+            // Niet-ingedeelde kinderen
+            const unassignedBox = document.getElementById("unassignedGroupsBox");
+            const unassignedListEl = document.getElementById("unassignedGroupsList");
+            const unassignedCountEl = document.getElementById("grpUnassignedCount");
+            if (unassignedBox && unassignedListEl && unassignedCountEl) {
+                unassignedCountEl.textContent = String(unassigned.length);
+                if (unassigned.length > 0) {
+                    unassignedBox.classList.remove("hidden");
+                    unassignedListEl.innerHTML = unassigned.map(m => {
+                        const card = buildGroupMemberCardHtml(m, 0, groupByChildId, isAdmin, maxGroupOptions);
+                        totalPrefs += card.totalPrefs;
+                        matchedPrefs += card.matchedPrefs;
+                        return card.html;
+                    }).join("");
+                } else {
+                    unassignedBox.classList.add("hidden");
+                    unassignedListEl.innerHTML = "";
+                }
+            }
+
+            // Info-banner wanneer nog niet alles is ingedeeld
+            const infoBanner = document.getElementById("groupsInfoBanner");
+            const assignedCount = registrations.length - unassigned.length;
+            if (infoBanner) {
+                if (registrations.length > 0 && assignedCount === 0 && !hasUnsavedGroupProposal) {
+                    infoBanner.textContent = isAdmin
+                        ? "Nog geen kinderen ingedeeld. Klik op 'Nieuw voorstel genereren' om automatisch groepjes te maken, of kies hieronder direct een groep per kind."
+                        : "De groepsindeling is nog niet vastgelegd door de beheerder.";
+                    infoBanner.classList.remove("hidden");
+                } else if (!isAdmin && unassigned.length > 0) {
+                    infoBanner.textContent = unassigned.length + " kind" + (unassigned.length === 1 ? " is" : "eren zijn") + " nog niet ingedeeld. Alleen een beheerder kan groepsnummers aanpassen.";
+                    infoBanner.classList.remove("hidden");
+                } else {
+                    infoBanner.classList.add("hidden");
+                }
+            }
+
+            const grid = document.getElementById("groupsGrid");
+            const cardsHtml = groups.map(g => {
                 const ages = g.members.map(m => calculateAge(m.birthDate));
                 const avgAge = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1).replace(".", ",") : "-";
-                const memberIds = new Set(g.members.map(m => m.id));
 
                 const membersHtml = g.members.length === 0
                     ? '<p class="text-xs text-slate-400 italic py-2">Nog geen kinderen ingedeeld</p>'
                     : g.members.map(m => {
-                        const prefs = [m.friend1, m.friend2].map(s => String(s || "").trim()).filter(s => s && s.toLowerCase() !== "geen");
-                        const badges = prefs.map(pName => {
-                            totalPrefs++;
-                            const target = findChildByName(pName);
-                            if (target && memberIds.has(target.id)) {
-                                matchedPrefs++;
-                                return '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">&#10003; ' + escapeHtml(target.childName) + '</span>';
-                            } else {
-                                const reason = target ? "andere groep" : "niet gevonden";
-                                return '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">' + escapeHtml(pName) + ' (' + reason + ')</span>';
-                            }
-                        }).join("");
-
-                        const sleepBadge = m.sleepover === "ja"
-                            ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">Slaapt</span>'
-                            : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">Dag</span>';
-
-                        return '<div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">' +
-                            '<div class="flex items-center justify-between gap-2">' +
-                                '<span class="font-semibold text-sm text-slate-900">' + escapeHtml(m.childName) + '</span>' +
-                                '<div class="flex items-center gap-1.5">' +
-                                    sleepBadge +
-                                    '<span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-600">' + calculateAge(m.birthDate) + ' jr</span>' +
-                                '</div>' +
-                            '</div>' +
-                            (badges ? '<div class="flex flex-wrap gap-1 mt-1.5">' + badges + '</div>' : '') +
-                        '</div>';
+                        const card = buildGroupMemberCardHtml(m, g.number, groupByChildId, isAdmin, maxGroupOptions);
+                        totalPrefs += card.totalPrefs;
+                        matchedPrefs += card.matchedPrefs;
+                        return card.html;
                     }).join("");
 
                 return '<div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col">' +
@@ -3155,7 +3720,27 @@
             }).join("");
 
             grid.innerHTML = cardsHtml;
-            document.getElementById("grpTotalKids").textContent = registrations.length;
+
+            // Event listeners veilig koppelen (voorkomt quote-issues in IDs)
+            document.querySelectorAll('#tab-groepen [data-group-detail-id]').forEach(btn => {
+                btn.addEventListener("click", () => openDetailModal(btn.getAttribute("data-group-detail-id")));
+            });
+            if (isAdmin) {
+                document.querySelectorAll('#tab-groepen select[data-group-child-id]').forEach(sel => {
+                    sel.addEventListener("change", () => {
+                        const childId = sel.getAttribute("data-group-child-id");
+                        const nextGroup = parseInt(sel.value, 10) || 0;
+                        if (hasUnsavedGroupProposal) {
+                            moveChildInProposal(childId, nextGroup);
+                        } else {
+                            updateChildGroup(childId, nextGroup, sel, false);
+                        }
+                    });
+                });
+            }
+
+            document.getElementById("grpTotalKids").textContent = String(registrations.length);
+            document.getElementById("grpAssignedStats").textContent = assignedCount + " / " + registrations.length;
             const pct = totalPrefs > 0 ? Math.round((matchedPrefs / totalPrefs) * 100) : 100;
             document.getElementById("grpMatchStats").textContent = matchedPrefs + " / " + totalPrefs + " (" + pct + "%)";
         }
@@ -3231,6 +3816,7 @@
                 )],
                 authorizedGoogleUsers,
                 settingsAdmins,
+                groupCount: getConfiguredGroupCount(),
                 updatedAt: new Date().toISOString()
             };
 
@@ -3273,7 +3859,7 @@
                 return;
             }
             const headers = [
-                "Naam kind", "Geboortedatum", "Leeftijd", "Woonadres", "Telefoon ouders",
+                "Naam kind", "Geboortedatum", "Leeftijd", "Groep", "Woonadres", "Telefoon ouders",
                 "Allergieën (Ja/Nee)", "Allergieën toelichting", "Medicatie (Ja/Nee)", "Medicatie toelichting",
                 "Maat T-shirt", "Vriendje 1", "Vriendje 2", "Noodcontact naam", "Noodcontact telefoon",
                 "Verdere informatie", "Blijft slapen", "KVW bedrag",
@@ -3292,6 +3878,7 @@
                 csvCell(r.childName),
                 csvCell(r.birthDate),
                 csvCell(calculateAge(r.birthDate)),
+                csvCell(getChildGroupNumber(r) >= 1 ? ("Groep " + getChildGroupNumber(r)) : "Niet ingedeeld"),
                 csvCell(r.address),
                 excelPhoneCell(r.parentPhone),
                 csvCell(r.hasAllergies),
@@ -3354,10 +3941,10 @@
         }
 
         function exportGroupsToCSV() {
-            if (currentGroupsProposal.length === 0) generateGroupsProposal(false);
+            const snapshot = getActiveGroupsSnapshot();
             const headers = ["Groep", "Naam kind", "Leeftijd", "Blijven slapen", "Vriendje 1", "Vriendje 2", "Telefoon ouders"];
             const rows = [];
-            currentGroupsProposal.forEach(g => {
+            snapshot.groups.forEach(g => {
                 g.members.forEach(m => {
                     rows.push([
                         csvCell("Groep " + g.number),
@@ -3370,13 +3957,26 @@
                     ].join(";"));
                 });
             });
+            snapshot.unassigned.forEach(m => {
+                rows.push([
+                    csvCell("Niet ingedeeld"),
+                    csvCell(m.childName),
+                    csvCell(calculateAge(m.birthDate)),
+                    csvCell(m.sleepover === "ja" ? "Ja" : "Nee"),
+                    csvCell(m.friend1),
+                    csvCell(m.friend2),
+                    excelPhoneCell(m.parentPhone)
+                ].join(";"));
+            });
             if (rows.length === 0) {
                 showToast("Geen kinderen om te exporteren.", "error");
                 return;
             }
             const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
             downloadCSV(csv, "KVW-Herkenbosch-Groepsindeling-" + new Date().toISOString().slice(0, 10) + ".csv");
-            showToast("Excel (CSV) groepsindeling gedownload!");
+            showToast(hasUnsavedGroupProposal
+                ? "Excel (CSV) van het conceptvoorstel gedownload (nog niet opgeslagen)."
+                : "Excel (CSV) groepsindeling gedownload!");
         }
 
         // ============================================================
@@ -3400,7 +4000,7 @@
                 }));
                 updateNavBadge();
                 renderOverview();
-                generateGroupsProposal(false);
+                renderGroups();
                 return;
             }
 
@@ -3414,6 +4014,8 @@
                     currentSignInProvider = "";
                     registrations = [];
                     settings = { ...DEFAULT_SETTINGS };
+                    currentGroupsProposal = [];
+                    hasUnsavedGroupProposal = false;
                     updateUserUI(null);
                     applySettingsToUI();
                     updateNavBadge();
