@@ -356,19 +356,11 @@
                             <label for="shirtSize" class="block text-sm font-semibold text-slate-700 mb-1.5">
                                 Maat T-shirt <span class="text-rose-500">*</span>
                             </label>
-                            <select id="shirtSize" required
+                            <select id="shirtSize" required onchange="clearShirtSizeError('shirtSize', 'shirtSizeError')"
                                 class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
                                 <option value="">-- Kies een maat --</option>
-                                <option value="116">116</option>
-                                <option value="128">128</option>
-                                <option value="140">140</option>
-                                <option value="152">152</option>
-                                <option value="164">164</option>
-                                <option value="XS">XS</option>
-                                <option value="S">S</option>
-                                <option value="M">M</option>
-                                <option value="L">L</option>
                             </select>
+                            <p id="shirtSizeError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                         </div>
 
                         <!-- Contactpersoon noodgeval -->
@@ -573,6 +565,21 @@
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
                                 <p id="volPhoneError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                             </div>
+                            <div>
+                                <label for="volEmail" class="block text-sm font-semibold text-slate-700 mb-1.5">E-mailadres vrijwilliger <span class="text-rose-500">*</span></label>
+                                <input type="email" id="volEmail" placeholder="naam@voorbeeld.nl"
+                                    oninput="validateEmailLive('volEmail', 'volEmailError')"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                <p id="volEmailError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                            </div>
+                            <div>
+                                <label for="volShirtSize" class="block text-sm font-semibold text-slate-700 mb-1.5">Maat T-shirt vrijwilliger <span class="text-rose-500">*</span></label>
+                                <select id="volShirtSize" onchange="clearShirtSizeError('volShirtSize', 'volShirtSizeError')"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                    <option value="">-- Kies een maat --</option>
+                                </select>
+                                <p id="volShirtSizeError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -743,28 +750,23 @@
 
                         <div>
                             <label for="volOnlyEmail" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                E-mailadres <span class="text-xs font-normal text-slate-400">(optioneel)</span>
+                                E-mailadres <span class="text-rose-500">*</span>
                             </label>
-                            <input type="email" id="volOnlyEmail" placeholder="naam@voorbeeld.nl"
-                                oninput="clearVolNameError('volOnlyEmail', 'volOnlyEmailError')"
+                            <input type="email" id="volOnlyEmail" required placeholder="naam@voorbeeld.nl"
+                                oninput="validateEmailLive('volOnlyEmail', 'volOnlyEmailError')"
                                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
                             <p id="volOnlyEmailError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                         </div>
 
                         <div>
                             <label for="volOnlyShirtSize" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                Maat T-shirt <span class="text-xs font-normal text-slate-400">(optioneel)</span>
+                                Maat T-shirt <span class="text-rose-500">*</span>
                             </label>
-                            <select id="volOnlyShirtSize"
+                            <select id="volOnlyShirtSize" required onchange="clearShirtSizeError('volOnlyShirtSize', 'volOnlyShirtSizeError')"
                                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
-                                <option value="">-- Niet opgegeven --</option>
-                                <option value="XS">XS</option>
-                                <option value="S">S</option>
-                                <option value="M">M</option>
-                                <option value="L">L</option>
-                                <option value="XL">XL</option>
-                                <option value="XXL">XXL</option>
+                                <option value="">-- Kies een maat --</option>
                             </select>
+                            <p id="volOnlyShirtSizeError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                         </div>
 
                         <div class="sm:col-span-2">
@@ -1296,7 +1298,25 @@
                     </div>
                 </div>
 
-                <!-- 5. Geautoriseerde Google-accounts -->
+                <!-- 5. T-shirt maten (alleen beheerder) -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
+                    <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">T-shirt maten</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="setChildShirtSizes" class="block text-sm font-semibold text-slate-700 mb-1">Maten voor kinderen (één per regel)</label>
+                            <textarea id="setChildShirtSizes" rows="7" oninput="clearShirtSizeError('setChildShirtSizes', 'setChildShirtSizesError')" placeholder="116&#10;128&#10;140&#10;152&#10;164&#10;XS&#10;S&#10;M&#10;L" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
+                            <p id="setChildShirtSizesError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        </div>
+                        <div>
+                            <label for="setVolunteerShirtSizes" class="block text-sm font-semibold text-slate-700 mb-1">Maten voor vrijwilligers / leiding (één per regel)</label>
+                            <textarea id="setVolunteerShirtSizes" rows="7" oninput="clearShirtSizeError('setVolunteerShirtSizes', 'setVolunteerShirtSizesError')" placeholder="XS&#10;S&#10;M&#10;L&#10;XL&#10;XXL" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
+                            <p id="setVolunteerShirtSizesError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400">Zet elke maat op een nieuwe regel (minimaal 1 maat per lijst). Lege en dubbele regels worden bij het opslaan automatisch opgeschoond. Bestaande aanmeldingen met een later verwijderde maat blijven bij het bewerken behouden als oude optie.</p>
+                </div>
+
+                <!-- 6. Geautoriseerde Google-accounts -->
                 <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
                     <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">Geautoriseerde Google-accounts</h2>
                     <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-950 space-y-1.5">
@@ -1313,7 +1333,7 @@
                     </div>
                 </div>
 
-                <!-- 6. Toegang tot Instellingen -->
+                <!-- 7. Toegang tot Instellingen -->
                 <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100 space-y-4">
                     <h2 class="font-display text-xl font-bold text-slate-900 pb-3 border-b border-slate-100">Toegang tot Instellingen</h2>
                     <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-2">
@@ -1432,17 +1452,10 @@
                         </div>
                         <div>
                             <label for="editShirtSize" class="block text-xs font-semibold text-slate-700 mb-1">Maat T-shirt *</label>
-                            <select id="editShirtSize" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-sm">
-                                <option value="116">116</option>
-                                <option value="128">128</option>
-                                <option value="140">140</option>
-                                <option value="152">152</option>
-                                <option value="164">164</option>
-                                <option value="XS">XS</option>
-                                <option value="S">S</option>
-                                <option value="M">M</option>
-                                <option value="L">L</option>
+                            <select id="editShirtSize" required onchange="clearShirtSizeError('editShirtSize', 'editShirtSizeError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-sm">
+                                <option value="">-- Kies een maat --</option>
                             </select>
+                            <p id="editShirtSizeError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
                         </div>
                         <div>
                             <label for="editEmergencyName" class="block text-xs font-semibold text-slate-700 mb-1">Contactpersoon noodgeval *</label>
@@ -1565,7 +1578,7 @@
                             <p class="text-xs font-semibold text-slate-700 mb-1.5">Waar meehelpen? <span class="font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
                             <div id="editVolRolesContainer" class="flex flex-wrap gap-2 text-xs"></div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label for="editVolName" class="block text-xs font-semibold text-slate-700 mb-1">Naam vrijwilliger <span class="text-rose-500">*</span></label>
                                 <input type="text" id="editVolName" oninput="clearVolNameError('editVolName', 'editVolNameError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
@@ -1577,6 +1590,18 @@
                                 <p id="editVolPhoneError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
                             </div>
                             <div>
+                                <label for="editVolEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mailadres vrijwilliger <span class="text-rose-500">*</span></label>
+                                <input type="email" id="editVolEmail" placeholder="naam@voorbeeld.nl" oninput="validateEmailLive('editVolEmail', 'editVolEmailError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
+                                <p id="editVolEmailError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                            </div>
+                            <div>
+                                <label for="editVolShirtSize" class="block text-xs font-semibold text-slate-700 mb-1">Maat T-shirt vrijwilliger <span class="text-rose-500">*</span></label>
+                                <select id="editVolShirtSize" onchange="clearShirtSizeError('editVolShirtSize', 'editVolShirtSizeError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange font-medium">
+                                    <option value="">-- Kies een maat --</option>
+                                </select>
+                                <p id="editVolShirtSizeError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                            </div>
+                            <div class="sm:col-span-2">
                                 <label for="editVolType" class="block text-xs font-semibold text-slate-700 mb-1">Type inzet</label>
                                 <select id="editVolType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange font-medium">
                                     <option value="Vrijwilliger">Vrijwilliger</option>
@@ -1655,21 +1680,16 @@
                         <p id="editVolOnlyPhoneError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                     </div>
                     <div>
-                        <label for="editVolOnlyEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mailadres</label>
-                        <input type="email" id="editVolOnlyEmail" oninput="clearVolNameError('editVolOnlyEmail', 'editVolOnlyEmailError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                        <label for="editVolOnlyEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mailadres <span class="text-rose-500">*</span></label>
+                        <input type="email" id="editVolOnlyEmail" required placeholder="naam@voorbeeld.nl" oninput="validateEmailLive('editVolOnlyEmail', 'editVolOnlyEmailError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
                         <p id="editVolOnlyEmailError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                     </div>
                     <div>
-                        <label for="editVolOnlyShirtSize" class="block text-xs font-semibold text-slate-700 mb-1">Maat T-shirt</label>
-                        <select id="editVolOnlyShirtSize" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-sm">
-                            <option value="">-- Niet opgegeven --</option>
-                            <option value="XS">XS</option>
-                            <option value="S">S</option>
-                            <option value="M">M</option>
-                            <option value="L">L</option>
-                            <option value="XL">XL</option>
-                            <option value="XXL">XXL</option>
+                        <label for="editVolOnlyShirtSize" class="block text-xs font-semibold text-slate-700 mb-1">Maat T-shirt <span class="text-rose-500">*</span></label>
+                        <select id="editVolOnlyShirtSize" required onchange="clearShirtSizeError('editVolOnlyShirtSize', 'editVolOnlyShirtSizeError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-sm">
+                            <option value="">-- Kies een maat --</option>
                         </select>
+                        <p id="editVolOnlyShirtSizeError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                     </div>
                     <div class="sm:col-span-2">
                         <p class="text-xs font-semibold text-slate-700 mb-1.5">Type inzet</p>
@@ -1966,24 +1986,26 @@
                 "Limonade & fruit",
                 "Op- en afbouwen"
             ],
+            childShirtSizes: ["116", "128", "140", "152", "164", "XS", "S", "M", "L"],
+            volunteerShirtSizes: ["XS", "S", "M", "L", "XL", "XXL"],
             authorizedGoogleUsers: [],
             settingsAdmins: [],
             groupCount: 15
         };
 
         const SAMPLE_REGISTRATIONS = [
-            { childName: "Daan Jansen", birthDate: "2016-04-12", address: "Dorpsstraat 14, 6075 AM Herkenbosch", parentPhone: "0612345601", emergencyName: "Oma Annie", emergencyPhone: "0687654301", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Bram Peeters", friend2: "Lucas Vermeer", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Marieke Jansen", volPhone: "0612345601", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag"], volSchedule: { Maandag: ["Hele dag"], Woensdag: ["Hele dag"] }, volRole: "Groepsleiding", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
+            { childName: "Daan Jansen", birthDate: "2016-04-12", address: "Dorpsstraat 14, 6075 AM Herkenbosch", parentPhone: "0612345601", emergencyName: "Oma Annie", emergencyPhone: "0687654301", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Bram Peeters", friend2: "Lucas Vermeer", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Marieke Jansen", volPhone: "0612345601", volEmail: "marieke.jansen@voorbeeld.nl", volShirtSize: "M", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag"], volSchedule: { Maandag: ["Hele dag"], Woensdag: ["Hele dag"] }, volRole: "Groepsleiding", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
             { childName: "Bram Peeters", birthDate: "2016-09-02", address: "Kerkstraat 5, 6075 AB Herkenbosch", parentPhone: "0612345602", emergencyName: "Jan Peeters", emergencyPhone: "0687654302", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Cash", kvwCost: 50, bbqCost: 0, totalCost: 50 },
-            { childName: "Lucas Vermeer", birthDate: "2015-11-20", address: "Molenweg 19, 6075 CE Herkenbosch", parentPhone: "0612345603", emergencyName: "Marie Vermeer", emergencyPhone: "0687654303", hasAllergies: "Ja", allergiesDetail: "Hooikoorts", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "Bram Peeters", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Pieter Vermeer", volPhone: "0612345603", volDays: ["Dinsdag"], volMoments: ["Middag"], volSchedule: { Dinsdag: ["Middag"] }, volRole: "Spelbegeleiding", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
+            { childName: "Lucas Vermeer", birthDate: "2015-11-20", address: "Molenweg 19, 6075 CE Herkenbosch", parentPhone: "0612345603", emergencyName: "Marie Vermeer", emergencyPhone: "0687654303", hasAllergies: "Ja", allergiesDetail: "Hooikoorts", hasMedication: "Nee", medicationDetail: "", friend1: "Daan Jansen", friend2: "Bram Peeters", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Pieter Vermeer", volPhone: "0612345603", volEmail: "pieter.vermeer@voorbeeld.nl", volShirtSize: "L", volDays: ["Dinsdag"], volMoments: ["Middag"], volSchedule: { Dinsdag: ["Middag"] }, volRole: "Spelbegeleiding", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
             { childName: "Lisa de Vries", birthDate: "2019-09-23", address: "Roermondsestraat 8, 6075 AA Herkenbosch", parentPhone: "0612345604", emergencyName: "Mark de Vries", emergencyPhone: "0687654304", hasAllergies: "Ja", allergiesDetail: "Pinda's", hasMedication: "Nee", medicationDetail: "", friend1: "Fenna Bakker", friend2: "Saar Smit", extraInfo: "Heeft EpiPen bij zich", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 2, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 45, totalCost: 85 },
-            { childName: "Fenna Bakker", birthDate: "2019-03-14", address: "Beekstraat 22, 6075 BD Herkenbosch", parentPhone: "0612345605", emergencyName: "Petra Bakker", emergencyPhone: "0687654305", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Sanne Bakker", volPhone: "0612345605", volDays: ["Maandag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"] }, volRole: "Knutselplein", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
+            { childName: "Fenna Bakker", birthDate: "2019-03-14", address: "Beekstraat 22, 6075 BD Herkenbosch", parentPhone: "0612345605", emergencyName: "Petra Bakker", emergencyPhone: "0687654305", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Sanne Bakker", volPhone: "0612345605", volEmail: "sanne.bakker@voorbeeld.nl", volShirtSize: "S", volDays: ["Maandag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"] }, volRole: "Knutselplein", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
             { childName: "Saar Smit", birthDate: "2020-01-11", address: "Kasteellaan 7, 6075 EN Herkenbosch", parentPhone: "0612345606", emergencyName: "Tom Smit", emergencyPhone: "0687654306", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lisa de Vries", friend2: "Fenna Bakker", extraInfo: "", shirtSize: "116", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 40, bbqCost: 0, totalCost: 40 },
-            { childName: "Noah Hendrix", birthDate: "2015-01-30", address: "Kasteellaan 21, 6075 EN Herkenbosch", parentPhone: "0612345607", emergencyName: "Tante Petra", emergencyPhone: "0687654307", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Ja", medicationDetail: "Pufje bij benauwdheid", friend1: "Sem Willems", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Bas Hendrix", volPhone: "0612345607", volDays: ["Dinsdag"], volMoments: ["Ochtend", "Middag"], volSchedule: { Dinsdag: ["Ochtend", "Middag"] }, volRole: "Knutselplein", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 50, bbqCost: 0, totalCost: 50 },
+            { childName: "Noah Hendrix", birthDate: "2015-01-30", address: "Kasteellaan 21, 6075 EN Herkenbosch", parentPhone: "0612345607", emergencyName: "Tante Petra", emergencyPhone: "0687654307", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Ja", medicationDetail: "Pufje bij benauwdheid", friend1: "Sem Willems", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: true, volName: "Bas Hendrix", volPhone: "0612345607", volEmail: "bas.hendrix@voorbeeld.nl", volShirtSize: "XL", volDays: ["Dinsdag"], volMoments: ["Ochtend", "Middag"], volSchedule: { Dinsdag: ["Ochtend", "Middag"] }, volRole: "Knutselplein", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Pin", kvwCost: 50, bbqCost: 0, totalCost: 50 },
             { childName: "Sem Willems", birthDate: "2015-07-19", address: "Stationsweg 12, 6075 CA Herkenbosch", parentPhone: "0612345608", emergencyName: "Karin Willems", emergencyPhone: "0687654308", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Noah Hendrix", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 50, bbqCost: 35, totalCost: 85 },
-            { childName: "Evi Mulder", birthDate: "2018-05-16", address: "Beatrixstraat 9, 6075 BH Herkenbosch", parentPhone: "0612345610", emergencyName: "Anouk Mulder", emergencyPhone: "0687654310", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Tess Koning", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Anouk Mulder", volPhone: "0612345610", volDays: ["Woensdag"], volMoments: ["Avond"], volSchedule: { Woensdag: ["Avond"] }, volRole: "BBQ helpen", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
+            { childName: "Evi Mulder", birthDate: "2018-05-16", address: "Beatrixstraat 9, 6075 BH Herkenbosch", parentPhone: "0612345610", emergencyName: "Anouk Mulder", emergencyPhone: "0687654310", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Tess Koning", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: true, volName: "Anouk Mulder", volPhone: "0612345610", volEmail: "anouk.mulder@voorbeeld.nl", volShirtSize: "M", volDays: ["Woensdag"], volMoments: ["Avond"], volSchedule: { Woensdag: ["Avond"] }, volRole: "BBQ helpen", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 40, bbqCost: 35, totalCost: 75 },
             { childName: "Tess Koning", birthDate: "2018-08-29", address: "Hoofdstraat 44, 6075 AA Herkenbosch", parentPhone: "0612345611", emergencyName: "Rob Koning", emergencyPhone: "0687654311", hasAllergies: "Ja", allergiesDetail: "Lactose", hasMedication: "Nee", medicationDetail: "", friend1: "Evi Mulder", friend2: "", extraInfo: "", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Cash", kvwCost: 40, bbqCost: 22.5, totalCost: 62.5 },
             { childName: "Milan Vos", birthDate: "2017-02-05", address: "Meinweg 3, 6075 NA Herkenbosch", parentPhone: "0612345612", emergencyName: "Erik Vos", emergencyPhone: "0687654312", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Finn Meijer", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 35, totalCost: 85 },
-            { childName: "Finn Meijer", birthDate: "2017-06-18", address: "Schaapsweg 16, 6075 CM Herkenbosch", parentPhone: "0612345613", emergencyName: "Linda Meijer", emergencyPhone: "0687654313", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Milan Vos", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Linda Meijer", volPhone: "0612345613", volDays: ["Maandag", "Dinsdag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"], Dinsdag: ["Ochtend"] }, volRole: "Limonade & fruit", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
+            { childName: "Finn Meijer", birthDate: "2017-06-18", address: "Schaapsweg 16, 6075 CM Herkenbosch", parentPhone: "0612345613", emergencyName: "Linda Meijer", emergencyPhone: "0687654313", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Milan Vos", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: true, volName: "Linda Meijer", volPhone: "0612345613", volEmail: "linda.meijer@voorbeeld.nl", volShirtSize: "L", volDays: ["Maandag", "Dinsdag"], volMoments: ["Ochtend"], volSchedule: { Maandag: ["Ochtend"], Dinsdag: ["Ochtend"] }, volRole: "Limonade & fruit", bbqChildren: 1, bbqAdults: 1, paymentMethod: "Pin", kvwCost: 50, bbqCost: 22.5, totalCost: 72.5 },
             { childName: "Sophie Peters", birthDate: "2016-12-03", address: "Europalaan 25, 6075 BK Herkenbosch", parentPhone: "0612345614", emergencyName: "Opa Henk", emergencyPhone: "0687654314", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Lotte Kuipers", friend2: "", extraInfo: "", shirtSize: "152", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 0, bbqAdults: 0, paymentMethod: "Cash", kvwCost: 50, bbqCost: 0, totalCost: 50 },
             { childName: "Lotte Kuipers", birthDate: "2016-10-27", address: "Veldstraat 11, 6075 BE Herkenbosch", parentPhone: "0612345615", emergencyName: "Jeroen Kuipers", emergencyPhone: "0687654315", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "Sophie Peters", friend2: "", extraInfo: "", shirtSize: "140", sleepover: "ja", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 2, bbqAdults: 2, paymentMethod: "Pin", kvwCost: 50, bbqCost: 45, totalCost: 95 },
             { childName: "Mees Brouwer", birthDate: "2019-07-08", address: "Bosstraat 4, 6075 CB Herkenbosch", parentPhone: "0612345616", emergencyName: "Ingrid Brouwer", emergencyPhone: "0687654316", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "", friend2: "", extraInfo: "Eerste keer KVW!", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 35, totalCost: 75 }
@@ -1992,7 +2014,7 @@
         const SAMPLE_VOLUNTEERS = [
             { volName: "Tom Verhoeven", volPhone: "0623456701", volEmail: "tom.verhoeven@voorbeeld.nl", volType: "Leiding", volShirtSize: "L", volDays: ["Maandag", "Dinsdag", "Woensdag"], volMoments: ["Hele dag"], volSchedule: { Maandag: ["Hele dag"], Dinsdag: ["Hele dag"], Woensdag: ["Hele dag"] }, volRoles: ["Groepsleiding", "Spelbegeleiding"], volRole: "Groepsleiding, Spelbegeleiding", extraInfo: "EHBO-diploma aanwezig." },
             { volName: "Kim de Groot", volPhone: "0623456702", volEmail: "kim.degroot@voorbeeld.nl", volType: "Vrijwilliger", volShirtSize: "M", volDays: ["Dinsdag", "Woensdag"], volMoments: ["Ochtend", "Middag", "Avond"], volSchedule: { Dinsdag: ["Ochtend", "Middag"], Woensdag: ["Avond"] }, volRoles: ["Knutselplein", "BBQ helpen"], volRole: "Knutselplein, BBQ helpen", extraInfo: "Glutenvrij (voor lunch/BBQ)." },
-            { volName: "Bas van Dijk", volPhone: "0623456703", volEmail: "", volType: "Leiding", volShirtSize: "XL", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag", "Ochtend"], volSchedule: { Maandag: ["Ochtend"], Woensdag: ["Hele dag"] }, volRoles: ["Groepsleiding", "Op- en afbouwen"], volRole: "Groepsleiding, Op- en afbouwen", extraInfo: "Voorkeur oudere leeftijdsgroep." }
+            { volName: "Bas van Dijk", volPhone: "0623456703", volEmail: "bas.vandijk@voorbeeld.nl", volType: "Leiding", volShirtSize: "XL", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag", "Ochtend"], volSchedule: { Maandag: ["Ochtend"], Woensdag: ["Hele dag"] }, volRoles: ["Groepsleiding", "Op- en afbouwen"], volRole: "Groepsleiding, Op- en afbouwen", extraInfo: "Voorkeur oudere leeftijdsgroep." }
         ];
 
         // Applicatiestatus
@@ -2019,6 +2041,92 @@
         function isValidDutchPhone(raw) {
             const cleaned = cleanPhone(raw);
             return /^\d{10}$/.test(cleaned);
+        }
+
+        const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function validateEmailLive(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const errEl = document.getElementById(errorId);
+            if (!input || !errEl) return;
+            const val = input.value.trim();
+            if (!val) {
+                errEl.classList.add("hidden");
+                input.classList.remove("border-rose-500");
+                return;
+            }
+            if (EMAIL_PATTERN.test(val)) {
+                errEl.classList.add("hidden");
+                input.classList.remove("border-rose-500");
+            } else {
+                errEl.textContent = "Vul een geldig e-mailadres in.";
+                errEl.classList.remove("hidden");
+                input.classList.add("border-rose-500");
+            }
+        }
+
+        function clearShirtSizeError(inputId, errorId) {
+            const el = document.getElementById(inputId);
+            const errEl = document.getElementById(errorId);
+            if (el) el.classList.remove("border-rose-500");
+            if (errEl) errEl.classList.add("hidden");
+        }
+
+        function parseUniqueTrimmedLines(rawText) {
+            const seen = new Set();
+            const out = [];
+            String(rawText || "").split(/\r?\n/).forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                const key = trimmed.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    out.push(trimmed);
+                }
+            });
+            return out;
+        }
+
+        function normalizeShirtSizeList(raw, fallback) {
+            if (!Array.isArray(raw)) return [...fallback];
+            const cleaned = parseUniqueTrimmedLines(raw.map(s => String(s || "")).join("\n"));
+            return cleaned.length > 0 ? cleaned : [...fallback];
+        }
+
+        function getChildShirtSizes() {
+            return normalizeShirtSizeList(settings.childShirtSizes, DEFAULT_SETTINGS.childShirtSizes);
+        }
+
+        function getVolunteerShirtSizes() {
+            return normalizeShirtSizeList(settings.volunteerShirtSizes, DEFAULT_SETTINGS.volunteerShirtSizes);
+        }
+
+        function populateShirtSizeSelect(selectEl, sizes, selectedValue, placeholderLabel) {
+            if (!selectEl) return;
+            const list = Array.isArray(sizes) ? sizes : [];
+            const selected = String(selectedValue || "").trim();
+            selectEl.innerHTML = "";
+
+            const ph = document.createElement("option");
+            ph.value = "";
+            ph.textContent = placeholderLabel || "-- Kies een maat --";
+            selectEl.appendChild(ph);
+
+            list.forEach(size => {
+                const opt = document.createElement("option");
+                opt.value = size;
+                opt.textContent = size;
+                selectEl.appendChild(opt);
+            });
+
+            if (selected && !list.includes(selected)) {
+                const legacy = document.createElement("option");
+                legacy.value = selected;
+                legacy.textContent = selected + " (oude optie)";
+                selectEl.appendChild(legacy);
+            }
+
+            selectEl.value = selected || "";
         }
 
         function validatePhoneLive(inputId, errorId) {
@@ -2738,6 +2846,12 @@
             document.getElementById("setDescBbq").value = settings.descBbq;
             document.getElementById("setDescPayment").value = settings.descPayment;
             document.getElementById("setVolunteerRoles").value = getVolunteerRoles().join("\n");
+            const setChildSizesEl = document.getElementById("setChildShirtSizes");
+            if (setChildSizesEl) setChildSizesEl.value = getChildShirtSizes().join("\n");
+            clearShirtSizeError("setChildShirtSizes", "setChildShirtSizesError");
+            const setVolSizesEl = document.getElementById("setVolunteerShirtSizes");
+            if (setVolSizesEl) setVolSizesEl.value = getVolunteerShirtSizes().join("\n");
+            clearShirtSizeError("setVolunteerShirtSizes", "setVolunteerShirtSizesError");
             const navGroupsCountEl = document.getElementById("navGroupsCount");
             if (navGroupsCountEl) navGroupsCountEl.textContent = String(getConfiguredGroupCount());
             const groupCountInputEl = document.getElementById("groupCountInput");
@@ -2766,6 +2880,22 @@
             renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", currentEditVolRoles, true);
             renderVolunteerRoleCheckboxes("volOnlyRolesContainer", "volOnlyRoles", currentVolOnlyRoles, false);
             renderVolunteerRoleCheckboxes("editVolOnlyRolesContainer", "editVolOnlyRoles", currentEditVolOnlyRoles, true);
+
+            const childSizes = getChildShirtSizes();
+            const volSizes = getVolunteerShirtSizes();
+            const childShirtEl = document.getElementById("shirtSize");
+            if (childShirtEl) populateShirtSizeSelect(childShirtEl, childSizes, childShirtEl.value, "-- Kies een maat --");
+            const volShirtEl = document.getElementById("volShirtSize");
+            if (volShirtEl) populateShirtSizeSelect(volShirtEl, volSizes, volShirtEl.value, "-- Kies een maat --");
+            const volOnlyShirtEl = document.getElementById("volOnlyShirtSize");
+            if (volOnlyShirtEl) populateShirtSizeSelect(volOnlyShirtEl, volSizes, volOnlyShirtEl.value, "-- Kies een maat --");
+            const editShirtEl = document.getElementById("editShirtSize");
+            if (editShirtEl) populateShirtSizeSelect(editShirtEl, childSizes, editShirtEl.value, "-- Kies een maat --");
+            const editVolShirtEl = document.getElementById("editVolShirtSize");
+            if (editVolShirtEl) populateShirtSizeSelect(editVolShirtEl, volSizes, editVolShirtEl.value, "-- Kies een maat --");
+            const editVolOnlyShirtEl = document.getElementById("editVolOnlyShirtSize");
+            if (editVolOnlyShirtEl) populateShirtSizeSelect(editVolOnlyShirtEl, volSizes, editVolOnlyShirtEl.value, "-- Kies een maat --");
+
             renderVolunteersOverview();
 
             updateTotal();
@@ -3017,9 +3147,13 @@
             document.getElementById("volunteerDetails").classList.toggle("hidden", !checked);
             document.getElementById("volName").required = checked;
             document.getElementById("volPhone").required = checked;
+            document.getElementById("volEmail").required = checked;
+            document.getElementById("volShirtSize").required = checked;
             if (!checked) {
                 clearVolNameError("volName", "volNameError");
                 clearVolNameError("volPhone", "volPhoneError");
+                clearVolNameError("volEmail", "volEmailError");
+                clearShirtSizeError("volShirtSize", "volShirtSizeError");
             } else {
                 updateVolunteerDayMoments("vol");
             }
@@ -3072,6 +3206,8 @@
             const isVolunteer = document.getElementById("isVolunteer").checked;
             const volName = isVolunteer ? document.getElementById("volName").value.trim() : "";
             const volPhoneRaw = isVolunteer ? document.getElementById("volPhone").value.trim() : "";
+            const volEmail = isVolunteer ? document.getElementById("volEmail").value.trim() : "";
+            const volShirtSize = isVolunteer ? document.getElementById("volShirtSize").value : "";
 
             const errors = [];
             if (!childName) errors.push("Voornaam en achternaam");
@@ -3080,7 +3216,15 @@
             if (!isValidDutchPhone(parentPhoneRaw)) errors.push("Telefoonnummer ouders/verzorgers (exact 10 cijfers)");
             if (!emergencyName) errors.push("Contactpersoon noodgeval - Naam");
             if (!isValidDutchPhone(emergencyPhoneRaw)) errors.push("Contactpersoon noodgeval - Telefoonnummer (exact 10 cijfers)");
-            if (!shirtSize) errors.push("Maat T-shirt");
+            if (!shirtSize) {
+                errors.push("Maat T-shirt");
+                document.getElementById("shirtSize").classList.add("border-rose-500");
+                const sErr = document.getElementById("shirtSizeError");
+                sErr.textContent = "Kies een maat T-shirt.";
+                sErr.classList.remove("hidden");
+            } else {
+                clearShirtSizeError("shirtSize", "shirtSizeError");
+            }
             if (hasAllergies === "Ja" && !allergiesDetail) errors.push("Welke allergieën heb je?");
             if (hasMedication === "Ja" && !medicationDetail) errors.push("Welke medicatie gebruik je?");
             if (isVolunteer && !volName) {
@@ -3103,6 +3247,26 @@
                 vpErr.classList.remove("hidden");
             } else {
                 clearVolNameError("volPhone", "volPhoneError");
+            }
+            if (isVolunteer && (!volEmail || !EMAIL_PATTERN.test(volEmail))) {
+                errors.push("E-mailadres vrijwilliger (verplicht wanneer je meehelpt)");
+                document.getElementById("volEmail").classList.add("border-rose-500");
+                const veErr = document.getElementById("volEmailError");
+                veErr.textContent = volEmail
+                    ? "Vul een geldig e-mailadres in."
+                    : "Vul het e-mailadres van de vrijwilliger in.";
+                veErr.classList.remove("hidden");
+            } else {
+                clearVolNameError("volEmail", "volEmailError");
+            }
+            if (isVolunteer && !volShirtSize) {
+                errors.push("Maat T-shirt vrijwilliger (verplicht wanneer je meehelpt)");
+                document.getElementById("volShirtSize").classList.add("border-rose-500");
+                const vsErr = document.getElementById("volShirtSizeError");
+                vsErr.textContent = "Kies een maat T-shirt voor de vrijwilliger.";
+                vsErr.classList.remove("hidden");
+            } else {
+                clearShirtSizeError("volShirtSize", "volShirtSizeError");
             }
 
             if (errors.length > 0) {
@@ -3142,6 +3306,8 @@
                 isVolunteer,
                 volName,
                 volPhone: isVolunteer ? cleanPhone(volPhoneRaw) : "",
+                volEmail: isVolunteer ? volEmail : "",
+                volShirtSize: isVolunteer ? volShirtSize : "",
                 volDays: volData.volDays,
                 volMoments: volData.volMoments,
                 volSchedule: volData.volSchedule,
@@ -3189,8 +3355,15 @@
             document.getElementById("volunteerDetails").classList.add("hidden");
             document.getElementById("volName").required = false;
             document.getElementById("volPhone").required = false;
+            document.getElementById("volEmail").required = false;
+            document.getElementById("volShirtSize").required = false;
+            clearShirtSizeError("shirtSize", "shirtSizeError");
             clearVolNameError("volName", "volNameError");
             clearVolNameError("volPhone", "volPhoneError");
+            clearVolNameError("volEmail", "volEmailError");
+            clearShirtSizeError("volShirtSize", "volShirtSizeError");
+            populateShirtSizeSelect(document.getElementById("shirtSize"), getChildShirtSizes(), "", "-- Kies een maat --");
+            populateShirtSizeSelect(document.getElementById("volShirtSize"), getVolunteerShirtSizes(), "", "-- Kies een maat --");
             updateVolunteerDayMoments("vol");
             renderVolunteerRoleCheckboxes("volRolesContainer", "volRoles", [], false);
             document.getElementById("parentPhoneError").classList.add("hidden");
@@ -3348,7 +3521,7 @@
                     '<p><strong>Verdere info:</strong> ' + escapeHtml(r.extraInfo || "-") + '</p>' +
                     '<p><strong>Blijven slapen:</strong> ' + (r.sleepover === "ja" ? "Ja" : "Nee") + '</p>' +
                     '<p><strong>BBQ:</strong> ' + (r.bbqChildren || 0) + ' kind(eren), ' + (r.bbqAdults || 0) + ' volwassene(n)</p>' +
-                    '<p><strong>Vrijwilliger:</strong> ' + (r.isVolunteer ? ("Ja &mdash; " + escapeHtml(r.volName || "-") + ' (' + escapeHtml(r.volPhone || "geen telefoonnummer") + ')<br><span class="text-xs text-slate-600"><strong>Dagen &amp; momenten:</strong> ' + escapeHtml(formatVolunteerSchedule(r) || "-") + '</span><br><span class="text-xs text-slate-600"><strong>Hulp bij:</strong> ' + escapeHtml(parseVolunteerRoles(r).join(", ") || "-") + '</span>') : "Nee") + '</p>' +
+                    '<p><strong>Vrijwilliger:</strong> ' + (r.isVolunteer ? ("Ja &mdash; " + escapeHtml(r.volName || "-") + ' (' + escapeHtml(r.volPhone || "geen telefoonnummer") + ')<br><span class="text-xs text-slate-600"><strong>E-mail:</strong> ' + (r.volEmail ? '<a href="mailto:' + escapeHtml(r.volEmail) + '" class="text-kvw-teal hover:underline">' + escapeHtml(r.volEmail) + '</a>' : '-') + ' &bull; <strong>Maat T-shirt:</strong> ' + escapeHtml(r.volShirtSize || '-') + '</span><br><span class="text-xs text-slate-600"><strong>Dagen &amp; momenten:</strong> ' + escapeHtml(formatVolunteerSchedule(r) || "-") + '</span><br><span class="text-xs text-slate-600"><strong>Hulp bij:</strong> ' + escapeHtml(parseVolunteerRoles(r).join(", ") || "-") + '</span>') : "Nee") + '</p>' +
                 '</div>' +
                 '<div class="bg-slate-900 text-white p-4 rounded-2xl flex items-center justify-between">' +
                     '<span>Betaald via <strong>' + escapeHtml(r.paymentMethod) + '</strong></span>' +
@@ -3381,7 +3554,8 @@
             document.getElementById("editParentPhone").value = r.parentPhone || "";
             document.getElementById("editEmergencyName").value = r.emergencyName || "";
             document.getElementById("editEmergencyPhone").value = r.emergencyPhone || "";
-            document.getElementById("editShirtSize").value = r.shirtSize || "140";
+            populateShirtSizeSelect(document.getElementById("editShirtSize"), getChildShirtSizes(), r.shirtSize || "", "-- Kies een maat --");
+            clearShirtSizeError("editShirtSize", "editShirtSizeError");
             document.getElementById("editFriend1").value = r.friend1 || "";
             document.getElementById("editFriend2").value = r.friend2 || "";
             document.getElementById("editExtraInfo").value = r.extraInfo || "";
@@ -3429,10 +3603,14 @@
             updateVolunteerDayMoments("editVol");
             document.getElementById("editVolName").value = r.volName || "";
             document.getElementById("editVolPhone").value = r.volPhone || "";
+            document.getElementById("editVolEmail").value = r.volEmail || "";
+            populateShirtSizeSelect(document.getElementById("editVolShirtSize"), getVolunteerShirtSizes(), r.volShirtSize || "", "-- Kies een maat --");
             const editVolTypeEl = document.getElementById("editVolType");
             if (editVolTypeEl) editVolTypeEl.value = r.volType === "Leiding" ? "Leiding" : "Vrijwilliger";
             clearVolNameError("editVolName", "editVolNameError");
             clearVolNameError("editVolPhone", "editVolPhoneError");
+            clearVolNameError("editVolEmail", "editVolEmailError");
+            clearShirtSizeError("editVolShirtSize", "editVolShirtSizeError");
             renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", parseVolunteerRoles(r), true);
 
             document.getElementById("editBbqChildren").value = r.bbqChildren || 0;
@@ -3469,9 +3647,13 @@
             document.getElementById("editVolunteerDetails").classList.toggle("hidden", !checked);
             document.getElementById("editVolName").required = checked;
             document.getElementById("editVolPhone").required = checked;
+            document.getElementById("editVolEmail").required = checked;
+            document.getElementById("editVolShirtSize").required = checked;
             if (!checked) {
                 clearVolNameError("editVolName", "editVolNameError");
                 clearVolNameError("editVolPhone", "editVolPhoneError");
+                clearVolNameError("editVolEmail", "editVolEmailError");
+                clearShirtSizeError("editVolShirtSize", "editVolShirtSizeError");
             } else {
                 updateVolunteerDayMoments("editVol");
             }
@@ -3510,12 +3692,23 @@
             const isVolunteer = document.getElementById("editIsVolunteer").checked;
             const editVolName = isVolunteer ? document.getElementById("editVolName").value.trim() : "";
             const editVolPhoneRaw = isVolunteer ? document.getElementById("editVolPhone").value.trim() : "";
+            const editVolEmail = isVolunteer ? document.getElementById("editVolEmail").value.trim() : "";
+            const editVolShirtSize = isVolunteer ? document.getElementById("editVolShirtSize").value : "";
 
             const errors = [];
             if (!childName) errors.push("Voornaam en achternaam");
             if (!birthDate) errors.push("Geboortedatum");
             if (!address) errors.push("Woonadres");
             if (!isValidDutchPhone(parentPhoneRaw)) errors.push("Telefoonnummer ouders (exact 10 cijfers)");
+            if (!shirtSize) {
+                errors.push("Maat T-shirt");
+                document.getElementById("editShirtSize").classList.add("border-rose-500");
+                const esErr = document.getElementById("editShirtSizeError");
+                esErr.textContent = "Kies een maat T-shirt.";
+                esErr.classList.remove("hidden");
+            } else {
+                clearShirtSizeError("editShirtSize", "editShirtSizeError");
+            }
             if (!emergencyName) errors.push("Contactpersoon noodgeval");
             if (!isValidDutchPhone(emergencyPhoneRaw)) errors.push("Telefoonnummer noodgeval (exact 10 cijfers)");
             if (hasAllergies === "Ja" && !allergiesDetail) errors.push("Toelichting allergieën");
@@ -3540,6 +3733,26 @@
                 evpErr.classList.remove("hidden");
             } else {
                 clearVolNameError("editVolPhone", "editVolPhoneError");
+            }
+            if (isVolunteer && (!editVolEmail || !EMAIL_PATTERN.test(editVolEmail))) {
+                errors.push("E-mailadres vrijwilliger (verplicht wanneer je meehelpt)");
+                document.getElementById("editVolEmail").classList.add("border-rose-500");
+                const eveErr = document.getElementById("editVolEmailError");
+                eveErr.textContent = editVolEmail
+                    ? "Vul een geldig e-mailadres in."
+                    : "Vul het e-mailadres van de vrijwilliger in.";
+                eveErr.classList.remove("hidden");
+            } else {
+                clearVolNameError("editVolEmail", "editVolEmailError");
+            }
+            if (isVolunteer && !editVolShirtSize) {
+                errors.push("Maat T-shirt vrijwilliger (verplicht wanneer je meehelpt)");
+                document.getElementById("editVolShirtSize").classList.add("border-rose-500");
+                const evsErr = document.getElementById("editVolShirtSizeError");
+                evsErr.textContent = "Kies een maat T-shirt voor de vrijwilliger.";
+                evsErr.classList.remove("hidden");
+            } else {
+                clearShirtSizeError("editVolShirtSize", "editVolShirtSizeError");
             }
 
             if (errors.length > 0) {
@@ -3575,6 +3788,8 @@
                 isVolunteer,
                 volName: editVolName,
                 volPhone: isVolunteer ? cleanPhone(editVolPhoneRaw) : "",
+                volEmail: isVolunteer ? editVolEmail : "",
+                volShirtSize: isVolunteer ? editVolShirtSize : "",
                 volType: isVolunteer ? (document.getElementById("editVolType")?.value === "Leiding" ? "Leiding" : "Vrijwilliger") : "",
                 volDays: editVolData.volDays,
                 volMoments: editVolData.volMoments,
@@ -3863,6 +4078,8 @@
             clearVolNameError("volOnlyName", "volOnlyNameError");
             clearVolNameError("volOnlyPhone", "volOnlyPhoneError");
             clearVolNameError("volOnlyEmail", "volOnlyEmailError");
+            clearShirtSizeError("volOnlyShirtSize", "volOnlyShirtSizeError");
+            populateShirtSizeSelect(document.getElementById("volOnlyShirtSize"), getVolunteerShirtSizes(), "", "-- Kies een maat --");
             const errBanner = document.getElementById("volFormErrorBanner");
             if (errBanner) errBanner.classList.add("hidden");
             updateVolunteerDayMoments("volOnly");
@@ -3882,8 +4099,6 @@
             const volTypeEl = document.querySelector('input[name="volOnlyType"]:checked');
             const volType = volTypeEl && volTypeEl.value === "Leiding" ? "Leiding" : "Vrijwilliger";
             const extraInfo = document.getElementById("volOnlyExtraInfo").value.trim();
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
             const errors = [];
             if (!volName) {
                 errors.push("Voornaam en achternaam");
@@ -3906,14 +4121,25 @@
             } else {
                 clearVolNameError("volOnlyPhone", "volOnlyPhoneError");
             }
-            if (volEmail && !emailPattern.test(volEmail)) {
-                errors.push("Geldig e-mailadres");
+            if (!volEmail || !EMAIL_PATTERN.test(volEmail)) {
+                errors.push("E-mailadres");
                 document.getElementById("volOnlyEmail").classList.add("border-rose-500");
                 const ee = document.getElementById("volOnlyEmailError");
-                ee.textContent = "Vul een geldig e-mailadres in.";
+                ee.textContent = volEmail
+                    ? "Vul een geldig e-mailadres in."
+                    : "Vul een e-mailadres in.";
                 ee.classList.remove("hidden");
             } else {
                 clearVolNameError("volOnlyEmail", "volOnlyEmailError");
+            }
+            if (!volShirtSize) {
+                errors.push("Maat T-shirt");
+                document.getElementById("volOnlyShirtSize").classList.add("border-rose-500");
+                const se = document.getElementById("volOnlyShirtSizeError");
+                se.textContent = "Kies een maat T-shirt.";
+                se.classList.remove("hidden");
+            } else {
+                clearShirtSizeError("volOnlyShirtSize", "volOnlyShirtSizeError");
             }
 
             if (errors.length > 0) {
@@ -4272,7 +4498,7 @@
             document.getElementById("editVolOnlyName").value = raw.volName || "";
             document.getElementById("editVolOnlyPhone").value = raw.volPhone || "";
             document.getElementById("editVolOnlyEmail").value = raw.volEmail || "";
-            document.getElementById("editVolOnlyShirtSize").value = raw.volShirtSize || "";
+            populateShirtSizeSelect(document.getElementById("editVolOnlyShirtSize"), getVolunteerShirtSizes(), raw.volShirtSize || "", "-- Kies een maat --");
             document.getElementById("editVolOnlyExtraInfo").value = raw.extraInfo || "";
             document.querySelector('input[name="editVolOnlyType"][value="' + (raw.volType === "Leiding" ? "Leiding" : "Vrijwilliger") + '"]').checked = true;
 
@@ -4292,6 +4518,7 @@
             clearVolNameError("editVolOnlyName", "editVolOnlyNameError");
             clearVolNameError("editVolOnlyPhone", "editVolOnlyPhoneError");
             clearVolNameError("editVolOnlyEmail", "editVolOnlyEmailError");
+            clearShirtSizeError("editVolOnlyShirtSize", "editVolOnlyShirtSizeError");
             document.getElementById("editVolunteerModal").classList.remove("hidden");
         }
 
@@ -4315,8 +4542,6 @@
             const volTypeEl = document.querySelector('input[name="editVolOnlyType"]:checked');
             const volType = volTypeEl && volTypeEl.value === "Leiding" ? "Leiding" : "Vrijwilliger";
             const extraInfo = document.getElementById("editVolOnlyExtraInfo").value.trim();
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
             const errors = [];
             if (!volName) {
                 errors.push("Voornaam en achternaam");
@@ -4339,14 +4564,25 @@
             } else {
                 clearVolNameError("editVolOnlyPhone", "editVolOnlyPhoneError");
             }
-            if (volEmail && !emailPattern.test(volEmail)) {
-                errors.push("Geldig e-mailadres");
+            if (!volEmail || !EMAIL_PATTERN.test(volEmail)) {
+                errors.push("E-mailadres");
                 document.getElementById("editVolOnlyEmail").classList.add("border-rose-500");
                 const ee = document.getElementById("editVolOnlyEmailError");
-                ee.textContent = "Vul een geldig e-mailadres in.";
+                ee.textContent = volEmail
+                    ? "Vul een geldig e-mailadres in."
+                    : "Vul een e-mailadres in.";
                 ee.classList.remove("hidden");
             } else {
                 clearVolNameError("editVolOnlyEmail", "editVolOnlyEmailError");
+            }
+            if (!volShirtSize) {
+                errors.push("Maat T-shirt");
+                document.getElementById("editVolOnlyShirtSize").classList.add("border-rose-500");
+                const se = document.getElementById("editVolOnlyShirtSizeError");
+                se.textContent = "Kies een maat T-shirt.";
+                se.classList.remove("hidden");
+            } else {
+                clearShirtSizeError("editVolOnlyShirtSize", "editVolOnlyShirtSizeError");
             }
 
             if (errors.length > 0) {
@@ -4427,6 +4663,8 @@
                             isVolunteer: false,
                             volName: "",
                             volPhone: "",
+                            volEmail: "",
+                            volShirtSize: "",
                             volType: "",
                             volDays: [],
                             volMoments: [],
@@ -4999,8 +5237,7 @@
                 .split(/\r?\n/)
                 .map(s => s.trim().toLowerCase())
                 .filter(Boolean);
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            const invalidEmails = rawAdminLines.filter(addr => !emailPattern.test(addr));
+            const invalidEmails = rawAdminLines.filter(addr => !EMAIL_PATTERN.test(addr));
             if (invalidEmails.length > 0) {
                 const errEl = document.getElementById("setSettingsAdminsError");
                 const inputEl = document.getElementById("setSettingsAdmins");
@@ -5018,7 +5255,7 @@
                 .split(/\r?\n/)
                 .map(s => s.trim().toLowerCase())
                 .filter(Boolean);
-            const invalidGoogleEmails = rawGoogleUserLines.filter(addr => !emailPattern.test(addr));
+            const invalidGoogleEmails = rawGoogleUserLines.filter(addr => !EMAIL_PATTERN.test(addr));
             if (invalidGoogleEmails.length > 0) {
                 const errEl = document.getElementById("setAuthorizedGoogleUsersError");
                 const inputEl = document.getElementById("setAuthorizedGoogleUsers");
@@ -5031,6 +5268,32 @@
             }
             clearAuthorizedGoogleUsersError();
             const authorizedGoogleUsers = [...new Set(rawGoogleUserLines.filter(addr => addr !== PRIMARY_SETTINGS_ADMIN))];
+
+            const childShirtSizes = parseUniqueTrimmedLines(document.getElementById("setChildShirtSizes").value);
+            if (childShirtSizes.length === 0) {
+                const errEl = document.getElementById("setChildShirtSizesError");
+                const inputEl = document.getElementById("setChildShirtSizes");
+                errEl.textContent = "Vul minimaal één T-shirt maat voor kinderen in.";
+                errEl.classList.remove("hidden");
+                inputEl.classList.add("border-rose-500");
+                inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("Vul minimaal één T-shirt maat voor kinderen in.", "error");
+                return;
+            }
+            clearShirtSizeError("setChildShirtSizes", "setChildShirtSizesError");
+
+            const volunteerShirtSizes = parseUniqueTrimmedLines(document.getElementById("setVolunteerShirtSizes").value);
+            if (volunteerShirtSizes.length === 0) {
+                const errEl = document.getElementById("setVolunteerShirtSizesError");
+                const inputEl = document.getElementById("setVolunteerShirtSizes");
+                errEl.textContent = "Vul minimaal één T-shirt maat voor vrijwilligers / leiding in.";
+                errEl.classList.remove("hidden");
+                inputEl.classList.add("border-rose-500");
+                inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("Vul minimaal één T-shirt maat voor vrijwilligers / leiding in.", "error");
+                return;
+            }
+            clearShirtSizeError("setVolunteerShirtSizes", "setVolunteerShirtSizesError");
 
             const newSettings = {
                 theme: document.getElementById("setTheme").value.trim() || DEFAULT_SETTINGS.theme,
@@ -5053,6 +5316,8 @@
                         .map(s => s.trim())
                         .filter(Boolean)
                 )],
+                childShirtSizes,
+                volunteerShirtSizes,
                 authorizedGoogleUsers,
                 settingsAdmins,
                 groupCount: getConfiguredGroupCount(),
@@ -5102,7 +5367,7 @@
                 "Allergieën (Ja/Nee)", "Allergieën toelichting", "Medicatie (Ja/Nee)", "Medicatie toelichting",
                 "Maat T-shirt", "Vriendje 1", "Vriendje 2", "Noodcontact naam", "Noodcontact telefoon",
                 "Verdere informatie", "Blijft slapen", "KVW bedrag",
-                "Vrijwilliger", "Vrijwilliger naam", "Vrijwilliger telefoon", "Vrijwilliger dagen", "Vrijwilliger Maandag", "Vrijwilliger Dinsdag", "Vrijwilliger Woensdag", "Vrijwilliger hulp",
+                "Vrijwilliger", "Vrijwilliger naam", "Vrijwilliger telefoon", "Vrijwilliger e-mail", "Vrijwilliger maat T-shirt", "Vrijwilliger dagen", "Vrijwilliger Maandag", "Vrijwilliger Dinsdag", "Vrijwilliger Woensdag", "Vrijwilliger hulp",
                 "BBQ kinderen", "BBQ volwassenen", "BBQ bedrag", "Totaalbedrag", "Betaalwijze", "Aanmelddatum"
             ];
 
@@ -5135,6 +5400,8 @@
                 csvCell(r.isVolunteer ? "Ja" : "Nee"),
                 csvCell(r.volName),
                 excelPhoneCell(r.volPhone),
+                csvCell(r.volEmail),
+                csvCell(r.volShirtSize),
                 csvCell(Object.keys(parseVolunteerSchedule(r)).join(", ")),
                 csvDayCell(r, "Maandag"),
                 csvDayCell(r, "Dinsdag"),
