@@ -221,20 +221,29 @@
 
             <div class="w-full min-w-0">
                 <nav class="flex bg-slate-100 p-1 rounded-2xl w-full min-w-0 overflow-x-auto gap-1" aria-label="Hoofdnavigatie">
-                    <button type="button" data-tab="aanmelden" onclick="switchTab('aanmelden')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white text-kvw-orange shadow-sm">
+                    <button type="button" data-tab="aanmelden" onclick="switchTab('aanmelden')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white text-kvw-orange shadow-sm">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
                         <span>Nieuwe Aanmelding</span>
                     </button>
-                    <button type="button" data-tab="overzicht" onclick="switchTab('overzicht')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                    <button type="button" data-tab="vrijwilliger-aanmelden" onclick="switchTab('vrijwilliger-aanmelden')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                        <span>Vrijwilliger opgeven</span>
+                    </button>
+                    <button type="button" data-tab="overzicht" onclick="switchTab('overzicht')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
                         <span>Overzicht &amp; BBQ</span>
                         <span id="navCountBadge" class="px-1.5 py-0.5 text-xs rounded-full bg-kvw-teal/15 text-kvw-teal font-bold">0</span>
                     </button>
-                    <button type="button" data-tab="groepen" onclick="switchTab('groepen')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                    <button type="button" data-tab="vrijwilligers" onclick="switchTab('vrijwilligers')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+                        <span>Vrijwilligers</span>
+                        <span id="navVolunteersCountBadge" class="px-1.5 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
+                    </button>
+                    <button type="button" data-tab="groepen" onclick="switchTab('groepen')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
                         <span>Groepsindeling (<span id="navGroupsCount">15</span>)</span>
                     </button>
-                    <button type="button" id="tabBtnInstellingen" data-tab="instellingen" onclick="switchTab('instellingen')" class="hidden tab-btn flex-1 shrink-0 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                    <button type="button" id="tabBtnInstellingen" data-tab="instellingen" onclick="switchTab('instellingen')" class="hidden tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         <span>Instellingen</span>
                     </button>
@@ -667,6 +676,173 @@
         </section>
 
         <!-- ===================================================== -->
+        <!-- TAB 1B: VRIJWILLIGER / LEIDING OPGEVEN (COMPACT)      -->
+        <!-- ===================================================== -->
+        <section id="tab-vrijwilliger-aanmelden" class="tab-panel hidden fade-in max-w-3xl mx-auto space-y-6">
+            <!-- Waarschuwing bij ontbrekende Firestore Rule voor 'volunteers' -->
+            <div id="volunteersRulesWarningSignup" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-4 text-xs sm:text-sm font-medium flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                <div id="volunteersRulesWarningSignupText"></div>
+            </div>
+
+            <!-- Compacte banner -->
+            <div class="bg-gradient-to-r from-amber-500 via-kvw-orange to-rose-500 rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-xs font-semibold tracking-wide mb-2">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                        <span id="volBannerTheme">FEESTIVAL!</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight">Vrijwilliger / Leiding opgeven</h2>
+                    <p class="text-white/95 text-xs sm:text-sm mt-1 font-medium">
+                        <span id="volBannerDates">17, 18 en 19 augustus 2026</span> &bull; <span id="volBannerLocation">Sportpark S.V.H'39</span>
+                    </p>
+                </div>
+                <button type="button" onclick="switchTab('vrijwilligers')" class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-white font-semibold text-xs sm:text-sm transition shrink-0">
+                    Bekijk overzicht &rarr;
+                </button>
+            </div>
+
+            <form id="volunteerForm" class="space-y-5" novalidate>
+                <div id="volFormErrorBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm font-medium flex items-start gap-3">
+                    <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                    <div id="volFormErrorText">Controleer de verplichte velden.</div>
+                </div>
+
+                <!-- 1. Gegevens vrijwilliger / leiding -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-orange-100 space-y-4">
+                    <div class="flex items-start gap-3 pb-3 border-b border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">1. Persoonsgegevens</h3>
+                            <p class="text-xs text-slate-500">Vul de gegevens in van de vrijwilliger of leiding. Dit wordt automatisch samengevoegd met de vrijwilligers uit de kind-aanmeldingen.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="volOnlyName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Voornaam en achternaam <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="volOnlyName" required placeholder="bijv. Tom Verhoeven"
+                                oninput="clearVolNameError('volOnlyName', 'volOnlyNameError')"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                            <p id="volOnlyNameError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        </div>
+
+                        <div>
+                            <label for="volOnlyPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Telefoonnummer <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="tel" id="volOnlyPhone" required placeholder="0612345678 (exact 10 cijfers)"
+                                oninput="validatePhoneLive('volOnlyPhone', 'volOnlyPhoneError')"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                            <p id="volOnlyPhoneError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        </div>
+
+                        <div>
+                            <label for="volOnlyEmail" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                E-mailadres <span class="text-xs font-normal text-slate-400">(optioneel)</span>
+                            </label>
+                            <input type="email" id="volOnlyEmail" placeholder="naam@voorbeeld.nl"
+                                oninput="clearVolNameError('volOnlyEmail', 'volOnlyEmailError')"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                            <p id="volOnlyEmailError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                        </div>
+
+                        <div>
+                            <label for="volOnlyShirtSize" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Maat T-shirt <span class="text-xs font-normal text-slate-400">(optioneel)</span>
+                            </label>
+                            <select id="volOnlyShirtSize"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition">
+                                <option value="">-- Niet opgegeven --</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL</option>
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <p class="block text-sm font-semibold text-slate-700 mb-1.5">Type inzet</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="choice-card-teal cursor-pointer block">
+                                    <input type="radio" name="volOnlyType" value="Vrijwilliger" checked class="sr-only">
+                                    <div class="border-2 border-slate-200 bg-slate-50 rounded-xl py-2.5 px-3 text-center transition hover:border-slate-300">
+                                        <p class="font-display font-bold text-sm text-slate-900">Vrijwilliger</p>
+                                        <p class="text-[11px] text-slate-500">Hulp bij activiteiten, BBQ, op-/afbouw</p>
+                                    </div>
+                                </label>
+                                <label class="choice-card cursor-pointer block">
+                                    <input type="radio" name="volOnlyType" value="Leiding" class="sr-only">
+                                    <div class="border-2 border-slate-200 bg-slate-50 rounded-xl py-2.5 px-3 text-center transition hover:border-slate-300">
+                                        <p class="font-display font-bold text-sm text-slate-900">Leiding</p>
+                                        <p class="text-[11px] text-slate-500">Groeps- of hoofdleiding</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Beschikbaarheid & taken -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-teal-100 space-y-4">
+                    <div class="flex items-start gap-3 pb-3 border-b border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-teal-100 text-kvw-teal flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">2. Beschikbaarheid &amp; taken</h3>
+                            <p id="descVolunteerStandalone" class="text-xs text-slate-500"></p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-slate-700 mb-2">Welke dagen &amp; momenten?</p>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-orange-50 transition">
+                                <input type="checkbox" name="volOnlyDays" value="Maandag" onchange="updateVolunteerDayMoments('volOnly')" class="w-4 h-4 accent-kvw-orange mr-2">
+                                <span class="text-sm font-medium">Maandag</span>
+                            </label>
+                            <label class="inline-flex items-center px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-orange-50 transition">
+                                <input type="checkbox" name="volOnlyDays" value="Dinsdag" onchange="updateVolunteerDayMoments('volOnly')" class="w-4 h-4 accent-kvw-orange mr-2">
+                                <span class="text-sm font-medium">Dinsdag</span>
+                            </label>
+                            <label class="inline-flex items-center px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-orange-50 transition">
+                                <input type="checkbox" name="volOnlyDays" value="Woensdag" onchange="updateVolunteerDayMoments('volOnly')" class="w-4 h-4 accent-kvw-orange mr-2">
+                                <span class="text-sm font-medium">Woensdag</span>
+                            </label>
+                        </div>
+                        <p id="volOnlyDayMomentsHint" class="text-xs text-slate-400 mt-2">Vink eerst één of meerdere dagen aan om per dag te kiezen uit hele dag, ochtend, middag of avond. Alle combinaties zijn mogelijk.</p>
+                        <div id="volOnlyDayMomentsContainer" class="mt-3 space-y-2.5"></div>
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-slate-700 mb-2">Waar zou je mee willen helpen? <span class="text-xs font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
+                        <div id="volOnlyRolesContainer" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div>
+                        <label for="volOnlyExtraInfo" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Bijzonderheden / opmerkingen <span class="text-xs font-normal text-slate-400">(optioneel)</span>
+                        </label>
+                        <textarea id="volOnlyExtraInfo" rows="2" placeholder="bijv. voorkeur leeftijdsgroep, allergieën/dieet, EHBO-diploma, samen met..."
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition text-sm"></textarea>
+                    </div>
+                </div>
+
+                <button id="volOnlySubmitBtn" type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-kvw-teal to-emerald-600 hover:from-kvw-tealDark hover:to-emerald-700 text-white font-display font-bold text-lg shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Vrijwilliger / leiding opslaan</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ===================================================== -->
         <!-- TAB 2: OVERZICHT & BBQ                                -->
         <!-- ===================================================== -->
         <section id="tab-overzicht" class="tab-panel hidden fade-in space-y-6">
@@ -786,6 +962,167 @@
                 </div>
                 <div id="emptyState" class="hidden py-12 text-center text-slate-400">
                     <p class="font-medium">Geen aanmeldingen gevonden.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 2B: OVERZICHT VRIJWILLIGERS & LEIDING             -->
+        <!-- ===================================================== -->
+        <section id="tab-vrijwilligers" class="tab-panel hidden fade-in space-y-6">
+            <!-- Waarschuwing bij ontbrekende Firestore Rule voor 'volunteers' -->
+            <div id="volunteersRulesWarningOverview" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-4 text-xs sm:text-sm font-medium flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                <div id="volunteersRulesWarningOverviewText"></div>
+            </div>
+
+            <!-- KPI Kaarten -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Totaal vrijwilligers &amp; leiding</p>
+                            <p id="kpiVolTotal" class="font-display text-4xl font-bold text-slate-900 mt-1">0</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 flex-wrap text-sm">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-orange-50 text-kvw-orange font-semibold">
+                            <span id="kpiVolLeiding">0</span>&nbsp;leiding
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-teal-50 text-kvw-teal font-semibold">
+                            <span id="kpiVolRegular">0</span>&nbsp;vrijwilliger
+                        </span>
+                        <span id="kpiVolUniqueWrap" class="hidden inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-semibold text-xs">
+                            <span id="kpiVolUnique">0</span>&nbsp;uniek
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Herkomst (samengevoegd)</p>
+                            <p class="font-display text-3xl font-bold text-slate-900 mt-1.5">2 bronnen</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 flex-wrap text-sm">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">
+                            <span id="kpiVolFromChild">0</span>&nbsp;via kind
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">
+                            <span id="kpiVolStandalone">0</span>&nbsp;los opgegeven
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Uitgelicht Dagbezetting Paneel -->
+                <div class="bg-gradient-to-br from-kvw-orange to-amber-500 rounded-3xl p-5 shadow-lg text-white md:col-span-2 lg:col-span-1 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-white/85">Inzet per dag</p>
+                            <p class="text-xs text-white/85 mt-0.5">Aantal beschikbare vrijwilligers &amp; leiding</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-white/25 space-y-1 text-sm">
+                        <div class="flex justify-between"><span>Maandag:</span><strong id="kpiVolMon">0</strong></div>
+                        <div class="flex justify-between"><span>Dinsdag:</span><strong id="kpiVolTue">0</strong></div>
+                        <div class="flex justify-between"><span>Woensdag:</span><strong id="kpiVolWed">0</strong></div>
+                    </div>
+                    <button type="button" onclick="exportVolunteersToCSV()" class="mt-3 w-full py-2 px-3 rounded-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        <span>Exporteer vrijwilligers (Excel)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Taken / Rollen overzicht pills -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Verdeling per taak / rol <span class="font-normal normal-case text-slate-400">(klik om te filteren)</span></p>
+                    <button type="button" onclick="resetVolunteerFilters()" class="text-xs font-semibold text-kvw-teal hover:underline">Reset filters</button>
+                </div>
+                <div id="volRolesSummaryBar" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Zoek, Filter & Acties -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 space-y-3">
+                <div class="flex flex-col xl:flex-row gap-3 xl:items-center justify-between">
+                    <div class="relative flex-1 min-w-[220px]">
+                        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                        <input type="text" id="searchVolInput" oninput="renderVolunteersOverview()" placeholder="Zoek op naam, telefoon, e-mail, kind, taak of opmerking..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button type="button" onclick="switchTab('vrijwilliger-aanmelden')" class="py-2.5 px-4 rounded-xl bg-kvw-orange hover:bg-kvw-orangeDark text-white font-semibold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                            <span>Vrijwilliger opgeven</span>
+                        </button>
+                        <button type="button" onclick="exportVolunteersToCSV()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                            <span>Exporteer (CSV)</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    <select id="filterVolType" onchange="renderVolunteersOverview()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-xs sm:text-sm font-medium">
+                        <option value="all">Type: Alles</option>
+                        <option value="Vrijwilliger">Vrijwilliger</option>
+                        <option value="Leiding">Leiding</option>
+                    </select>
+                    <select id="filterVolSource" onchange="renderVolunteersOverview()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-xs sm:text-sm font-medium">
+                        <option value="all">Bron: Alles</option>
+                        <option value="standalone">Los opgegeven</option>
+                        <option value="child">Via kind</option>
+                    </select>
+                    <select id="filterVolDay" onchange="renderVolunteersOverview()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-xs sm:text-sm font-medium">
+                        <option value="all">Dag: Alles</option>
+                        <option value="Maandag">Maandag</option>
+                        <option value="Dinsdag">Dinsdag</option>
+                        <option value="Woensdag">Woensdag</option>
+                    </select>
+                    <select id="filterVolMoment" onchange="renderVolunteersOverview()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-xs sm:text-sm font-medium">
+                        <option value="all">Moment: Alles</option>
+                        <option value="Hele dag">Hele dag</option>
+                        <option value="Ochtend">Ochtend</option>
+                        <option value="Middag">Middag</option>
+                        <option value="Avond">Avond</option>
+                    </select>
+                    <select id="filterVolRole" onchange="renderVolunteersOverview()" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-xs sm:text-sm font-medium">
+                        <option value="all">Taak: Alles</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Samengevoegde tabel -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[900px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-4">Naam &amp; contact</th>
+                                <th class="py-3.5 px-4">Bron</th>
+                                <th class="py-3.5 px-4">Maandag</th>
+                                <th class="py-3.5 px-4">Dinsdag</th>
+                                <th class="py-3.5 px-4">Woensdag</th>
+                                <th class="py-3.5 px-4">Taken / hulp bij</th>
+                                <th class="py-3.5 px-4">T-shirt</th>
+                                <th class="py-3.5 px-4 text-right">Acties</th>
+                            </tr>
+                        </thead>
+                        <tbody id="volunteersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="volunteersEmptyState" class="hidden py-12 text-center text-slate-400">
+                    <p class="font-medium">Geen vrijwilligers of leiding gevonden.</p>
                 </div>
             </div>
         </section>
@@ -1014,6 +1351,9 @@
                     <button type="button" onclick="confirmSeedSamples()" class="px-4 py-2.5 rounded-xl bg-white border border-rose-200 hover:bg-rose-100 text-rose-800 font-semibold text-sm transition">
                         15 test-aanmeldingen toevoegen
                     </button>
+                    <button type="button" onclick="confirmSeedSampleVolunteers()" class="px-4 py-2.5 rounded-xl bg-white border border-rose-200 hover:bg-rose-100 text-rose-800 font-semibold text-sm transition">
+                        3 test-vrijwilligers toevoegen
+                    </button>
                     <button type="button" onclick="confirmDeleteAll()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
                         Alle aanmeldingen wissen
                     </button>
@@ -1225,16 +1565,23 @@
                             <p class="text-xs font-semibold text-slate-700 mb-1.5">Waar meehelpen? <span class="font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
                             <div id="editVolRolesContainer" class="flex flex-wrap gap-2 text-xs"></div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             <div>
                                 <label for="editVolName" class="block text-xs font-semibold text-slate-700 mb-1">Naam vrijwilliger <span class="text-rose-500">*</span></label>
                                 <input type="text" id="editVolName" oninput="clearVolNameError('editVolName', 'editVolNameError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
                                 <p id="editVolNameError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
                             </div>
                             <div>
-                                <label for="editVolPhone" class="block text-xs font-semibold text-slate-700 mb-1">Telefoonnummer vrijwilliger (10 cijfers) <span class="text-rose-500">*</span></label>
+                                <label for="editVolPhone" class="block text-xs font-semibold text-slate-700 mb-1">Telefoonnummer (10 cijfers) <span class="text-rose-500">*</span></label>
                                 <input type="tel" id="editVolPhone" placeholder="0612345678" oninput="validatePhoneLive('editVolPhone', 'editVolPhoneError')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange">
                                 <p id="editVolPhoneError" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                            </div>
+                            <div>
+                                <label for="editVolType" class="block text-xs font-semibold text-slate-700 mb-1">Type inzet</label>
+                                <select id="editVolType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:border-kvw-orange font-medium">
+                                    <option value="Vrijwilliger">Vrijwilliger</option>
+                                    <option value="Leiding">Leiding</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -1273,6 +1620,97 @@
                 <div class="flex gap-3 pt-2">
                     <button type="button" onclick="closeEditModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-sm text-slate-700 transition">Annuleren</button>
                     <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-kvw-orange to-amber-500 hover:from-kvw-orangeDark hover:to-amber-600 text-white font-display font-bold text-sm shadow-md transition">Wijzigingen opslaan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Standalone Volunteer Modal -->
+    <div id="editVolunteerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 sticky top-0 bg-white z-10">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Vrijwilliger / leiding aanpassen</h3>
+                    <p id="editVolModalSubtitle" class="text-xs text-slate-400 font-medium"></p>
+                </div>
+                <button type="button" onclick="closeEditVolunteerModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold text-lg">&times;</button>
+            </div>
+
+            <form id="editVolunteerForm" class="space-y-4" novalidate>
+                <input type="hidden" id="editVolOnlyId">
+
+                <div id="editVolOnlyErrorBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-3.5 text-sm font-medium">
+                    <div id="editVolOnlyErrorText"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="editVolOnlyName" class="block text-xs font-semibold text-slate-700 mb-1">Voornaam en achternaam *</label>
+                        <input type="text" id="editVolOnlyName" required oninput="clearVolNameError('editVolOnlyName', 'editVolOnlyNameError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                        <p id="editVolOnlyNameError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                    </div>
+                    <div>
+                        <label for="editVolOnlyPhone" class="block text-xs font-semibold text-slate-700 mb-1">Telefoonnummer (10 cijfers) *</label>
+                        <input type="tel" id="editVolOnlyPhone" required oninput="validatePhoneLive('editVolOnlyPhone', 'editVolOnlyPhoneError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                        <p id="editVolOnlyPhoneError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                    </div>
+                    <div>
+                        <label for="editVolOnlyEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mailadres</label>
+                        <input type="email" id="editVolOnlyEmail" oninput="clearVolNameError('editVolOnlyEmail', 'editVolOnlyEmailError')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                        <p id="editVolOnlyEmailError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                    </div>
+                    <div>
+                        <label for="editVolOnlyShirtSize" class="block text-xs font-semibold text-slate-700 mb-1">Maat T-shirt</label>
+                        <select id="editVolOnlyShirtSize" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-sm">
+                            <option value="">-- Niet opgegeven --</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <p class="text-xs font-semibold text-slate-700 mb-1.5">Type inzet</p>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="choice-card-teal cursor-pointer block">
+                                <input type="radio" name="editVolOnlyType" value="Vrijwilliger" class="sr-only">
+                                <div class="border-2 border-slate-200 bg-slate-50 rounded-xl py-2 text-center font-semibold text-xs transition">Vrijwilliger</div>
+                            </label>
+                            <label class="choice-card cursor-pointer block">
+                                <input type="radio" name="editVolOnlyType" value="Leiding" class="sr-only">
+                                <div class="border-2 border-slate-200 bg-slate-50 rounded-xl py-2 text-center font-semibold text-xs transition">Leiding</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-700 mb-1.5">Dagen &amp; momenten</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <label class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-orange-50 transition"><input type="checkbox" name="editVolOnlyDays" value="Maandag" onchange="updateVolunteerDayMoments('editVolOnly')" class="mr-1.5 accent-kvw-orange">Maandag</label>
+                            <label class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-orange-50 transition"><input type="checkbox" name="editVolOnlyDays" value="Dinsdag" onchange="updateVolunteerDayMoments('editVolOnly')" class="mr-1.5 accent-kvw-orange">Dinsdag</label>
+                            <label class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-orange-50 transition"><input type="checkbox" name="editVolOnlyDays" value="Woensdag" onchange="updateVolunteerDayMoments('editVolOnly')" class="mr-1.5 accent-kvw-orange">Woensdag</label>
+                        </div>
+                        <p id="editVolOnlyDayMomentsHint" class="text-[11px] text-slate-400 mt-1.5">Vink een of meerdere dagen aan om per dag momenten te kiezen (meerdere combinaties mogelijk).</p>
+                        <div id="editVolOnlyDayMomentsContainer" class="mt-2 space-y-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-700 mb-1.5">Waar meehelpen? <span class="font-normal text-slate-400">(meerdere opties mogelijk)</span></p>
+                        <div id="editVolOnlyRolesContainer" class="flex flex-wrap gap-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editVolOnlyExtraInfo" class="block text-xs font-semibold text-slate-700 mb-1">Bijzonderheden / opmerkingen</label>
+                    <textarea id="editVolOnlyExtraInfo" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeEditVolunteerModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-sm text-slate-700 transition">Annuleren</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-kvw-teal to-emerald-600 hover:from-kvw-tealDark hover:to-emerald-700 text-white font-display font-bold text-sm shadow-md transition">Wijzigingen opslaan</button>
                 </div>
             </form>
         </div>
@@ -1551,9 +1989,17 @@
             { childName: "Mees Brouwer", birthDate: "2019-07-08", address: "Bosstraat 4, 6075 CB Herkenbosch", parentPhone: "0612345616", emergencyName: "Ingrid Brouwer", emergencyPhone: "0687654316", hasAllergies: "Nee", allergiesDetail: "", hasMedication: "Nee", medicationDetail: "", friend1: "", friend2: "", extraInfo: "Eerste keer KVW!", shirtSize: "128", sleepover: "nee", isVolunteer: false, volName: "", volPhone: "", volDays: [], volMoments: [], volSchedule: {}, volRole: "", bbqChildren: 1, bbqAdults: 2, paymentMethod: "Cash", kvwCost: 40, bbqCost: 35, totalCost: 75 }
         ];
 
+        const SAMPLE_VOLUNTEERS = [
+            { volName: "Tom Verhoeven", volPhone: "0623456701", volEmail: "tom.verhoeven@voorbeeld.nl", volType: "Leiding", volShirtSize: "L", volDays: ["Maandag", "Dinsdag", "Woensdag"], volMoments: ["Hele dag"], volSchedule: { Maandag: ["Hele dag"], Dinsdag: ["Hele dag"], Woensdag: ["Hele dag"] }, volRoles: ["Groepsleiding", "Spelbegeleiding"], volRole: "Groepsleiding, Spelbegeleiding", extraInfo: "EHBO-diploma aanwezig." },
+            { volName: "Kim de Groot", volPhone: "0623456702", volEmail: "kim.degroot@voorbeeld.nl", volType: "Vrijwilliger", volShirtSize: "M", volDays: ["Dinsdag", "Woensdag"], volMoments: ["Ochtend", "Middag", "Avond"], volSchedule: { Dinsdag: ["Ochtend", "Middag"], Woensdag: ["Avond"] }, volRoles: ["Knutselplein", "BBQ helpen"], volRole: "Knutselplein, BBQ helpen", extraInfo: "Glutenvrij (voor lunch/BBQ)." },
+            { volName: "Bas van Dijk", volPhone: "0623456703", volEmail: "", volType: "Leiding", volShirtSize: "XL", volDays: ["Maandag", "Woensdag"], volMoments: ["Hele dag", "Ochtend"], volSchedule: { Maandag: ["Ochtend"], Woensdag: ["Hele dag"] }, volRoles: ["Groepsleiding", "Op- en afbouwen"], volRole: "Groepsleiding, Op- en afbouwen", extraInfo: "Voorkeur oudere leeftijdsgroep." }
+        ];
+
         // Applicatiestatus
         let settings = { ...DEFAULT_SETTINGS };
         let registrations = [];
+        let volunteers = [];
+        let volunteersLoadError = "";
         let currentGroupsProposal = [];
         let hasUnsavedGroupProposal = false;
         let confirmCallback = null;
@@ -1777,8 +2223,11 @@
             currentUser = null;
             currentSignInProvider = "";
             settings = { ...DEFAULT_SETTINGS };
+            volunteers = [];
+            volunteersLoadError = "";
             currentGroupsProposal = [];
             hasUnsavedGroupProposal = false;
+            closeEditVolunteerModal();
             updateSettingsAccessUI();
             document.getElementById("dbStatusBar").classList.add("hidden");
             document.getElementById("permissionDeniedBanner").classList.add("hidden");
@@ -1963,17 +2412,42 @@
                 list.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
 
                 registrations = list;
+
+                // 3. Losse vrijwilligers/leiding ophalen uit collectie 'volunteers' (los van registraties)
+                try {
+                    const volsSnap = await db.collection("volunteers").get();
+                    const vList = [];
+                    volsSnap.forEach(doc => vList.push({ id: doc.id, ...doc.data() }));
+                    vList.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+                    volunteers = vList;
+                    volunteersLoadError = "";
+                } catch (volErr) {
+                    console.warn("Kon losse vrijwilligers niet ophalen:", volErr);
+                    volunteers = [];
+                    if (volErr && volErr.code === "permission-denied") {
+                        volunteersLoadError = "De Firestore Rules geven nog geen toegang tot de collectie 'volunteers'. Voeg match /volunteers/{docId} toe in Firebase Console → Firestore Database → Regels en klik op Publiceren. Vrijwilligers uit kind-aanmeldingen zijn wel zichtbaar.";
+                    } else {
+                        volunteersLoadError = "Fout bij laden losse vrijwilligers: " + (volErr && volErr.message ? volErr.message : String(volErr));
+                    }
+                }
+
+                updateVolunteersRulesWarnings();
                 updateNavBadge();
+                updateVolunteersBadge();
                 renderOverview();
+                renderVolunteersOverview();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                     if (!hasUnsavedGroupProposal) {
                         renderGroups();
                     }
                 }
 
-                setDbStatus("connected", "Cloud: verbonden — " + list.length + " aanmelding" + (list.length === 1 ? "" : "en") + " geladen");
+                const statusText = "Cloud: verbonden — " + list.length + " aanmelding" + (list.length === 1 ? "" : "en") +
+                    ", " + volunteers.length + " losse vrijwilliger" + (volunteers.length === 1 ? "" : "s") +
+                    (volunteersLoadError ? " (let op: 'volunteers'-regel ontbreekt)" : "");
+                setDbStatus(volunteersLoadError ? "loading" : "connected", statusText);
                 if (showToastOnSuccess) {
-                    showToast("Gegevens ververst uit Firestore (" + list.length + " aanmeldingen).");
+                    showToast("Gegevens ververst (" + list.length + " aanmeldingen, " + getMergedVolunteers().length + " vrijwilligers/leiding totaal).");
                 }
             } catch (err) {
                 console.error("Firestore laadfout:", err);
@@ -2206,7 +2680,15 @@
                 btn.classList.toggle("text-slate-600", !active);
             });
 
+            if (tabName === "vrijwilliger-aanmelden") {
+                updateVolunteerDayMoments("volOnly");
+                updateVolunteersRulesWarnings();
+            }
             if (tabName === "overzicht") renderOverview();
+            if (tabName === "vrijwilligers") {
+                updateVolunteersRulesWarnings();
+                renderVolunteersOverview();
+            }
             if (tabName === "groepen") {
                 updateGroupsAdminUI();
                 renderGroups();
@@ -2220,10 +2702,18 @@
             document.getElementById("bannerDates").textContent = settings.dates;
             document.getElementById("bannerRegDays").textContent = settings.regDays;
             document.getElementById("bannerLocation").textContent = settings.location;
+            const volBannerThemeEl = document.getElementById("volBannerTheme");
+            if (volBannerThemeEl) volBannerThemeEl.textContent = settings.theme;
+            const volBannerDatesEl = document.getElementById("volBannerDates");
+            if (volBannerDatesEl) volBannerDatesEl.textContent = settings.dates;
+            const volBannerLocationEl = document.getElementById("volBannerLocation");
+            if (volBannerLocationEl) volBannerLocationEl.textContent = settings.location;
 
             document.getElementById("descChild").textContent = settings.descChild;
             document.getElementById("descSleep").textContent = settings.descSleep;
             document.getElementById("descVolunteer").textContent = settings.descVolunteer;
+            const descVolStandaloneEl = document.getElementById("descVolunteerStandalone");
+            if (descVolStandaloneEl) descVolStandaloneEl.textContent = settings.descVolunteer;
             document.getElementById("descBbq").textContent = settings.descBbq;
             document.getElementById("descPayment").textContent = settings.descPayment;
 
@@ -2270,8 +2760,13 @@
 
             const currentVolRoles = getCheckedVolunteerRoles("volRoles");
             const currentEditVolRoles = getCheckedVolunteerRoles("editVolRoles");
+            const currentVolOnlyRoles = getCheckedVolunteerRoles("volOnlyRoles");
+            const currentEditVolOnlyRoles = getCheckedVolunteerRoles("editVolOnlyRoles");
             renderVolunteerRoleCheckboxes("volRolesContainer", "volRoles", currentVolRoles, false);
             renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", currentEditVolRoles, true);
+            renderVolunteerRoleCheckboxes("volOnlyRolesContainer", "volOnlyRoles", currentVolOnlyRoles, false);
+            renderVolunteerRoleCheckboxes("editVolOnlyRolesContainer", "editVolOnlyRoles", currentEditVolOnlyRoles, true);
+            renderVolunteersOverview();
 
             updateTotal();
         }
@@ -2676,7 +3171,9 @@
                 newEntry.id = "DEMO-" + Date.now();
                 registrations.unshift(newEntry);
                 updateNavBadge();
+                updateVolunteersBadge();
                 renderOverview();
+                renderVolunteersOverview();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden") && !hasUnsavedGroupProposal) {
                     renderGroups();
                 }
@@ -2871,7 +3368,7 @@
             document.getElementById("detailModal").classList.add("hidden");
         }
 
-        function openEditModal(id) {
+        function openEditModal(id, focusVolunteer) {
             const r = registrations.find(x => x.id === id);
             if (!r) return;
 
@@ -2932,6 +3429,8 @@
             updateVolunteerDayMoments("editVol");
             document.getElementById("editVolName").value = r.volName || "";
             document.getElementById("editVolPhone").value = r.volPhone || "";
+            const editVolTypeEl = document.getElementById("editVolType");
+            if (editVolTypeEl) editVolTypeEl.value = r.volType === "Leiding" ? "Leiding" : "Vrijwilliger";
             clearVolNameError("editVolName", "editVolNameError");
             clearVolNameError("editVolPhone", "editVolPhoneError");
             renderVolunteerRoleCheckboxes("editVolRolesContainer", "editVolRoles", parseVolunteerRoles(r), true);
@@ -2944,6 +3443,12 @@
             document.getElementById("editEmergencyPhoneError").classList.add("hidden");
             updateEditTotal();
             document.getElementById("editModal").classList.remove("hidden");
+            if (focusVolunteer) {
+                const volSection = document.getElementById("editVolunteerDetails");
+                if (volSection) {
+                    setTimeout(() => volSection.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+                }
+            }
         }
 
         function closeEditModal() {
@@ -3070,6 +3575,7 @@
                 isVolunteer,
                 volName: editVolName,
                 volPhone: isVolunteer ? cleanPhone(editVolPhoneRaw) : "",
+                volType: isVolunteer ? (document.getElementById("editVolType")?.value === "Leiding" ? "Leiding" : "Vrijwilliger") : "",
                 volDays: editVolData.volDays,
                 volMoments: editVolData.volMoments,
                 volSchedule: editVolData.volSchedule,
@@ -3121,7 +3627,9 @@
                 const merged = { ...registrations[idx], ...updatedData };
                 syncEditedChildInProposal(merged);
                 registrations[idx] = merged;
+                updateVolunteersBadge();
                 renderOverview();
+                renderVolunteersOverview();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                     renderGroups();
                 }
@@ -3173,7 +3681,9 @@
                         currentGroupsProposal.forEach(g => { g.members = g.members.filter(m => m.id !== id); });
                     }
                     updateNavBadge();
+                    updateVolunteersBadge();
                     renderOverview();
+                    renderVolunteersOverview();
                     if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                         renderGroups();
                     }
@@ -3208,7 +3718,9 @@
                     hasUnsavedGroupProposal = false;
                     updateGroupsAdminUI();
                     updateNavBadge();
+                    updateVolunteersBadge();
                     renderOverview();
+                    renderVolunteersOverview();
                     if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                         renderGroups();
                     }
@@ -3249,13 +3761,739 @@
                     hasUnsavedGroupProposal = false;
                     updateGroupsAdminUI();
                     updateNavBadge();
+                    updateVolunteersBadge();
                     renderOverview();
+                    renderVolunteersOverview();
                     if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                         renderGroups();
                     }
                     showToast("15 test-aanmeldingen toegevoegd (Demo-modus)!");
                 }
             });
+        }
+
+        // ============================================================
+        // 9B. VRIJWILLIGERS & LEIDING (AANMELDEN, SAMENVOEGEN & OVERZICHT)
+        // ============================================================
+        function updateVolunteersRulesWarnings() {
+            const hasErr = Boolean(volunteersLoadError);
+            [
+                ["volunteersRulesWarningSignup", "volunteersRulesWarningSignupText"],
+                ["volunteersRulesWarningOverview", "volunteersRulesWarningOverviewText"]
+            ].forEach(([wrapId, textId]) => {
+                const wrap = document.getElementById(wrapId);
+                const textEl = document.getElementById(textId);
+                if (!wrap || !textEl) return;
+                wrap.classList.toggle("hidden", !hasErr);
+                textEl.textContent = volunteersLoadError || "";
+            });
+        }
+
+        function getMergedVolunteers() {
+            const merged = [];
+
+            registrations.forEach(r => {
+                if (!r || !r.isVolunteer) return;
+                const name = String(r.volName || "").trim();
+                const phone = cleanPhone(r.volPhone || "");
+                const dedupeKey = (phone && name)
+                    ? (phone + "|" + name.toLowerCase())
+                    : (phone || name.toLowerCase() || ("child:" + r.id));
+                merged.push({
+                    entryKey: "child:" + r.id,
+                    source: "child",
+                    sourceId: r.id,
+                    childName: String(r.childName || "").trim(),
+                    childGroupNumber: getChildGroupNumber(r),
+                    volName: name || ("Ouder van " + (r.childName || "onbekend")),
+                    volPhone: phone,
+                    volEmail: String(r.volEmail || "").trim(),
+                    volType: r.volType === "Leiding" ? "Leiding" : "Vrijwilliger",
+                    volShirtSize: String(r.volShirtSize || "").trim(),
+                    volSchedule: parseVolunteerSchedule(r),
+                    volRoles: parseVolunteerRoles(r),
+                    extraInfo: String(r.volExtraInfo || "").trim(),
+                    createdAt: r.createdAt || "",
+                    dedupeKey
+                });
+            });
+
+            volunteers.forEach(v => {
+                if (!v) return;
+                const name = String(v.volName || "").trim();
+                const phone = cleanPhone(v.volPhone || "");
+                const dedupeKey = (phone && name)
+                    ? (phone + "|" + name.toLowerCase())
+                    : (phone || name.toLowerCase() || ("standalone:" + v.id));
+                merged.push({
+                    entryKey: "standalone:" + v.id,
+                    source: "standalone",
+                    sourceId: v.id,
+                    childName: "",
+                    childGroupNumber: 0,
+                    volName: name || "Onbekend",
+                    volPhone: phone,
+                    volEmail: String(v.volEmail || "").trim(),
+                    volType: v.volType === "Leiding" ? "Leiding" : "Vrijwilliger",
+                    volShirtSize: String(v.volShirtSize || "").trim(),
+                    volSchedule: parseVolunteerSchedule(v),
+                    volRoles: parseVolunteerRoles(v),
+                    extraInfo: String(v.extraInfo || "").trim(),
+                    createdAt: v.createdAt || "",
+                    dedupeKey
+                });
+            });
+
+            const counts = new Map();
+            merged.forEach(m => counts.set(m.dedupeKey, (counts.get(m.dedupeKey) || 0) + 1));
+            merged.forEach(m => { m.isDuplicate = (counts.get(m.dedupeKey) || 0) > 1; });
+
+            merged.sort((a, b) => a.volName.localeCompare(b.volName, "nl") || a.source.localeCompare(b.source));
+            return merged;
+        }
+
+        function updateVolunteersBadge() {
+            const badge = document.getElementById("navVolunteersCountBadge");
+            if (badge) badge.textContent = String(getMergedVolunteers().length);
+        }
+
+        function resetVolunteerForm() {
+            const form = document.getElementById("volunteerForm");
+            if (form) form.reset();
+            clearVolNameError("volOnlyName", "volOnlyNameError");
+            clearVolNameError("volOnlyPhone", "volOnlyPhoneError");
+            clearVolNameError("volOnlyEmail", "volOnlyEmailError");
+            const errBanner = document.getElementById("volFormErrorBanner");
+            if (errBanner) errBanner.classList.add("hidden");
+            updateVolunteerDayMoments("volOnly");
+            renderVolunteerRoleCheckboxes("volOnlyRolesContainer", "volOnlyRoles", [], false);
+        }
+
+        document.getElementById("volunteerForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const errorBanner = document.getElementById("volFormErrorBanner");
+            const errorText = document.getElementById("volFormErrorText");
+            const submitBtn = document.getElementById("volOnlySubmitBtn");
+
+            const volName = document.getElementById("volOnlyName").value.trim();
+            const volPhoneRaw = document.getElementById("volOnlyPhone").value.trim();
+            const volEmail = document.getElementById("volOnlyEmail").value.trim();
+            const volShirtSize = document.getElementById("volOnlyShirtSize").value;
+            const volTypeEl = document.querySelector('input[name="volOnlyType"]:checked');
+            const volType = volTypeEl && volTypeEl.value === "Leiding" ? "Leiding" : "Vrijwilliger";
+            const extraInfo = document.getElementById("volOnlyExtraInfo").value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const errors = [];
+            if (!volName) {
+                errors.push("Voornaam en achternaam");
+                document.getElementById("volOnlyName").classList.add("border-rose-500");
+                const ne = document.getElementById("volOnlyNameError");
+                ne.textContent = "Vul voornaam en achternaam in.";
+                ne.classList.remove("hidden");
+            } else {
+                clearVolNameError("volOnlyName", "volOnlyNameError");
+            }
+            if (!isValidDutchPhone(volPhoneRaw)) {
+                errors.push("Telefoonnummer (exact 10 cijfers)");
+                document.getElementById("volOnlyPhone").classList.add("border-rose-500");
+                const pe = document.getElementById("volOnlyPhoneError");
+                const cleaned = cleanPhone(volPhoneRaw);
+                pe.textContent = cleaned
+                    ? "Vul exact 10 cijfers in (nu " + cleaned.length + " tekens)."
+                    : "Vul een telefoonnummer in (exact 10 cijfers).";
+                pe.classList.remove("hidden");
+            } else {
+                clearVolNameError("volOnlyPhone", "volOnlyPhoneError");
+            }
+            if (volEmail && !emailPattern.test(volEmail)) {
+                errors.push("Geldig e-mailadres");
+                document.getElementById("volOnlyEmail").classList.add("border-rose-500");
+                const ee = document.getElementById("volOnlyEmailError");
+                ee.textContent = "Vul een geldig e-mailadres in.";
+                ee.classList.remove("hidden");
+            } else {
+                clearVolNameError("volOnlyEmail", "volOnlyEmailError");
+            }
+
+            if (errors.length > 0) {
+                errorText.innerHTML = "Controleer de volgende velden:<br><span class=\"font-bold\">• " + errors.join("<br>• ") + "</span>";
+                errorBanner.classList.remove("hidden");
+                errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            errorBanner.classList.add("hidden");
+
+            const cleanedPhone = cleanPhone(volPhoneRaw);
+            const existingSame = getMergedVolunteers().find(m => m.volPhone === cleanedPhone && m.volName.toLowerCase() === volName.toLowerCase());
+            const volData = getVolunteerScheduleFromForm("volOnly");
+            const selectedRoles = getCheckedVolunteerRoles("volOnlyRoles");
+
+            const newVolunteer = {
+                createdAt: new Date().toISOString(),
+                createdBy: currentUser ? (currentUser.email || "") : "demo",
+                volName,
+                volPhone: cleanedPhone,
+                volEmail,
+                volType,
+                volShirtSize,
+                volDays: volData.volDays,
+                volMoments: volData.volMoments,
+                volSchedule: volData.volSchedule,
+                volRoles: selectedRoles,
+                volRole: selectedRoles.join(", "),
+                extraInfo
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Opslaan...";
+            }
+
+            try {
+                if (IS_FIREBASE_CONFIGURED && db) {
+                    await db.collection("volunteers").add(newVolunteer);
+                    resetVolunteerForm();
+                    const dupNote = existingSame ? " (Let op: deze naam + telefoonnummer staan al in het overzicht.)" : "";
+                    showToast(volType + " " + volName + " opgeslagen!" + dupNote);
+                    await loadAllDataFromFirestore(false);
+                } else {
+                    newVolunteer.id = "DEMO-VOL-" + Date.now();
+                    volunteers.unshift(newVolunteer);
+                    updateVolunteersBadge();
+                    renderVolunteersOverview();
+                    resetVolunteerForm();
+                    const dupNote = existingSame ? " (Let op: mogelijk dubbel met bestaande opgave.)" : "";
+                    showToast(volType + " " + volName + " opgeslagen (Demo-modus)!" + dupNote);
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (err) {
+                console.error("Fout bij opslaan vrijwilliger:", err);
+                const msg = err && err.code === "permission-denied"
+                    ? "Geen schrijfrechten voor de collectie 'volunteers'. Werk de Firestore Rules bij in Firebase Console."
+                    : (err && err.message ? err.message : String(err));
+                errorText.textContent = "Opslaan mislukt: " + msg;
+                errorBanner.classList.remove("hidden");
+                setDbStatus("error", "Cloud vrijwilliger opslaan mislukt: " + msg);
+                showToast("Opslaan mislukt: " + msg, "error");
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Vrijwilliger / leiding opslaan</span>';
+                }
+            }
+        });
+
+        function resetVolunteerFilters() {
+            const s = document.getElementById("searchVolInput");
+            if (s) s.value = "";
+            ["filterVolType", "filterVolSource", "filterVolDay", "filterVolMoment", "filterVolRole"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "all";
+            });
+            renderVolunteersOverview();
+        }
+
+        function toggleVolunteerRoleFilter(role) {
+            const sel = document.getElementById("filterVolRole");
+            if (!sel) return;
+            sel.value = (sel.value === role) ? "all" : role;
+            renderVolunteersOverview();
+        }
+
+        function formatDayMomentsBadgesHtml(schedule, day) {
+            if (!schedule || !Object.prototype.hasOwnProperty.call(schedule, day)) {
+                return '<span class="text-slate-300">-</span>';
+            }
+            const moments = Array.isArray(schedule[day]) ? schedule[day] : [];
+            if (moments.length === 0) {
+                return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-teal-50 text-kvw-teal text-[11px] font-semibold">Beschikbaar</span>';
+            }
+            return '<div class="flex flex-wrap gap-1">' +
+                moments.map(m => '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-semibold">' + escapeHtml(m) + '</span>').join("") +
+                '</div>';
+        }
+
+        function renderVolunteersOverview() {
+            const all = getMergedVolunteers();
+            const leidingCount = all.filter(v => v.volType === "Leiding").length;
+            const regularCount = all.length - leidingCount;
+            const fromChildCount = all.filter(v => v.source === "child").length;
+            const standaloneCount = all.length - fromChildCount;
+            const uniqueCount = new Set(all.map(v => v.dedupeKey)).size;
+
+            const monCount = all.filter(v => Object.prototype.hasOwnProperty.call(v.volSchedule, "Maandag")).length;
+            const tueCount = all.filter(v => Object.prototype.hasOwnProperty.call(v.volSchedule, "Dinsdag")).length;
+            const wedCount = all.filter(v => Object.prototype.hasOwnProperty.call(v.volSchedule, "Woensdag")).length;
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+            setText("kpiVolTotal", all.length);
+            setText("kpiVolLeiding", leidingCount);
+            setText("kpiVolRegular", regularCount);
+            setText("kpiVolFromChild", fromChildCount);
+            setText("kpiVolStandalone", standaloneCount);
+            setText("kpiVolMon", monCount);
+            setText("kpiVolTue", tueCount);
+            setText("kpiVolWed", wedCount);
+            setText("kpiVolUnique", uniqueCount);
+            const uniqueWrap = document.getElementById("kpiVolUniqueWrap");
+            if (uniqueWrap) uniqueWrap.classList.toggle("hidden", uniqueCount === all.length);
+
+            updateVolunteersBadge();
+
+            // Verzamel alle rollen (ingestelde rollen + legacy rollen uit opgeslagen aanmeldingen)
+            const roleCounts = new Map();
+            getVolunteerRoles().forEach(r => roleCounts.set(r, 0));
+            all.forEach(v => {
+                v.volRoles.forEach(r => {
+                    roleCounts.set(r, (roleCounts.get(r) || 0) + 1);
+                });
+            });
+
+            // Role filter select bijwerken met behoud van huidige keuze
+            const roleSelect = document.getElementById("filterVolRole");
+            const prevRole = roleSelect ? roleSelect.value : "all";
+            if (roleSelect) {
+                roleSelect.innerHTML = "";
+                const allOpt = document.createElement("option");
+                allOpt.value = "all";
+                allOpt.textContent = "Taak: Alles";
+                roleSelect.appendChild(allOpt);
+                [...roleCounts.keys()].forEach(role => {
+                    const opt = document.createElement("option");
+                    opt.value = role;
+                    opt.textContent = role + " (" + roleCounts.get(role) + ")";
+                    roleSelect.appendChild(opt);
+                });
+                roleSelect.value = roleCounts.has(prevRole) ? prevRole : "all";
+            }
+            const activeRoleFilter = roleSelect ? roleSelect.value : "all";
+
+            // Klikbare rol-pills strip
+            const summaryBar = document.getElementById("volRolesSummaryBar");
+            if (summaryBar) {
+                summaryBar.innerHTML = "";
+                if (roleCounts.size === 0) {
+                    const empty = document.createElement("span");
+                    empty.className = "text-xs text-slate-400 italic";
+                    empty.textContent = "Nog geen taken/rollen ingesteld bij Instellingen.";
+                    summaryBar.appendChild(empty);
+                } else {
+                    [...roleCounts.entries()].forEach(([role, cnt]) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        const isActive = activeRoleFilter === role;
+                        btn.className = isActive
+                            ? "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kvw-orange text-white text-xs font-bold shadow-sm transition"
+                            : "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-kvw-orange text-xs font-semibold transition";
+                        btn.textContent = role;
+                        const countSpan = document.createElement("span");
+                        countSpan.className = isActive
+                            ? "px-1.5 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-bold"
+                            : "px-1.5 py-0.5 rounded-full bg-white text-slate-600 text-[10px] font-bold border border-slate-200";
+                        countSpan.textContent = String(cnt);
+                        btn.appendChild(countSpan);
+                        btn.addEventListener("click", () => toggleVolunteerRoleFilter(role));
+                        summaryBar.appendChild(btn);
+                    });
+                }
+            }
+
+            // Filteren
+            const q = (document.getElementById("searchVolInput")?.value || "").trim().toLowerCase();
+            const fType = document.getElementById("filterVolType")?.value || "all";
+            const fSource = document.getElementById("filterVolSource")?.value || "all";
+            const fDay = document.getElementById("filterVolDay")?.value || "all";
+            const fMoment = document.getElementById("filterVolMoment")?.value || "all";
+
+            const filtered = all.filter(v => {
+                if (fType !== "all" && v.volType !== fType) return false;
+                if (fSource !== "all" && v.source !== fSource) return false;
+                if (fDay !== "all") {
+                    if (!Object.prototype.hasOwnProperty.call(v.volSchedule, fDay)) return false;
+                    if (fMoment !== "all" && !(v.volSchedule[fDay] || []).includes(fMoment)) return false;
+                } else if (fMoment !== "all") {
+                    const anyMatch = Object.values(v.volSchedule).some(list => (list || []).includes(fMoment));
+                    if (!anyMatch) return false;
+                }
+                if (activeRoleFilter !== "all" && !v.volRoles.includes(activeRoleFilter)) return false;
+                if (q) {
+                    const hay = (
+                        v.volName + " " + v.volPhone + " " + v.volEmail + " " + v.volType + " " +
+                        v.childName + " " + v.volRoles.join(" ") + " " +
+                        formatVolunteerSchedule({ volSchedule: v.volSchedule }) + " " +
+                        v.extraInfo + " " + (v.source === "child" ? "via kind ouder" : "los opgegeven")
+                    ).toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const tbody = document.getElementById("volunteersTableBody");
+            const emptyState = document.getElementById("volunteersEmptyState");
+            if (!tbody || !emptyState) return;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            tbody.innerHTML = filtered.map(v => {
+                const typeBadge = v.volType === "Leiding"
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-orange-100 text-kvw-orangeDark text-[10px] font-bold">Leiding</span>'
+                    : '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-teal-50 text-kvw-teal text-[10px] font-bold">Vrijwilliger</span>';
+                const dupBadge = v.isDuplicate
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold" title="Dezelfde naam en telefoonnummer komen meerdere keren voor">Mogelijk dubbel</span>'
+                    : '';
+
+                const sourceHtml = v.source === "child"
+                    ? '<div class="space-y-0.5">' +
+                          '<button type="button" data-vol-child-id="' + escapeHtml(v.sourceId) + '" class="inline-flex items-center px-2 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">Via kind: ' + escapeHtml(v.childName) + '</button>' +
+                          (v.childGroupNumber >= 1 ? '<span class="block text-[10px] text-slate-500 pl-1">Groep ' + v.childGroupNumber + '</span>' : '') +
+                      '</div>'
+                    : '<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Los opgegeven</span>';
+
+                const rolesHtml = v.volRoles.length > 0
+                    ? '<div class="flex flex-wrap gap-1 max-w-[200px]">' +
+                          v.volRoles.map(r => '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-medium">' + escapeHtml(r) + '</span>').join("") +
+                      '</div>'
+                    : '<span class="text-slate-400">-</span>';
+
+                const contactSub = [
+                    v.volPhone ? escapeHtml(v.volPhone) : "",
+                    v.volEmail ? escapeHtml(v.volEmail) : ""
+                ].filter(Boolean).join(" &bull; ");
+
+                return '<tr class="hover:bg-slate-50 transition">' +
+                    '<td class="py-3.5 px-4">' +
+                        '<div class="flex items-center gap-1.5 flex-wrap">' +
+                            '<p class="font-semibold text-slate-900">' + escapeHtml(v.volName) + '</p>' +
+                            typeBadge + dupBadge +
+                        '</div>' +
+                        '<p class="text-xs text-slate-400 mt-0.5">' + (contactSub || "-") + '</p>' +
+                    '</td>' +
+                    '<td class="py-3.5 px-4 align-top">' + sourceHtml + '</td>' +
+                    '<td class="py-3.5 px-4 align-top">' + formatDayMomentsBadgesHtml(v.volSchedule, "Maandag") + '</td>' +
+                    '<td class="py-3.5 px-4 align-top">' + formatDayMomentsBadgesHtml(v.volSchedule, "Dinsdag") + '</td>' +
+                    '<td class="py-3.5 px-4 align-top">' + formatDayMomentsBadgesHtml(v.volSchedule, "Woensdag") + '</td>' +
+                    '<td class="py-3.5 px-4 align-top">' + rolesHtml + '</td>' +
+                    '<td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-600">' + escapeHtml(v.volShirtSize || "-") + '</td>' +
+                    '<td class="py-3.5 px-4 text-right whitespace-nowrap align-top">' +
+                        '<button type="button" data-vol-action="view" data-vol-key="' + escapeHtml(v.entryKey) + '" title="Bekijken" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-kvw-orange hover:text-white text-slate-600 transition mr-1 inline-flex items-center justify-center">' +
+                            '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>' +
+                        '</button>' +
+                        '<button type="button" data-vol-action="edit" data-vol-key="' + escapeHtml(v.entryKey) + '" title="Aanpassen" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-kvw-teal hover:text-white text-slate-600 transition mr-1 inline-flex items-center justify-center">' +
+                            '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>' +
+                        '</button>' +
+                        '<button type="button" data-vol-action="delete" data-vol-key="' + escapeHtml(v.entryKey) + '" title="Verwijderen" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-600 transition inline-flex items-center justify-center">' +
+                            '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>' +
+                        '</button>' +
+                    '</td>' +
+                '</tr>';
+            }).join("");
+
+            tbody.querySelectorAll("[data-vol-child-id]").forEach(btn => {
+                btn.addEventListener("click", () => openDetailModal(btn.getAttribute("data-vol-child-id")));
+            });
+            tbody.querySelectorAll("[data-vol-action]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const action = btn.getAttribute("data-vol-action");
+                    const key = btn.getAttribute("data-vol-key");
+                    if (action === "view") openVolunteerDetailModal(key);
+                    else if (action === "edit") openVolunteerEditModal(key);
+                    else if (action === "delete") confirmDeleteVolunteerEntry(key);
+                });
+            });
+        }
+
+        function openVolunteerDetailModal(entryKey) {
+            const v = getMergedVolunteers().find(x => x.entryKey === entryKey);
+            if (!v) return;
+
+            const typeBadge = v.volType === "Leiding"
+                ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-100 text-kvw-orangeDark text-xs font-bold">Leiding</span>'
+                : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-100 text-kvw-teal text-xs font-bold">Vrijwilliger</span>';
+            const srcBadge = v.source === "child"
+                ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold">Via kind: ' + escapeHtml(v.childName) + (v.childGroupNumber >= 1 ? " (Groep " + v.childGroupNumber + ")" : "") + '</span>'
+                : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Los opgegeven</span>';
+
+            document.getElementById("detailModalTitle").textContent = v.volName;
+            document.getElementById("detailModalBody").innerHTML =
+                '<div class="flex flex-wrap gap-1.5">' + typeBadge + srcBadge +
+                    (v.isDuplicate ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">Mogelijk dubbele opgave</span>' : '') +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-4 rounded-2xl">' +
+                    '<div><span class="text-xs text-slate-400 block">Telefoonnummer</span>' + (v.volPhone ? '<a href="tel:' + escapeHtml(v.volPhone) + '" class="font-semibold text-kvw-teal hover:underline">' + escapeHtml(v.volPhone) + '</a>' : '<span class="font-semibold">-</span>') + '</div>' +
+                    '<div><span class="text-xs text-slate-400 block">Maat T-shirt</span><span class="font-semibold">' + escapeHtml(v.volShirtSize || "-") + '</span></div>' +
+                    '<div class="col-span-2"><span class="text-xs text-slate-400 block">E-mailadres</span>' + (v.volEmail ? '<a href="mailto:' + escapeHtml(v.volEmail) + '" class="font-semibold text-kvw-teal hover:underline">' + escapeHtml(v.volEmail) + '</a>' : '<span class="font-semibold">-</span>') + '</div>' +
+                '</div>' +
+                '<div class="space-y-2">' +
+                    '<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Beschikbaarheid</p>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+                        VOLUNTEER_DAYS.map(day => {
+                            const has = Object.prototype.hasOwnProperty.call(v.volSchedule, day);
+                            const moments = has ? (v.volSchedule[day] || []) : [];
+                            return '<div class="rounded-xl p-2.5 border ' + (has ? 'bg-teal-50/70 border-teal-200' : 'bg-slate-50 border-slate-100') + '">' +
+                                '<p class="text-xs font-bold ' + (has ? 'text-teal-900' : 'text-slate-400') + '">' + day + '</p>' +
+                                '<p class="text-[11px] ' + (has ? 'text-teal-800' : 'text-slate-400') + '">' + (has ? (moments.length ? escapeHtml(moments.join(", ")) : "Beschikbaar") : "-") + '</p>' +
+                            '</div>';
+                        }).join("") +
+                    '</div>' +
+                    '<p><strong>Taken / hulp bij:</strong> ' + escapeHtml(v.volRoles.join(", ") || "-") + '</p>' +
+                    (v.extraInfo ? '<p><strong>Bijzonderheden:</strong> ' + escapeHtml(v.extraInfo) + '</p>' : '') +
+                    (v.createdAt ? '<p class="text-xs text-slate-400">Aangemeld op: ' + escapeHtml(new Date(v.createdAt).toLocaleString("nl-NL")) + '</p>' : '') +
+                '</div>' +
+                (v.source === "child"
+                    ? '<button type="button" id="detailOpenChildBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-semibold text-xs transition">Bekijk volledige aanmelding van ' + escapeHtml(v.childName) + ' &rarr;</button>'
+                    : '');
+
+            if (v.source === "child") {
+                const openBtn = document.getElementById("detailOpenChildBtn");
+                if (openBtn) openBtn.addEventListener("click", () => openDetailModal(v.sourceId));
+            }
+            document.getElementById("detailModal").classList.remove("hidden");
+        }
+
+        function openVolunteerEditModal(entryKey) {
+            const v = getMergedVolunteers().find(x => x.entryKey === entryKey);
+            if (!v) return;
+            if (v.source === "child") {
+                openEditModal(v.sourceId, true);
+                return;
+            }
+            const raw = volunteers.find(x => x.id === v.sourceId);
+            if (!raw) return;
+
+            document.getElementById("editVolOnlyErrorBanner").classList.add("hidden");
+            document.getElementById("editVolOnlyId").value = raw.id;
+            document.getElementById("editVolModalSubtitle").textContent = "ID: " + raw.id + " (Los opgegeven)";
+            document.getElementById("editVolOnlyName").value = raw.volName || "";
+            document.getElementById("editVolOnlyPhone").value = raw.volPhone || "";
+            document.getElementById("editVolOnlyEmail").value = raw.volEmail || "";
+            document.getElementById("editVolOnlyShirtSize").value = raw.volShirtSize || "";
+            document.getElementById("editVolOnlyExtraInfo").value = raw.extraInfo || "";
+            document.querySelector('input[name="editVolOnlyType"][value="' + (raw.volType === "Leiding" ? "Leiding" : "Vrijwilliger") + '"]').checked = true;
+
+            const editSched = parseVolunteerSchedule(raw);
+            document.querySelectorAll('input[name="editVolOnlyDays"]').forEach(cb => {
+                cb.checked = Object.prototype.hasOwnProperty.call(editSched, cb.value);
+            });
+            VOLUNTEER_DAYS.forEach(day => {
+                const dayMoments = editSched[day] || [];
+                document.querySelectorAll('input[name="editVolOnlyMoments_' + day + '"]').forEach(cb => {
+                    cb.checked = dayMoments.includes(cb.value);
+                });
+            });
+            updateVolunteerDayMoments("editVolOnly");
+            renderVolunteerRoleCheckboxes("editVolOnlyRolesContainer", "editVolOnlyRoles", parseVolunteerRoles(raw), true);
+
+            clearVolNameError("editVolOnlyName", "editVolOnlyNameError");
+            clearVolNameError("editVolOnlyPhone", "editVolOnlyPhoneError");
+            clearVolNameError("editVolOnlyEmail", "editVolOnlyEmailError");
+            document.getElementById("editVolunteerModal").classList.remove("hidden");
+        }
+
+        function closeEditVolunteerModal() {
+            const modal = document.getElementById("editVolunteerModal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        document.getElementById("editVolunteerForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const id = document.getElementById("editVolOnlyId").value;
+            const idx = volunteers.findIndex(x => x.id === id);
+            if (idx === -1) return;
+
+            const errorBanner = document.getElementById("editVolOnlyErrorBanner");
+            const errorText = document.getElementById("editVolOnlyErrorText");
+            const volName = document.getElementById("editVolOnlyName").value.trim();
+            const volPhoneRaw = document.getElementById("editVolOnlyPhone").value.trim();
+            const volEmail = document.getElementById("editVolOnlyEmail").value.trim();
+            const volShirtSize = document.getElementById("editVolOnlyShirtSize").value;
+            const volTypeEl = document.querySelector('input[name="editVolOnlyType"]:checked');
+            const volType = volTypeEl && volTypeEl.value === "Leiding" ? "Leiding" : "Vrijwilliger";
+            const extraInfo = document.getElementById("editVolOnlyExtraInfo").value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const errors = [];
+            if (!volName) {
+                errors.push("Voornaam en achternaam");
+                document.getElementById("editVolOnlyName").classList.add("border-rose-500");
+                const ne = document.getElementById("editVolOnlyNameError");
+                ne.textContent = "Vul voornaam en achternaam in.";
+                ne.classList.remove("hidden");
+            } else {
+                clearVolNameError("editVolOnlyName", "editVolOnlyNameError");
+            }
+            if (!isValidDutchPhone(volPhoneRaw)) {
+                errors.push("Telefoonnummer (exact 10 cijfers)");
+                document.getElementById("editVolOnlyPhone").classList.add("border-rose-500");
+                const pe = document.getElementById("editVolOnlyPhoneError");
+                const cleaned = cleanPhone(volPhoneRaw);
+                pe.textContent = cleaned
+                    ? "Vul exact 10 cijfers in (nu " + cleaned.length + " tekens)."
+                    : "Vul een telefoonnummer in (exact 10 cijfers).";
+                pe.classList.remove("hidden");
+            } else {
+                clearVolNameError("editVolOnlyPhone", "editVolOnlyPhoneError");
+            }
+            if (volEmail && !emailPattern.test(volEmail)) {
+                errors.push("Geldig e-mailadres");
+                document.getElementById("editVolOnlyEmail").classList.add("border-rose-500");
+                const ee = document.getElementById("editVolOnlyEmailError");
+                ee.textContent = "Vul een geldig e-mailadres in.";
+                ee.classList.remove("hidden");
+            } else {
+                clearVolNameError("editVolOnlyEmail", "editVolOnlyEmailError");
+            }
+
+            if (errors.length > 0) {
+                errorText.innerHTML = "Controleer de volgende velden:<br><span class=\"font-bold\">• " + errors.join("<br>• ") + "</span>";
+                errorBanner.classList.remove("hidden");
+                return;
+            }
+            errorBanner.classList.add("hidden");
+
+            const volData = getVolunteerScheduleFromForm("editVolOnly");
+            const selectedRoles = getCheckedVolunteerRoles("editVolOnlyRoles");
+            const updatedData = {
+                volName,
+                volPhone: cleanPhone(volPhoneRaw),
+                volEmail,
+                volType,
+                volShirtSize,
+                volDays: volData.volDays,
+                volMoments: volData.volMoments,
+                volSchedule: volData.volSchedule,
+                volRoles: selectedRoles,
+                volRole: selectedRoles.join(", "),
+                extraInfo,
+                updatedAt: new Date().toISOString()
+            };
+
+            if (IS_FIREBASE_CONFIGURED && db) {
+                try {
+                    await db.collection("volunteers").doc(id).update(updatedData);
+                    closeEditVolunteerModal();
+                    showToast("Gegevens van " + volName + " bijgewerkt!");
+                    await loadAllDataFromFirestore(false);
+                } catch (err) {
+                    setDbStatus("error", "Cloud vrijwilliger bijwerken mislukt: " + err.message);
+                    showToast("Bijwerken mislukt: " + err.message, "error");
+                }
+            } else {
+                volunteers[idx] = { ...volunteers[idx], ...updatedData };
+                updateVolunteersBadge();
+                renderVolunteersOverview();
+                closeEditVolunteerModal();
+                showToast("Gegevens van " + volName + " bijgewerkt (Demo-modus)!");
+            }
+        });
+
+        function confirmDeleteVolunteerEntry(entryKey) {
+            const v = getMergedVolunteers().find(x => x.entryKey === entryKey);
+            if (!v) return;
+
+            if (v.source === "standalone") {
+                openConfirmModal(
+                    "Vrijwilliger verwijderen?",
+                    "Weet je zeker dat je de losse aanmelding van " + v.volName + " definitief wilt verwijderen?",
+                    async () => {
+                        if (IS_FIREBASE_CONFIGURED && db) {
+                            try {
+                                await db.collection("volunteers").doc(v.sourceId).delete();
+                                showToast("Vrijwilliger verwijderd.");
+                                await loadAllDataFromFirestore(false);
+                            } catch (err) {
+                                setDbStatus("error", "Cloud vrijwilliger verwijderen mislukt: " + err.message);
+                                showToast("Verwijderen mislukt: " + err.message, "error");
+                            }
+                        } else {
+                            volunteers = volunteers.filter(x => x.id !== v.sourceId);
+                            updateVolunteersBadge();
+                            renderVolunteersOverview();
+                            showToast("Vrijwilliger verwijderd (Demo-modus).");
+                        }
+                    }
+                );
+            } else {
+                openConfirmModal(
+                    "Vrijwilligersopgave loskoppelen?",
+                    "Dit verwijdert alleen de vrijwilligersgegevens van " + v.volName + " bij de aanmelding van " + v.childName + ". Het kind blijft gewoon aangemeld.",
+                    async () => {
+                        const clearFields = {
+                            isVolunteer: false,
+                            volName: "",
+                            volPhone: "",
+                            volType: "",
+                            volDays: [],
+                            volMoments: [],
+                            volSchedule: {},
+                            volRoles: [],
+                            volRole: "",
+                            updatedAt: new Date().toISOString()
+                        };
+                        if (IS_FIREBASE_CONFIGURED && db) {
+                            try {
+                                await db.collection("registrations").doc(v.sourceId).update(clearFields);
+                                showToast("Vrijwilligersopgave verwijderd (kind blijft aangemeld).");
+                                await loadAllDataFromFirestore(false);
+                            } catch (err) {
+                                setDbStatus("error", "Cloud bijwerken mislukt: " + err.message);
+                                showToast("Verwijderen mislukt: " + err.message, "error");
+                            }
+                        } else {
+                            const idx = registrations.findIndex(x => x.id === v.sourceId);
+                            if (idx !== -1) registrations[idx] = { ...registrations[idx], ...clearFields };
+                            updateVolunteersBadge();
+                            renderOverview();
+                            renderVolunteersOverview();
+                            showToast("Vrijwilligersopgave verwijderd (Demo-modus).");
+                        }
+                    }
+                );
+            }
+        }
+
+        function confirmSeedSampleVolunteers() {
+            if (!canAccessSettings(currentUser)) {
+                showToast("Je hebt geen rechten voor deze actie.", "error");
+                return;
+            }
+            openConfirmModal(
+                "3 test-vrijwilligers toevoegen?",
+                "Er worden 3 losse voorbeeld-aanmeldingen (vrijwilligers/leiding) toegevoegd aan het samengevoegde overzicht.",
+                async () => {
+                    if (IS_FIREBASE_CONFIGURED && db) {
+                        try {
+                            const batch = db.batch();
+                            SAMPLE_VOLUNTEERS.forEach(item => {
+                                const ref = db.collection("volunteers").doc();
+                                batch.set(ref, { ...item, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
+                            });
+                            await batch.commit();
+                            showToast("3 test-vrijwilligers toegevoegd aan Firestore!");
+                            await loadAllDataFromFirestore(false);
+                        } catch (err) {
+                            const msg = err && err.code === "permission-denied"
+                                ? "Firestore Rules geven nog geen schrijfrechten op 'volunteers'."
+                                : (err && err.message ? err.message : String(err));
+                            setDbStatus("error", "Cloud test-vrijwilligers mislukt: " + msg);
+                            showToast("Toevoegen mislukt: " + msg, "error");
+                        }
+                    } else {
+                        const now = Date.now();
+                        SAMPLE_VOLUNTEERS.forEach((item, i) => {
+                            volunteers.unshift({ ...item, id: "DEMO-VOL-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
+                        });
+                        updateVolunteersBadge();
+                        renderVolunteersOverview();
+                        showToast("3 test-vrijwilligers toegevoegd (Demo-modus)!");
+                    }
+                }
+            );
         }
 
         // ============================================================
@@ -3555,6 +4793,7 @@
                 }
 
                 renderOverview();
+                renderVolunteersOverview();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                     renderGroups();
                 }
@@ -3979,6 +5218,47 @@
                 : "Excel (CSV) groepsindeling gedownload!");
         }
 
+        function exportVolunteersToCSV() {
+            const list = getMergedVolunteers();
+            if (list.length === 0) {
+                showToast("Geen vrijwilligers of leiding om te exporteren.", "error");
+                return;
+            }
+            const headers = [
+                "Naam", "Type", "Bron", "Gekoppeld kind", "Groep kind",
+                "Telefoonnummer", "E-mailadres", "Maat T-shirt",
+                "Dagen", "Maandag", "Dinsdag", "Woensdag",
+                "Taken / hulp bij", "Bijzonderheden", "Mogelijk dubbel", "Aanmelddatum"
+            ];
+            const csvDayVal = (sched, day) => {
+                if (!sched || !Object.prototype.hasOwnProperty.call(sched, day)) return csvCell("");
+                const arr = sched[day] || [];
+                return csvCell(arr.length ? arr.join(", ") : "Beschikbaar");
+            };
+            const rows = list.map(v => [
+                csvCell(v.volName),
+                csvCell(v.volType),
+                csvCell(v.source === "child" ? "Via kind" : "Los opgegeven"),
+                csvCell(v.childName),
+                csvCell(v.source === "child" ? (v.childGroupNumber >= 1 ? "Groep " + v.childGroupNumber : "Niet ingedeeld") : ""),
+                excelPhoneCell(v.volPhone),
+                csvCell(v.volEmail),
+                csvCell(v.volShirtSize),
+                csvCell(Object.keys(v.volSchedule).join(", ")),
+                csvDayVal(v.volSchedule, "Maandag"),
+                csvDayVal(v.volSchedule, "Dinsdag"),
+                csvDayVal(v.volSchedule, "Woensdag"),
+                csvCell(v.volRoles.join(", ")),
+                csvCell(v.extraInfo),
+                csvCell(v.isDuplicate ? "Ja" : "Nee"),
+                csvCell(v.createdAt ? new Date(v.createdAt).toLocaleString("nl-NL") : "")
+            ].join(";"));
+
+            const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
+            downloadCSV(csv, "KVW-Herkenbosch-Vrijwilligers-Leiding-" + new Date().toISOString().slice(0, 10) + ".csv");
+            showToast("Excel (CSV) met alle vrijwilligers & leiding gedownload!");
+        }
+
         // ============================================================
         // 13. INITIALISATIE BIJ OPSTARTEN
         // ============================================================
@@ -3987,10 +5267,12 @@
             setupPdokAutocomplete("editAddress", "editAddressSuggestions");
             buildVolunteerDayMomentsUI("vol", false);
             buildVolunteerDayMomentsUI("editVol", true);
+            buildVolunteerDayMomentsUI("volOnly", false);
+            buildVolunteerDayMomentsUI("editVolOnly", true);
             applySettingsToUI();
 
             if (!IS_FIREBASE_CONFIGURED || !auth) {
-                // Demo-modus: laad direct 6 voorbeeld-aanmeldingen zodat alles meteen getest kan worden
+                // Demo-modus: laad direct 6 voorbeeld-aanmeldingen en 3 losse vrijwilligers/leiding
                 document.getElementById("demoBanner").classList.remove("hidden");
                 const now = Date.now();
                 registrations = SAMPLE_REGISTRATIONS.slice(0, 6).map((item, i) => ({
@@ -3998,8 +5280,15 @@
                     id: "DEMO-" + (i + 1),
                     createdAt: new Date(now - i * 3600000).toISOString()
                 }));
+                volunteers = SAMPLE_VOLUNTEERS.map((item, i) => ({
+                    ...item,
+                    id: "DEMO-VOL-" + (i + 1),
+                    createdAt: new Date(now - i * 1800000).toISOString()
+                }));
                 updateNavBadge();
+                updateVolunteersBadge();
                 renderOverview();
+                renderVolunteersOverview();
                 renderGroups();
                 return;
             }
@@ -4013,13 +5302,19 @@
                     currentUser = null;
                     currentSignInProvider = "";
                     registrations = [];
+                    volunteers = [];
+                    volunteersLoadError = "";
                     settings = { ...DEFAULT_SETTINGS };
                     currentGroupsProposal = [];
                     hasUnsavedGroupProposal = false;
+                    closeEditVolunteerModal();
+                    updateVolunteersRulesWarnings();
                     updateUserUI(null);
                     applySettingsToUI();
                     updateNavBadge();
+                    updateVolunteersBadge();
                     renderOverview();
+                    renderVolunteersOverview();
                     updateSettingsAccessUI();
                     document.getElementById("dbStatusBar").classList.add("hidden");
                     document.getElementById("permissionDeniedBanner").classList.add("hidden");
