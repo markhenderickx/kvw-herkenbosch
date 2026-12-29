@@ -243,6 +243,10 @@
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
                         <span>Groepsindeling (<span id="navGroupsCount">15</span>)</span>
                     </button>
+                    <button type="button" id="tabBtnRoutes" data-tab="routes" onclick="switchTab('routes')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+                        <span>Routes</span>
+                    </button>
                     <button type="button" id="tabBtnInstellingen" data-tab="instellingen" onclick="switchTab('instellingen')" class="hidden tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         <span>Instellingen</span>
@@ -280,6 +284,20 @@
                     </p>
                     <p id="bannerLocation" class="font-display font-bold text-lg sm:text-xl mt-0.5">Sportpark S.V.H'39</p>
                 </div>
+            </div>
+
+            <!-- Banner: aanmeldingen definitief gesloten -->
+            <div id="registrationsFinalizedBanner" class="hidden bg-emerald-50 border-2 border-emerald-300 text-emerald-950 rounded-2xl p-4 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                    <div>
+                        <p class="font-bold">Aanmeldingen zijn definitief vastgesteld</p>
+                        <p id="registrationsFinalizedBannerText" class="text-xs text-emerald-800 mt-0.5">Nieuwe kind-aanmeldingen zijn tijdelijk gesloten. De programmaboekjes-routes kunnen nu worden gegenereerd.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="switchTab('routes')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shrink-0 transition">
+                    Ga naar Routes &rarr;
+                </button>
             </div>
 
             <form id="registrationForm" class="space-y-6" novalidate>
@@ -672,7 +690,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-kvw-orange to-amber-500 hover:from-kvw-orangeDark hover:to-amber-600 text-white font-display font-bold text-lg shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+                            <button type="submit" id="registrationSubmitBtn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-kvw-orange to-amber-500 hover:from-kvw-orangeDark hover:to-amber-600 text-white font-display font-bold text-lg shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <span>Aanmelding opslaan</span>
                             </button>
@@ -1215,6 +1233,105 @@
         </section>
 
         <!-- ===================================================== -->
+        <!-- TAB 3B: ROUTES PROGRAMMABOEKJES                       -->
+        <!-- ===================================================== -->
+        <section id="tab-routes" class="tab-panel hidden fade-in space-y-6">
+            <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold">Routes programmaboekjes</h2>
+                        <span id="routesFinalStatusBadge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-300 text-slate-900">Nog open</span>
+                    </div>
+                    <p class="text-white/90 text-sm">
+                        Verdeel alle aangemelde adressen automatisch in efficiënte bezorgroutes, klaar voor Google Maps en Excel (CSV).
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button type="button" id="routesToggleFinalBtn" onclick="toggleRegistrationsFinalized()" class="hidden px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-white font-semibold text-sm transition">
+                        Aanmeldingen definitief maken
+                    </button>
+                </div>
+            </div>
+
+            <!-- Waarschuwing als aanmeldingen nog niet definitief zijn -->
+            <div id="routesNotFinalWarning" class="bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl p-4 text-xs sm:text-sm flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                <p><strong>Let op:</strong> De aanmeldingen zijn nog niet definitief gemarkeerd door de beheerder. Je kunt alvast proefroutes genereren, maar wacht met definitief rondbrengen tot de beheerder de aanmeldingen op <em>Definitief</em> zet.</p>
+            </div>
+
+            <!-- Bedieningspaneel -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label for="routeCountInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Aantal routes</label>
+                        <input type="number" id="routeCountInput" value="4" min="1" max="20" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none font-bold text-slate-900">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="routeStartAddress" class="block text-sm font-semibold text-slate-700 mb-1.5">Startpunt (optioneel, standaard locatie KVW)</label>
+                        <input type="text" id="routeStartAddress" placeholder="bijv. Sportpark S.V.H'39, Herkenbosch" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none font-medium text-slate-700">
+                            <input type="checkbox" id="routeMergeSameAddress" checked class="w-4 h-4 accent-kvw-teal rounded">
+                            <span>Broertjes/zusjes op hetzelfde adres samenvoegen (1 stop)</span>
+                        </label>
+                        <select id="routeTravelMode" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 outline-none">
+                            <option value="bicycling">Vervoer: Fiets</option>
+                            <option value="driving">Vervoer: Auto</option>
+                            <option value="walking">Vervoer: Lopen</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="generateRoutesBtn" onclick="generateDeliveryRoutes()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-kvw-teal to-emerald-600 hover:from-kvw-tealDark hover:to-emerald-700 text-white font-display font-bold text-sm shadow-md transition flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+                            <span>Routes genereren</span>
+                        </button>
+                        <button type="button" id="exportRoutesCsvBtn" onclick="exportRoutesToCSV()" disabled class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                            <span>Exporteer routes (Excel)</span>
+                        </button>
+                    </div>
+                </div>
+                <p id="routesProgressText" class="hidden text-xs font-semibold text-kvw-teal"></p>
+            </div>
+
+            <!-- Niet-gevonden adressen melding -->
+            <div id="routesUnresolvedBox" class="hidden bg-rose-50 border border-rose-200 text-rose-900 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+                <p class="font-bold">Adressen die niet automatisch gevonden zijn (controleer handmatig):</p>
+                <ul id="routesUnresolvedList" class="list-disc list-inside space-y-0.5 text-xs"></ul>
+            </div>
+
+            <!-- Resultaten -->
+            <div id="routesSummaryBar" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Routes</span>
+                    <p id="routesKpiCount" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Adressen (stops)</span>
+                    <p id="routesKpiStops" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Boekjes totaal</span>
+                    <p id="routesKpiBooklets" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Geschatte afstand</span>
+                    <p id="routesKpiDistance" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0 km</p>
+                </div>
+            </div>
+
+            <div id="routesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+            <div id="routesEmptyState" class="bg-white rounded-3xl p-10 text-center border border-slate-100 text-slate-400">
+                <p class="font-medium">Kies hierboven het aantal routes en klik op <strong>Routes genereren</strong>.</p>
+                <p class="text-xs mt-1">De app zoekt de coördinaten op via PDOK Locatieserver (Kadaster) en groepeert de adressen automatisch in efficiënte routes met directe Google Maps-links.</p>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
         <!-- TAB 4: INSTELLINGEN                                   -->
         <!-- ===================================================== -->
         <section id="tab-instellingen" class="tab-panel hidden fade-in max-w-3xl mx-auto space-y-6">
@@ -1371,6 +1488,17 @@
                     Instellingen opslaan
                 </button>
             </form>
+
+            <!-- Status aanmeldingen (definitief maken) -->
+            <div class="bg-emerald-50 rounded-3xl p-5 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-display font-bold text-emerald-950">Status kind-aanmeldingen</h3>
+                    <p id="settingsFinalStatusText" class="text-xs text-emerald-800 mt-0.5">Aanmeldingen staan momenteel <strong>open</strong>. Zet ze op definitief zodra iedereen is aangemeld en jullie de programmaboekjes-routes willen gaan rijden.</p>
+                </div>
+                <button type="button" id="settingsToggleFinalBtn" onclick="toggleRegistrationsFinalized()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shrink-0">
+                    Aanmeldingen definitief maken
+                </button>
+            </div>
 
             <!-- Beheer & Testdata -->
             <div class="bg-rose-50 rounded-3xl p-5 border border-rose-200 space-y-3.5">
@@ -2009,7 +2137,10 @@
             volunteerShirtSizes: ["XS", "S", "M", "L", "XL", "XXL"],
             authorizedGoogleUsers: [],
             settingsAdmins: [],
-            groupCount: 15
+            groupCount: 15,
+            registrationsFinalized: false,
+            registrationsFinalizedAt: "",
+            registrationsFinalizedBy: ""
         };
 
         const SAMPLE_REGISTRATIONS = [
@@ -2043,6 +2174,8 @@
         let volunteersLoadError = "";
         let currentGroupsProposal = [];
         let hasUnsavedGroupProposal = false;
+        let generatedRoutes = [];
+        let unresolvedRouteItems = [];
         let confirmCallback = null;
 
         // ============================================================
@@ -2868,6 +3001,13 @@
                 updateGroupsAdminUI();
                 renderGroups();
             }
+            if (tabName === "routes") {
+                updateFinalizedUI();
+                const startEl = document.getElementById("routeStartAddress");
+                if (startEl && !startEl.value.trim()) {
+                    startEl.value = (settings.location ? settings.location + ", Herkenbosch" : "Herkenbosch");
+                }
+            }
         }
 
         function applySettingsToUI() {
@@ -2964,6 +3104,7 @@
             if (editVolOnlyShirtEl) populateShirtSizeSelect(editVolOnlyShirtEl, volSizes, editVolOnlyShirtEl.value, "-- Kies een maat --");
 
             renderVolunteersOverview();
+            updateFinalizedUI();
 
             updateTotal();
         }
@@ -3253,6 +3394,10 @@
 
         document.getElementById("registrationForm").addEventListener("submit", async function(e) {
             e.preventDefault();
+            if (isRegistrationsFinalized()) {
+                showToast("De aanmeldingen zijn definitief gesloten. Een beheerder kan ze bij Instellingen weer openen.", "error");
+                return;
+            }
             const errorBanner = document.getElementById("formErrorBanner");
             const errorText = document.getElementById("formErrorText");
 
@@ -5557,6 +5702,9 @@
                 authorizedGoogleUsers,
                 settingsAdmins,
                 groupCount: getConfiguredGroupCount(),
+                registrationsFinalized: Boolean(settings.registrationsFinalized),
+                registrationsFinalizedAt: settings.registrationsFinalizedAt || "",
+                registrationsFinalizedBy: settings.registrationsFinalizedBy || "",
                 updatedAt: new Date().toISOString()
             };
 
@@ -5577,6 +5725,470 @@
                 showToast("Instellingen opgeslagen (Demo-modus)!");
             }
         });
+
+        // ============================================================
+        // 11B. DEFINITIEF MAKEN & PROGRAMMABOEKJES-ROUTES
+        // ============================================================
+        function isRegistrationsFinalized() {
+            return Boolean(settings && settings.registrationsFinalized);
+        }
+
+        function updateFinalizedUI() {
+            const finalized = isRegistrationsFinalized();
+            const isAdmin = canAccessSettings(currentUser);
+
+            // Tab 1 banner & submit button
+            const formBanner = document.getElementById("registrationsFinalizedBanner");
+            const formBannerText = document.getElementById("registrationsFinalizedBannerText");
+            const submitBtn = document.getElementById("registrationSubmitBtn");
+            if (formBanner) formBanner.classList.toggle("hidden", !finalized);
+            if (formBannerText && finalized) {
+                const when = settings.registrationsFinalizedAt
+                    ? new Date(settings.registrationsFinalizedAt).toLocaleString("nl-NL")
+                    : "";
+                formBannerText.textContent = "Nieuwe kind-aanmeldingen zijn gesloten" +
+                    (when ? " (vastgesteld op " + when + ")" : "") +
+                    ". Een beheerder kan dit bij Instellingen of Routes weer heropenen.";
+            }
+            if (submitBtn) submitBtn.disabled = finalized;
+
+            // Routes tab badge, warning & admin toggle button
+            const badge = document.getElementById("routesFinalStatusBadge");
+            if (badge) {
+                badge.textContent = finalized ? "Aanmeldingen definitief" : "Nog open (concept)";
+                badge.className = finalized
+                    ? "px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-950"
+                    : "px-3 py-0.5 rounded-full text-xs font-bold bg-amber-300 text-slate-900";
+            }
+            const warn = document.getElementById("routesNotFinalWarning");
+            if (warn) warn.classList.toggle("hidden", finalized);
+
+            const routesBtn = document.getElementById("routesToggleFinalBtn");
+            if (routesBtn) {
+                routesBtn.classList.toggle("hidden", !isAdmin);
+                routesBtn.textContent = finalized ? "Aanmeldingen heropenen" : "Aanmeldingen definitief maken";
+            }
+
+            // Instellingen card
+            const setText = document.getElementById("settingsFinalStatusText");
+            const setBtn = document.getElementById("settingsToggleFinalBtn");
+            if (setText) {
+                setText.innerHTML = finalized
+                    ? "Aanmeldingen staan op <strong>definitief (gesloten)</strong>. Nieuwe kind-aanmeldingen zijn geblokkeerd en de routes kunnen worden rondgebracht."
+                    : "Aanmeldingen staan momenteel <strong>open</strong>. Zet ze op definitief zodra iedereen is aangemeld en jullie de programmaboekjes-routes willen gaan rijden.";
+            }
+            if (setBtn) {
+                setBtn.textContent = finalized ? "Aanmeldingen weer openen" : "Aanmeldingen definitief maken";
+                setBtn.className = finalized
+                    ? "w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition shrink-0"
+                    : "w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shrink-0";
+            }
+        }
+
+        function toggleRegistrationsFinalized() {
+            if (!canAccessSettings(currentUser)) {
+                showToast("Alleen een beheerder kan aanmeldingen definitief maken of heropenen.", "error");
+                return;
+            }
+            const nextState = !isRegistrationsFinalized();
+            const title = nextState ? "Aanmeldingen definitief maken?" : "Aanmeldingen weer openen?";
+            const text = nextState
+                ? "Hiermee worden nieuwe kind-aanmeldingen gesloten zodat de programmaboekjes-routes op basis van de definitieve lijst kunnen worden gemaakt. Je kunt dit later altijd weer openen."
+                : "Hiermee kunnen er weer nieuwe kind-aanmeldingen worden toegevoegd.";
+
+            openConfirmModal(title, text, async () => {
+                const nowIso = new Date().toISOString();
+                const patch = {
+                    registrationsFinalized: nextState,
+                    registrationsFinalizedAt: nextState ? nowIso : "",
+                    registrationsFinalizedBy: nextState ? (currentUser?.email || "beheerder") : "",
+                    updatedAt: nowIso
+                };
+                if (IS_FIREBASE_CONFIGURED && db) {
+                    try {
+                        await db.collection("config").doc("settings").set(patch, { merge: true });
+                        settings = { ...settings, ...patch };
+                        updateFinalizedUI();
+                        showToast(nextState ? "Aanmeldingen zijn nu definitief!" : "Aanmeldingen zijn weer geopend.");
+                    } catch (err) {
+                        setDbStatus("error", "Status opslaan mislukt: " + err.message);
+                        showToast("Opslaan mislukt: " + err.message, "error");
+                    }
+                } else {
+                    settings = { ...settings, ...patch };
+                    updateFinalizedUI();
+                    showToast(nextState ? "Aanmeldingen zijn nu definitief (Demo-modus)!" : "Aanmeldingen zijn weer geopend (Demo-modus).");
+                }
+            });
+        }
+
+        function parsePdokPoint(wkt) {
+            const m = String(wkt || "").match(/POINT\(([-\d.]+)\s+([-\d.]+)\)/i);
+            if (!m) return null;
+            const lon = parseFloat(m[1]);
+            const lat = parseFloat(m[2]);
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+            return { lat, lon };
+        }
+
+        async function geocodeAddressPdok(address) {
+            const q = String(address || "").trim();
+            if (!q) return null;
+            const url = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=" + encodeURIComponent(q) + "&rows=1";
+            try {
+                const res = await fetch(url);
+                if (!res.ok) return null;
+                const data = await res.json();
+                const doc = data?.response?.docs?.[0];
+                if (!doc || !doc.centroide_ll) return null;
+                return parsePdokPoint(doc.centroide_ll);
+            } catch (err) {
+                console.warn("PDOK geocode fout voor", q, err);
+                return null;
+            }
+        }
+
+        function haversineKm(a, b) {
+            if (!a || !b) return 0;
+            const R = 6371;
+            const dLat = (b.lat - a.lat) * Math.PI / 180;
+            const dLon = (b.lon - a.lon) * Math.PI / 180;
+            const lat1 = a.lat * Math.PI / 180;
+            const lat2 = b.lat * Math.PI / 180;
+            const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+            return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+        }
+
+        function clusterStopsKMeans(stops, k) {
+            const count = Math.max(1, Math.min(k, stops.length));
+            if (count === 1) return [stops.slice()];
+
+            // K-means++ initialisatie
+            const centroids = [stops[0]];
+            while (centroids.length < count) {
+                let bestStop = stops[0];
+                let bestDist = -1;
+                for (const s of stops) {
+                    const minD = Math.min(...centroids.map(c => haversineKm(s, c)));
+                    if (minD > bestDist) {
+                        bestDist = minD;
+                        bestStop = s;
+                    }
+                }
+                centroids.push(bestStop);
+            }
+
+            let assignments = new Array(stops.length).fill(0);
+            for (let iter = 0; iter < 12; iter++) {
+                let changed = false;
+                for (let i = 0; i < stops.length; i++) {
+                    let bestC = 0;
+                    let bestD = Infinity;
+                    for (let c = 0; c < count; c++) {
+                        const d = haversineKm(stops[i], centroids[c]);
+                        if (d < bestD) {
+                            bestD = d;
+                            bestC = c;
+                        }
+                    }
+                    if (assignments[i] !== bestC) {
+                        assignments[i] = bestC;
+                        changed = true;
+                    }
+                }
+                if (!changed) break;
+                for (let c = 0; c < count; c++) {
+                    const members = stops.filter((_, i) => assignments[i] === c);
+                    if (members.length > 0) {
+                        centroids[c] = {
+                            lat: members.reduce((s, m) => s + m.lat, 0) / members.length,
+                            lon: members.reduce((s, m) => s + m.lon, 0) / members.length
+                        };
+                    }
+                }
+            }
+
+            const clusters = Array.from({ length: count }, () => []);
+            stops.forEach((s, i) => clusters[assignments[i]].push(s));
+            return clusters.filter(cl => cl.length > 0);
+        }
+
+        function orderRouteOptimized(cluster, startPoint) {
+            if (cluster.length <= 1) return cluster.slice();
+            // Nearest Neighbor vanaf startpunt
+            const remaining = cluster.slice();
+            const ordered = [];
+            let curr = startPoint || remaining[0];
+            while (remaining.length > 0) {
+                let bestIdx = 0;
+                let bestD = Infinity;
+                for (let i = 0; i < remaining.length; i++) {
+                    const d = haversineKm(curr, remaining[i]);
+                    if (d < bestD) {
+                        bestD = d;
+                        bestIdx = i;
+                    }
+                }
+                const next = remaining.splice(bestIdx, 1)[0];
+                ordered.push(next);
+                curr = next;
+            }
+            // 2-opt optimalisatie
+            let improved = true;
+            let guard = 0;
+            while (improved && guard < 20) {
+                improved = false;
+                guard++;
+                for (let i = 0; i < ordered.length - 1; i++) {
+                    for (let j = i + 1; j < ordered.length; j++) {
+                        const prev = i === 0 ? (startPoint || ordered[0]) : ordered[i - 1];
+                        const next = j === ordered.length - 1 ? null : ordered[j + 1];
+                        const dBefore = haversineKm(prev, ordered[i]) + (next ? haversineKm(ordered[j], next) : 0);
+                        const dAfter = haversineKm(prev, ordered[j]) + (next ? haversineKm(ordered[i], next) : 0);
+                        if (dAfter + 1e-6 < dBefore) {
+                            const rev = ordered.slice(i, j + 1).reverse();
+                            ordered.splice(i, rev.length, ...rev);
+                            improved = true;
+                        }
+                    }
+                }
+            }
+            return ordered;
+        }
+
+        function buildGoogleMapsRouteChunks(routeStops, startAddr, travelMode) {
+            // Google Maps Directions URL accepteert betrouwbaar max ~9 tussenstops per link
+            const MAX_WAYPOINTS = 8;
+            const chunks = [];
+            let i = 0;
+            let prevAddr = startAddr || (routeStops[0] ? routeStops[0].address : "");
+            while (i < routeStops.length) {
+                const slice = routeStops.slice(i, i + MAX_WAYPOINTS + 1);
+                const dest = slice[slice.length - 1].address;
+                const waypoints = slice.slice(0, -1).map(s => s.address);
+                const params = new URLSearchParams({
+                    api: "1",
+                    origin: prevAddr,
+                    destination: dest,
+                    travelmode: travelMode || "bicycling"
+                });
+                if (waypoints.length > 0) params.set("waypoints", waypoints.join("|"));
+                chunks.push({
+                    part: chunks.length + 1,
+                    from: i + 1,
+                    to: i + slice.length,
+                    url: "https://www.google.com/maps/dir/?" + params.toString()
+                });
+                prevAddr = dest;
+                i += slice.length;
+            }
+            return chunks;
+        }
+
+        async function generateDeliveryRoutes() {
+            if (registrations.length === 0) {
+                showToast("Er zijn nog geen aanmeldingen om routes voor te maken.", "error");
+                return;
+            }
+            const btn = document.getElementById("generateRoutesBtn");
+            const progress = document.getElementById("routesProgressText");
+            const requestedK = Math.max(1, Math.min(20, parseInt(document.getElementById("routeCountInput")?.value, 10) || 4));
+            const startAddr = (document.getElementById("routeStartAddress")?.value || "").trim() || (settings.location ? settings.location + ", Herkenbosch" : "Herkenbosch");
+            const mergeSame = Boolean(document.getElementById("routeMergeSameAddress")?.checked);
+            const travelMode = document.getElementById("routeTravelMode")?.value || "bicycling";
+
+            btn.disabled = true;
+            progress.classList.remove("hidden");
+            progress.textContent = "Adressen groeperen...";
+
+            try {
+                // 1. Groepeer eventueel op hetzelfde adres
+                const stopMap = new Map();
+                const rawStops = [];
+                registrations.forEach(r => {
+                    const addr = String(r.address || "").trim();
+                    if (!addr) return;
+                    const key = mergeSame ? addr.toLowerCase().replace(/\s+/g, " ") : r.id;
+                    if (mergeSame && stopMap.has(key)) {
+                        const existing = stopMap.get(key);
+                        existing.children.push(r.childName);
+                        existing.groups.push(getChildGroupNumber(r) >= 1 ? "Groep " + getChildGroupNumber(r) : "Geen groep");
+                        existing.phones.push(r.parentPhone || "");
+                        existing.booklets += 1;
+                    } else {
+                        const item = {
+                            address: addr,
+                            children: [r.childName],
+                            groups: [getChildGroupNumber(r) >= 1 ? "Groep " + getChildGroupNumber(r) : "Geen groep"],
+                            phones: [r.parentPhone || ""],
+                            booklets: 1,
+                            lat: null,
+                            lon: null
+                        };
+                        if (mergeSame) stopMap.set(key, item);
+                        rawStops.push(item);
+                    }
+                });
+
+                // 2. Geocode startpunt + unieke adressen via PDOK
+                const startPt = await geocodeAddressPdok(startAddr);
+                const resolved = [];
+                unresolvedRouteItems = [];
+
+                for (let i = 0; i < rawStops.length; i++) {
+                    progress.textContent = "Coördinaten ophalen (" + (i + 1) + "/" + rawStops.length + "): " + rawStops[i].address;
+                    const pt = await geocodeAddressPdok(rawStops[i].address);
+                    if (pt) {
+                        rawStops[i].lat = pt.lat;
+                        rawStops[i].lon = pt.lon;
+                        resolved.push(rawStops[i]);
+                    } else {
+                        unresolvedRouteItems.push(rawStops[i]);
+                    }
+                }
+
+                // 3. Cluster & optimaliseer
+                progress.textContent = "Efficiënte routes berekenen...";
+                const clusters = clusterStopsKMeans(resolved, requestedK);
+                generatedRoutes = clusters.map((cl, idx) => {
+                    const ordered = orderRouteOptimized(cl, startPt);
+                    let totalKm = 0;
+                    let prevPt = startPt;
+                    ordered.forEach((s, si) => {
+                        const segKm = prevPt ? haversineKm(prevPt, s) * 1.25 : 0; // factor 1.25 voor realistische wegafstand
+                        s.step = si + 1;
+                        s.distFromPrevKm = Number(segKm.toFixed(2));
+                        totalKm += segKm;
+                        prevPt = s;
+                    });
+                    return {
+                        number: idx + 1,
+                        startAddress: startAddr,
+                        travelMode,
+                        stops: ordered,
+                        booklets: ordered.reduce((sum, s) => sum + s.booklets, 0),
+                        totalKm: Number(totalKm.toFixed(1)),
+                        googleMapsLinks: buildGoogleMapsRouteChunks(ordered, startAddr, travelMode)
+                    };
+                });
+
+                renderGeneratedRoutes();
+                progress.classList.add("hidden");
+                showToast(generatedRoutes.length + " bezorgroute" + (generatedRoutes.length === 1 ? "" : "s") + " gegenereerd!");
+            } catch (err) {
+                console.error("Fout bij routes genereren:", err);
+                progress.textContent = "Fout bij berekenen: " + (err.message || err);
+                showToast("Routes genereren mislukt: " + (err.message || err), "error");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderGeneratedRoutes() {
+            const grid = document.getElementById("routesGrid");
+            const empty = document.getElementById("routesEmptyState");
+            const summary = document.getElementById("routesSummaryBar");
+            const exportBtn = document.getElementById("exportRoutesCsvBtn");
+            const unresolvedBox = document.getElementById("routesUnresolvedBox");
+            const unresolvedList = document.getElementById("routesUnresolvedList");
+
+            if (unresolvedRouteItems.length > 0) {
+                unresolvedBox.classList.remove("hidden");
+                unresolvedList.innerHTML = unresolvedRouteItems.map(u =>
+                    "<li><strong>" + escapeHtml(u.children.join(", ")) + "</strong> — " + escapeHtml(u.address) + "</li>"
+                ).join("");
+            } else {
+                unresolvedBox.classList.add("hidden");
+            }
+
+            if (generatedRoutes.length === 0) {
+                grid.innerHTML = "";
+                summary.classList.add("hidden");
+                empty.classList.remove("hidden");
+                exportBtn.disabled = true;
+                return;
+            }
+
+            empty.classList.add("hidden");
+            summary.classList.remove("hidden");
+            exportBtn.disabled = false;
+
+            const totalStops = generatedRoutes.reduce((s, r) => s + r.stops.length, 0);
+            const totalBooklets = generatedRoutes.reduce((s, r) => s + r.booklets, 0);
+            const totalKm = generatedRoutes.reduce((s, r) => s + r.totalKm, 0);
+            document.getElementById("routesKpiCount").textContent = String(generatedRoutes.length);
+            document.getElementById("routesKpiStops").textContent = String(totalStops);
+            document.getElementById("routesKpiBooklets").textContent = String(totalBooklets);
+            document.getElementById("routesKpiDistance").textContent = totalKm.toFixed(1).replace(".", ",") + " km";
+
+            grid.innerHTML = generatedRoutes.map(route => {
+                const linksHtml = route.googleMapsLinks.map(l =>
+                    '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-kvw-teal border border-teal-200 text-xs font-semibold transition">' +
+                        '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>' +
+                        '<span>Google Maps' + (route.googleMapsLinks.length > 1 ? " (deel " + l.part + ": stop " + l.from + "-" + l.to + ")" : "") + '</span>' +
+                    '</a>'
+                ).join("");
+
+                const stopsHtml = route.stops.map(s =>
+                    '<li class="flex items-start gap-2.5 py-2 border-b border-slate-100 last:border-b-0">' +
+                        '<span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">' + s.step + '</span>' +
+                        '<div class="flex-1 min-w-0">' +
+                            '<p class="font-semibold text-sm text-slate-900 truncate">' + escapeHtml(s.address) + '</p>' +
+                            '<p class="text-xs text-slate-500">' + escapeHtml(s.children.join(", ")) +
+                                ' &bull; ' + s.booklets + ' boekje' + (s.booklets === 1 ? '' : 's') +
+                                (s.distFromPrevKm > 0 ? ' &bull; ~' + String(s.distFromPrevKm).replace(".", ",") + ' km' : '') +
+                            '</p>' +
+                        '</div>' +
+                    '</li>'
+                ).join("");
+
+                return '<div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col gap-3">' +
+                    '<div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">' +
+                        '<div>' +
+                            '<h3 class="font-display text-lg font-bold text-slate-900">Route ' + route.number + '</h3>' +
+                            '<p class="text-xs text-slate-500">' + route.stops.length + ' stops &bull; ' + route.booklets + ' boekjes &bull; ~' + String(route.totalKm).replace(".", ",") + ' km</p>' +
+                        '</div>' +
+                        '<div class="flex flex-wrap justify-end gap-1.5">' + linksHtml + '</div>' +
+                    '</div>' +
+                    '<ol class="flex-1">' + stopsHtml + '</ol>' +
+                '</div>';
+            }).join("");
+        }
+
+        function exportRoutesToCSV() {
+            if (generatedRoutes.length === 0) {
+                showToast("Genereer eerst de routes voordat je exporteert.", "error");
+                return;
+            }
+            const headers = [
+                "Route", "Stap", "Adres", "Aantal boekjes", "Kind(eren)", "Groep(en)",
+                "Telefoon ouder(s)", "Afstand vanaf vorige stop (km)", "Google Maps adres", "Google Maps route link"
+            ];
+            const rows = [];
+            generatedRoutes.forEach(route => {
+                route.stops.forEach(s => {
+                    const chunk = route.googleMapsLinks.find(l => s.step >= l.from && s.step <= l.to) || route.googleMapsLinks[0];
+                    const singleMapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.address);
+                    rows.push([
+                        csvCell("Route " + route.number),
+                        csvCell(s.step),
+                        csvCell(s.address),
+                        csvCell(s.booklets),
+                        csvCell(s.children.join(", ")),
+                        csvCell(s.groups.join(", ")),
+                        csvCell([...new Set(s.phones.filter(Boolean))].join(", ")),
+                        csvCell(String(s.distFromPrevKm || 0).replace(".", ",")),
+                        csvCell(singleMapUrl),
+                        csvCell(chunk ? chunk.url : "")
+                    ].join(";"));
+                });
+            });
+
+            const csv = "﻿" + [headers.map(csvCell).join(";"), ...rows].join("
+");
+            downloadCSV(csv, "KVW-Herkenbosch-Bezorgroutes-" + new Date().toISOString().slice(0, 10) + ".csv");
+            showToast("Excel (CSV) met alle bezorgroutes gedownload!");
+        }
 
         // ============================================================
         // 12. EXCEL (CSV) EXPORTS MET VOORLOOPNUL-BESCHERMING
