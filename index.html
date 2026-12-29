@@ -770,6 +770,17 @@
                         </div>
 
                         <div class="sm:col-span-2">
+                            <label for="volOnlyLinkedChild" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Hoort bij kind <span class="text-xs font-normal text-slate-400">(optioneel)</span>
+                            </label>
+                            <select id="volOnlyLinkedChild"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition text-sm">
+                                <option value="">-- Niet gekoppeld aan een kind --</option>
+                            </select>
+                            <p class="text-xs text-slate-400 mt-1">Kies eventueel een kind dat al is aangemeld.</p>
+                        </div>
+
+                        <div class="sm:col-span-2">
                             <p class="block text-sm font-semibold text-slate-700 mb-1.5">Type inzet</p>
                             <div class="grid grid-cols-2 gap-3">
                                 <label class="choice-card-teal cursor-pointer block">
@@ -1694,6 +1705,12 @@
                         <p id="editVolOnlyShirtSizeError" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
                     </div>
                     <div class="sm:col-span-2">
+                        <label for="editVolOnlyLinkedChild" class="block text-xs font-semibold text-slate-700 mb-1">Hoort bij kind (optioneel)</label>
+                        <select id="editVolOnlyLinkedChild" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-kvw-orange outline-none text-sm">
+                            <option value="">-- Niet gekoppeld aan een kind --</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
                         <p class="text-xs font-semibold text-slate-700 mb-1.5">Type inzet</p>
                         <div class="grid grid-cols-2 gap-2.5">
                             <label class="choice-card-teal cursor-pointer block">
@@ -2544,6 +2561,7 @@
                 updateVolunteersRulesWarnings();
                 updateNavBadge();
                 updateVolunteersBadge();
+                refreshLinkedChildSelects();
                 renderOverview();
                 renderVolunteersOverview();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
@@ -2791,6 +2809,7 @@
             });
 
             if (tabName === "vrijwilliger-aanmelden") {
+                refreshLinkedChildSelects();
                 updateVolunteerDayMoments("volOnly");
                 updateVolunteersRulesWarnings();
             }
@@ -3411,6 +3430,7 @@
             document.getElementById("kpiBbqAdults").textContent = bbqAdults;
             document.getElementById("kpiBbqAdultsRev").textContent = formatEuro(bbqAdultsRev);
             document.getElementById("kpiBbqTotalRev").textContent = formatEuro(bbqKidsRev + bbqAdultsRev);
+            refreshLinkedChildSelects();
 
             const q = document.getElementById("searchInput").value.trim().toLowerCase();
             const fSleep = document.getElementById("filterSleep").value;
@@ -3992,6 +4012,93 @@
         // ============================================================
         // 9B. VRIJWILLIGERS & LEIDING (AANMELDEN, SAMENVOEGEN & OVERZICHT)
         // ============================================================
+        function getSortedRegisteredChildren() {
+            return [...registrations].sort((a, b) =>
+                String(a.childName || "").localeCompare(String(b.childName || ""), "nl")
+            );
+        }
+
+        function populateLinkedChildSelect(selectEl, selectedChildId, selectedChildName) {
+            if (!selectEl) return;
+            const children = getSortedRegisteredChildren();
+            const wantedId = String(selectedChildId || "").trim();
+            const wantedName = String(selectedChildName || "").trim();
+
+            selectEl.innerHTML = "";
+            const noneOpt = document.createElement("option");
+            noneOpt.value = "";
+            noneOpt.textContent = "-- Niet gekoppeld aan een kind --";
+            selectEl.appendChild(noneOpt);
+
+            let matchedId = "";
+            children.forEach(r => {
+                const gNum = getChildGroupNumber(r);
+                const opt = document.createElement("option");
+                opt.value = r.id;
+                opt.textContent = (r.childName || "Onbekend kind") + (gNum >= 1 ? " (Groep " + gNum + ")" : "");
+                selectEl.appendChild(opt);
+                if (wantedId && r.id === wantedId) {
+                    matchedId = r.id;
+                } else if (!matchedId && !wantedId && wantedName && String(r.childName || "").trim().toLowerCase() === wantedName.toLowerCase()) {
+                    matchedId = r.id;
+                }
+            });
+
+            if (wantedId && !matchedId) {
+                const legacyOpt = document.createElement("option");
+                legacyOpt.value = wantedId;
+                legacyOpt.textContent = (wantedName || "Gekoppeld kind") + " (niet meer in lijst)";
+                selectEl.appendChild(legacyOpt);
+                matchedId = wantedId;
+            }
+
+            selectEl.value = matchedId;
+        }
+
+        function refreshLinkedChildSelects() {
+            const createSel = document.getElementById("volOnlyLinkedChild");
+            if (createSel) {
+                const prevVal = createSel.value;
+                populateLinkedChildSelect(createSel, prevVal, "");
+            }
+            const editModal = document.getElementById("editVolunteerModal");
+            const editSel = document.getElementById("editVolOnlyLinkedChild");
+            if (editModal && editSel && !editModal.classList.contains("hidden")) {
+                const rawId = document.getElementById("editVolOnlyId")?.value;
+                const raw = volunteers.find(x => x.id === rawId);
+                populateLinkedChildSelect(editSel, raw?.linkedChildId || editSel.value, raw?.linkedChildName || "");
+            }
+        }
+
+        function resolveLinkedChild(record) {
+            const linkedId = String(record?.linkedChildId || "").trim();
+            const linkedName = String(record?.linkedChildName || "").trim();
+            if (linkedId) {
+                const found = registrations.find(r => r.id === linkedId);
+                if (found) {
+                    return {
+                        childId: found.id,
+                        childName: String(found.childName || "").trim(),
+                        childGroupNumber: getChildGroupNumber(found),
+                        exists: true
+                    };
+                }
+            }
+            if (linkedName) {
+                const byName = registrations.find(r => String(r.childName || "").trim().toLowerCase() === linkedName.toLowerCase());
+                if (byName) {
+                    return {
+                        childId: byName.id,
+                        childName: String(byName.childName || "").trim(),
+                        childGroupNumber: getChildGroupNumber(byName),
+                        exists: true
+                    };
+                }
+                return { childId: linkedId, childName: linkedName, childGroupNumber: 0, exists: false };
+            }
+            return { childId: "", childName: "", childGroupNumber: 0, exists: false };
+        }
+
         function updateVolunteersRulesWarnings() {
             const hasErr = Boolean(volunteersLoadError);
             [
@@ -4039,6 +4146,7 @@
                 if (!v) return;
                 const name = String(v.volName || "").trim();
                 const phone = cleanPhone(v.volPhone || "");
+                const linked = resolveLinkedChild(v);
                 const dedupeKey = (phone && name)
                     ? (phone + "|" + name.toLowerCase())
                     : (phone || name.toLowerCase() || ("standalone:" + v.id));
@@ -4046,8 +4154,10 @@
                     entryKey: "standalone:" + v.id,
                     source: "standalone",
                     sourceId: v.id,
-                    childName: "",
-                    childGroupNumber: 0,
+                    childName: linked.childName,
+                    childId: linked.childId,
+                    childGroupNumber: linked.childGroupNumber,
+                    linkedChildExists: linked.exists,
                     volName: name || "Onbekend",
                     volPhone: phone,
                     volEmail: String(v.volEmail || "").trim(),
@@ -4082,6 +4192,7 @@
             clearVolNameError("volOnlyEmail", "volOnlyEmailError");
             clearShirtSizeError("volOnlyShirtSize", "volOnlyShirtSizeError");
             populateShirtSizeSelect(document.getElementById("volOnlyShirtSize"), getVolunteerShirtSizes(), "", "-- Kies een maat --");
+            populateLinkedChildSelect(document.getElementById("volOnlyLinkedChild"), "", "");
             const errBanner = document.getElementById("volFormErrorBanner");
             if (errBanner) errBanner.classList.add("hidden");
             updateVolunteerDayMoments("volOnly");
@@ -4154,6 +4265,10 @@
 
             const cleanedPhone = cleanPhone(volPhoneRaw);
             const existingSame = getMergedVolunteers().find(m => m.volPhone === cleanedPhone && m.volName.toLowerCase() === volName.toLowerCase());
+            const linkedChildId = document.getElementById("volOnlyLinkedChild")?.value || "";
+            const linkedChildObj = linkedChildId ? registrations.find(r => r.id === linkedChildId) : null;
+            const linkedChildName = linkedChildObj ? String(linkedChildObj.childName || "").trim() : "";
+
             const volData = getVolunteerScheduleFromForm("volOnly");
             const selectedRoles = getCheckedVolunteerRoles("volOnlyRoles");
 
@@ -4165,6 +4280,8 @@
                 volEmail,
                 volType,
                 volShirtSize,
+                linkedChildId: linkedChildObj ? linkedChildObj.id : "",
+                linkedChildName,
                 volDays: volData.volDays,
                 volMoments: volData.volMoments,
                 volSchedule: volData.volSchedule,
@@ -4381,7 +4498,14 @@
                           '<button type="button" data-vol-child-id="' + escapeHtml(v.sourceId) + '" class="inline-flex items-center px-2 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">Via kind: ' + escapeHtml(v.childName) + '</button>' +
                           (v.childGroupNumber >= 1 ? '<span class="block text-[10px] text-slate-500 pl-1">Groep ' + v.childGroupNumber + '</span>' : '') +
                       '</div>'
-                    : '<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Los opgegeven</span>';
+                    : '<div class="space-y-0.5">' +
+                          '<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Los opgegeven</span>' +
+                          (v.childName
+                              ? (v.linkedChildExists
+                                  ? '<button type="button" data-vol-child-id="' + escapeHtml(v.childId) + '" class="block text-[11px] text-indigo-700 hover:underline font-medium pl-0.5">Kind: ' + escapeHtml(v.childName) + (v.childGroupNumber >= 1 ? ' (Groep ' + v.childGroupNumber + ')' : '') + '</button>'
+                                  : '<span class="block text-[11px] text-slate-500 pl-0.5">Kind: ' + escapeHtml(v.childName) + '</span>')
+                              : '') +
+                      '</div>';
 
                 const rolesHtml = v.volRoles.length > 0
                     ? '<div class="flex flex-wrap gap-1 max-w-[200px]">' +
@@ -4445,7 +4569,10 @@
                 : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-100 text-kvw-teal text-xs font-bold">Vrijwilliger</span>';
             const srcBadge = v.source === "child"
                 ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold">Via kind: ' + escapeHtml(v.childName) + (v.childGroupNumber >= 1 ? " (Groep " + v.childGroupNumber + ")" : "") + '</span>'
-                : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Los opgegeven</span>';
+                : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Los opgegeven</span>' +
+                  (v.childName
+                      ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold">Kind: ' + escapeHtml(v.childName) + (v.childGroupNumber >= 1 ? " (Groep " + v.childGroupNumber + ")" : "") + '</span>'
+                      : '');
 
             document.getElementById("detailModalTitle").textContent = v.volName;
             document.getElementById("detailModalBody").innerHTML =
@@ -4473,13 +4600,14 @@
                     (v.extraInfo ? '<p><strong>Bijzonderheden:</strong> ' + escapeHtml(v.extraInfo) + '</p>' : '') +
                     (v.createdAt ? '<p class="text-xs text-slate-400">Aangemeld op: ' + escapeHtml(new Date(v.createdAt).toLocaleString("nl-NL")) + '</p>' : '') +
                 '</div>' +
-                (v.source === "child"
+                ((v.source === "child" || (v.linkedChildExists && v.childId))
                     ? '<button type="button" id="detailOpenChildBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-semibold text-xs transition">Bekijk volledige aanmelding van ' + escapeHtml(v.childName) + ' &rarr;</button>'
                     : '');
 
-            if (v.source === "child") {
+            if (v.source === "child" || (v.linkedChildExists && v.childId)) {
+                const targetChildId = v.source === "child" ? v.sourceId : v.childId;
                 const openBtn = document.getElementById("detailOpenChildBtn");
-                if (openBtn) openBtn.addEventListener("click", () => openDetailModal(v.sourceId));
+                if (openBtn) openBtn.addEventListener("click", () => openDetailModal(targetChildId));
             }
             document.getElementById("detailModal").classList.remove("hidden");
         }
@@ -4501,6 +4629,7 @@
             document.getElementById("editVolOnlyPhone").value = raw.volPhone || "";
             document.getElementById("editVolOnlyEmail").value = raw.volEmail || "";
             populateShirtSizeSelect(document.getElementById("editVolOnlyShirtSize"), getVolunteerShirtSizes(), raw.volShirtSize || "", "-- Kies een maat --");
+            populateLinkedChildSelect(document.getElementById("editVolOnlyLinkedChild"), raw.linkedChildId || "", raw.linkedChildName || "");
             document.getElementById("editVolOnlyExtraInfo").value = raw.extraInfo || "";
             document.querySelector('input[name="editVolOnlyType"][value="' + (raw.volType === "Leiding" ? "Leiding" : "Vrijwilliger") + '"]').checked = true;
 
@@ -4594,6 +4723,10 @@
             }
             errorBanner.classList.add("hidden");
 
+            const linkedChildId = document.getElementById("editVolOnlyLinkedChild")?.value || "";
+            const linkedChildObj = linkedChildId ? registrations.find(r => r.id === linkedChildId) : null;
+            const linkedChildName = linkedChildObj ? String(linkedChildObj.childName || "").trim() : "";
+
             const volData = getVolunteerScheduleFromForm("editVolOnly");
             const selectedRoles = getCheckedVolunteerRoles("editVolOnlyRoles");
             const updatedData = {
@@ -4602,6 +4735,8 @@
                 volEmail,
                 volType,
                 volShirtSize,
+                linkedChildId: linkedChildObj ? linkedChildObj.id : "",
+                linkedChildName,
                 volDays: volData.volDays,
                 volMoments: volData.volMoments,
                 volSchedule: volData.volSchedule,
@@ -5039,6 +5174,7 @@
                 }
 
                 const destLabel = newGroupNum >= 1 ? ("Groep " + newGroupNum) : "Nog niet ingedeeld";
+                refreshLinkedChildSelects();
                 showToast(child.childName + " verplaatst naar " + destLabel + (IS_FIREBASE_CONFIGURED && db ? "." : " (Demo-modus)."));
             } catch (err) {
                 console.error("Groepsnummer wijzigen mislukt:", err);
@@ -5509,7 +5645,7 @@
                 csvCell(v.volType),
                 csvCell(v.source === "child" ? "Via kind" : "Los opgegeven"),
                 csvCell(v.childName),
-                csvCell(v.source === "child" ? (v.childGroupNumber >= 1 ? "Groep " + v.childGroupNumber : "Niet ingedeeld") : ""),
+                csvCell(v.childName ? (v.childGroupNumber >= 1 ? "Groep " + v.childGroupNumber : "Niet ingedeeld") : ""),
                 excelPhoneCell(v.volPhone),
                 csvCell(v.volEmail),
                 csvCell(v.volShirtSize),
