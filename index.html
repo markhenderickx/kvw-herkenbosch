@@ -2181,6 +2181,52 @@
             return Math.max(0, age);
         }
 
+        function normalizeSeqNumber(val) {
+            const num = parseInt(val, 10);
+            return Number.isFinite(num) && num >= 1 ? num : 0;
+        }
+
+        function getNextAvailableSeqNumber(existingNumbers) {
+            const used = new Set();
+            (Array.isArray(existingNumbers) ? existingNumbers : []).forEach(v => {
+                const n = normalizeSeqNumber(v);
+                if (n >= 1) used.add(n);
+            });
+            let candidate = 1;
+            while (used.has(candidate)) candidate++;
+            return candidate;
+        }
+
+        function getNextChildSeqNumber() {
+            return getNextAvailableSeqNumber(registrations.map(r => r && r.seqNumber));
+        }
+
+        function getAllUsedVolunteerSeqNumbers(excludeRecord) {
+            const nums = [];
+            registrations.forEach(r => {
+                if (!r || !r.isVolunteer) return;
+                if (excludeRecord && excludeRecord.source === "child" && r.id === excludeRecord.id) return;
+                const n = normalizeSeqNumber(r.volSeqNumber);
+                if (n >= 1) nums.push(n);
+            });
+            volunteers.forEach(v => {
+                if (!v) return;
+                if (excludeRecord && excludeRecord.source === "standalone" && v.id === excludeRecord.id) return;
+                const n = normalizeSeqNumber(v.volSeqNumber);
+                if (n >= 1) nums.push(n);
+            });
+            return nums;
+        }
+
+        function getNextVolunteerSeqNumber(excludeRecord) {
+            return getNextAvailableSeqNumber(getAllUsedVolunteerSeqNumbers(excludeRecord));
+        }
+
+        function formatSeqBadge(num) {
+            const n = normalizeSeqNumber(num);
+            return n >= 1 ? ("#" + n) : "";
+        }
+
         function escapeHtml(str) {
             return String(str ?? "")
                 .replace(/&/g, "&amp;")
@@ -3306,7 +3352,11 @@
             const kvwCost = sleepover === "ja" ? Number(settings.priceSleep) : Number(settings.priceNoSleep);
             const bbqCost = (bbqChildren * Number(settings.priceBbqChild)) + (bbqAdults * Number(settings.priceBbqAdult));
 
+            const nextChildSeq = getNextChildSeqNumber();
+            const nextVolSeq = isVolunteer ? getNextVolunteerSeqNumber() : 0;
+
             const newEntry = {
+                seqNumber: nextChildSeq,
                 createdAt: new Date().toISOString(),
                 createdBy: currentUser ? (currentUser.email || "") : "demo",
                 childName,
@@ -3327,6 +3377,7 @@
                 isVolunteer,
                 volName,
                 volPhone: isVolunteer ? cleanPhone(volPhoneRaw) : "",
+                volSeqNumber: isVolunteer ? nextVolSeq : 0,
                 volEmail: isVolunteer ? volEmail : "",
                 volShirtSize: isVolunteer ? volShirtSize : "",
                 volDays: volData.volDays,
@@ -3347,7 +3398,7 @@
                 try {
                     await db.collection("registrations").add(newEntry);
                     resetRegistrationForm();
-                    showToast("Aanmelding van " + newEntry.childName + " opgeslagen in Firebase!");
+                    showToast("Aanmelding #" + nextChildSeq + " van " + newEntry.childName + (isVolunteer ? " (vrijwilliger #" + nextVolSeq + ")" : "") + " opgeslagen in Firebase!");
                     await loadAllDataFromFirestore(false);
                 } catch (err) {
                     console.error(err);
@@ -3365,7 +3416,7 @@
                     renderGroups();
                 }
                 resetRegistrationForm();
-                showToast("Aanmelding van " + newEntry.childName + " opgeslagen (Demo-modus)!");
+                showToast("Aanmelding #" + nextChildSeq + " van " + newEntry.childName + (isVolunteer ? " (vrijwilliger #" + nextVolSeq + ")" : "") + " opgeslagen (Demo-modus)!");
             }
         });
 
@@ -3440,7 +3491,8 @@
             const filtered = registrations.filter(r => {
                 const gNum = getChildGroupNumber(r);
                 const gLabel = gNum ? ("groep " + gNum + " groep" + gNum) : "niet ingedeeld geen groep";
-                const hay = (r.childName + " " + r.address + " " + r.parentPhone + " " + r.friend1 + " " + r.friend2 + " " + (r.volName || "") + " " + (r.volPhone || "") + " " + gLabel).toLowerCase();
+                const seqLabel = normalizeSeqNumber(r.seqNumber) ? ("#" + normalizeSeqNumber(r.seqNumber) + " " + normalizeSeqNumber(r.seqNumber)) : "";
+                const hay = (seqLabel + " " + r.childName + " " + r.address + " " + r.parentPhone + " " + r.friend1 + " " + r.friend2 + " " + (r.volName || "") + " " + (r.volPhone || "") + " " + gLabel).toLowerCase();
                 if (q && !hay.includes(q)) return false;
                 if (fSleep !== "all" && r.sleepover !== fSleep) return false;
                 if (fPay !== "all" && r.paymentMethod !== fPay) return false;
@@ -3462,12 +3514,17 @@
                 const friendsText = [r.friend1, r.friend2].filter(Boolean).join(", ") || "-";
                 const hasBbq = ((Number(r.bbqChildren) || 0) + (Number(r.bbqAdults) || 0)) > 0;
                 const gNum = getChildGroupNumber(r);
+                const seqNum = normalizeSeqNumber(r.seqNumber);
+                const seqBadge = seqNum >= 1
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">#' + seqNum + '</span>'
+                    : '';
                 const groupBadge = gNum >= 1
                     ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">Groep ' + gNum + '</span>'
                     : '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-semibold">Geen groep</span>';
                 return '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="py-3.5 px-4">' +
                         '<div class="flex items-center gap-1.5 flex-wrap">' +
+                            seqBadge +
                             '<p class="font-semibold text-slate-900">' + escapeHtml(r.childName) + '</p>' +
                             groupBadge +
                         '</div>' +
@@ -3525,7 +3582,8 @@
                       '<span id="detailGroupBadge" class="' + groupBadgeClass + '">' + escapeHtml(formatGroupLabel(gNum)) + '</span>' +
                   '</div>';
 
-            document.getElementById("detailModalTitle").textContent = r.childName;
+            const childSeqLabel = formatSeqBadge(r.seqNumber);
+            document.getElementById("detailModalTitle").textContent = (childSeqLabel ? childSeqLabel + " — " : "") + r.childName;
             document.getElementById("detailModalBody").innerHTML =
                 '<div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-4 rounded-2xl">' +
                     groupRowHtml +
@@ -3569,7 +3627,8 @@
 
             document.getElementById("editErrorBanner").classList.add("hidden");
             document.getElementById("editId").value = r.id;
-            document.getElementById("editModalSubtitle").textContent = "ID: " + r.id;
+            const editSeqLabel = formatSeqBadge(r.seqNumber);
+            document.getElementById("editModalSubtitle").textContent = (editSeqLabel ? "Volgnummer " + editSeqLabel + " • " : "") + "ID: " + r.id;
             document.getElementById("editChildName").value = r.childName || "";
             document.getElementById("editBirthDate").value = r.birthDate || "";
             document.getElementById("editAddress").value = r.address || "";
@@ -3810,6 +3869,9 @@
                 isVolunteer,
                 volName: editVolName,
                 volPhone: isVolunteer ? cleanPhone(editVolPhoneRaw) : "",
+                volSeqNumber: isVolunteer
+                    ? (normalizeSeqNumber(registrations[idx].volSeqNumber) || getNextVolunteerSeqNumber({ source: "child", id }))
+                    : 0,
                 volEmail: isVolunteer ? editVolEmail : "",
                 volShirtSize: isVolunteer ? editVolShirtSize : "",
                 volType: isVolunteer ? (document.getElementById("editVolType")?.value === "Leiding" ? "Leiding" : "Vrijwilliger") : "",
@@ -3975,9 +4037,18 @@
                 if (IS_FIREBASE_CONFIGURED && db) {
                     try {
                         const batch = db.batch();
+                        const usedChildSeqs = registrations.map(r => r && r.seqNumber);
+                        const usedVolSeqs = getAllUsedVolunteerSeqNumbers();
                         SAMPLE_REGISTRATIONS.forEach(item => {
                             const ref = db.collection("registrations").doc();
-                            batch.set(ref, { ...item, groupNumber: 0, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
+                            const cSeq = getNextAvailableSeqNumber(usedChildSeqs);
+                            usedChildSeqs.push(cSeq);
+                            let vSeq = 0;
+                            if (item.isVolunteer) {
+                                vSeq = getNextAvailableSeqNumber(usedVolSeqs);
+                                usedVolSeqs.push(vSeq);
+                            }
+                            batch.set(ref, { ...item, seqNumber: cSeq, volSeqNumber: vSeq, groupNumber: 0, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
                         });
                         await batch.commit();
                         currentGroupsProposal = [];
@@ -3991,8 +4062,17 @@
                     }
                 } else {
                     const now = Date.now();
+                    const usedChildSeqs = registrations.map(r => r && r.seqNumber);
+                    const usedVolSeqs = getAllUsedVolunteerSeqNumbers();
                     SAMPLE_REGISTRATIONS.forEach((item, i) => {
-                        registrations.push({ ...item, groupNumber: 0, id: "DEMO-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
+                        const cSeq = getNextAvailableSeqNumber(usedChildSeqs);
+                        usedChildSeqs.push(cSeq);
+                        let vSeq = 0;
+                        if (item.isVolunteer) {
+                            vSeq = getNextAvailableSeqNumber(usedVolSeqs);
+                            usedVolSeqs.push(vSeq);
+                        }
+                        registrations.push({ ...item, seqNumber: cSeq, volSeqNumber: vSeq, groupNumber: 0, id: "DEMO-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
                     });
                     currentGroupsProposal = [];
                     hasUnsavedGroupProposal = false;
@@ -4129,6 +4209,7 @@
                     sourceId: r.id,
                     childName: String(r.childName || "").trim(),
                     childGroupNumber: getChildGroupNumber(r),
+                    volSeqNumber: normalizeSeqNumber(r.volSeqNumber),
                     volName: name || ("Ouder van " + (r.childName || "onbekend")),
                     volPhone: phone,
                     volEmail: String(r.volEmail || "").trim(),
@@ -4158,6 +4239,7 @@
                     childId: linked.childId,
                     childGroupNumber: linked.childGroupNumber,
                     linkedChildExists: linked.exists,
+                    volSeqNumber: normalizeSeqNumber(v.volSeqNumber),
                     volName: name || "Onbekend",
                     volPhone: phone,
                     volEmail: String(v.volEmail || "").trim(),
@@ -4272,7 +4354,10 @@
             const volData = getVolunteerScheduleFromForm("volOnly");
             const selectedRoles = getCheckedVolunteerRoles("volOnlyRoles");
 
+            const nextVolSeq = getNextVolunteerSeqNumber();
+
             const newVolunteer = {
+                volSeqNumber: nextVolSeq,
                 createdAt: new Date().toISOString(),
                 createdBy: currentUser ? (currentUser.email || "") : "demo",
                 volName,
@@ -4300,7 +4385,7 @@
                     await db.collection("volunteers").add(newVolunteer);
                     resetVolunteerForm();
                     const dupNote = existingSame ? " (Let op: deze naam + telefoonnummer staan al in het overzicht.)" : "";
-                    showToast(volType + " " + volName + " opgeslagen!" + dupNote);
+                    showToast(volType + " #" + nextVolSeq + " " + volName + " opgeslagen!" + dupNote);
                     await loadAllDataFromFirestore(false);
                 } else {
                     newVolunteer.id = "DEMO-VOL-" + Date.now();
@@ -4309,7 +4394,7 @@
                     renderVolunteersOverview();
                     resetVolunteerForm();
                     const dupNote = existingSame ? " (Let op: mogelijk dubbel met bestaande opgave.)" : "";
-                    showToast(volType + " " + volName + " opgeslagen (Demo-modus)!" + dupNote);
+                    showToast(volType + " #" + nextVolSeq + " " + volName + " opgeslagen (Demo-modus)!" + dupNote);
                 }
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } catch (err) {
@@ -4464,7 +4549,7 @@
                 if (activeRoleFilter !== "all" && !v.volRoles.includes(activeRoleFilter)) return false;
                 if (q) {
                     const hay = (
-                        v.volName + " " + v.volPhone + " " + v.volEmail + " " + v.volType + " " +
+                        (v.volSeqNumber ? ("#" + v.volSeqNumber + " " + v.volSeqNumber + " ") : "") + v.volName + " " + v.volPhone + " " + v.volEmail + " " + v.volType + " " +
                         v.childName + " " + v.volRoles.join(" ") + " " +
                         formatVolunteerSchedule({ volSchedule: v.volSchedule }) + " " +
                         v.extraInfo + " " + (v.source === "child" ? "via kind ouder" : "los opgegeven")
@@ -4486,6 +4571,9 @@
             emptyState.classList.add("hidden");
 
             tbody.innerHTML = filtered.map(v => {
+                const volSeqBadge = v.volSeqNumber >= 1
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">#' + v.volSeqNumber + '</span>'
+                    : '';
                 const typeBadge = v.volType === "Leiding"
                     ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-orange-100 text-kvw-orangeDark text-[10px] font-bold">Leiding</span>'
                     : '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-teal-50 text-kvw-teal text-[10px] font-bold">Vrijwilliger</span>';
@@ -4521,6 +4609,7 @@
                 return '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="py-3.5 px-4">' +
                         '<div class="flex items-center gap-1.5 flex-wrap">' +
+                            volSeqBadge +
                             '<p class="font-semibold text-slate-900">' + escapeHtml(v.volName) + '</p>' +
                             typeBadge + dupBadge +
                         '</div>' +
@@ -4574,7 +4663,8 @@
                       ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold">Kind: ' + escapeHtml(v.childName) + (v.childGroupNumber >= 1 ? " (Groep " + v.childGroupNumber + ")" : "") + '</span>'
                       : '');
 
-            document.getElementById("detailModalTitle").textContent = v.volName;
+            const volSeqLabel = formatSeqBadge(v.volSeqNumber);
+            document.getElementById("detailModalTitle").textContent = (volSeqLabel ? volSeqLabel + " — " : "") + v.volName;
             document.getElementById("detailModalBody").innerHTML =
                 '<div class="flex flex-wrap gap-1.5">' + typeBadge + srcBadge +
                     (v.isDuplicate ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">Mogelijk dubbele opgave</span>' : '') +
@@ -4624,7 +4714,8 @@
 
             document.getElementById("editVolOnlyErrorBanner").classList.add("hidden");
             document.getElementById("editVolOnlyId").value = raw.id;
-            document.getElementById("editVolModalSubtitle").textContent = "ID: " + raw.id + " (Los opgegeven)";
+            const editVolSeqLabel = formatSeqBadge(raw.volSeqNumber);
+            document.getElementById("editVolModalSubtitle").textContent = (editVolSeqLabel ? "Volgnummer " + editVolSeqLabel + " • " : "") + "ID: " + raw.id + " (Los opgegeven)";
             document.getElementById("editVolOnlyName").value = raw.volName || "";
             document.getElementById("editVolOnlyPhone").value = raw.volPhone || "";
             document.getElementById("editVolOnlyEmail").value = raw.volEmail || "";
@@ -4798,6 +4889,7 @@
                     async () => {
                         const clearFields = {
                             isVolunteer: false,
+                            volSeqNumber: 0,
                             volName: "",
                             volPhone: "",
                             volEmail: "",
@@ -4844,9 +4936,12 @@
                     if (IS_FIREBASE_CONFIGURED && db) {
                         try {
                             const batch = db.batch();
+                            const usedVolSeqs = getAllUsedVolunteerSeqNumbers();
                             SAMPLE_VOLUNTEERS.forEach(item => {
                                 const ref = db.collection("volunteers").doc();
-                                batch.set(ref, { ...item, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
+                                const vSeq = getNextAvailableSeqNumber(usedVolSeqs);
+                                usedVolSeqs.push(vSeq);
+                                batch.set(ref, { ...item, volSeqNumber: vSeq, createdAt: new Date().toISOString(), createdBy: currentUser ? currentUser.email : "testdata" });
                             });
                             await batch.commit();
                             showToast("3 test-vrijwilligers toegevoegd aan Firestore!");
@@ -4860,8 +4955,11 @@
                         }
                     } else {
                         const now = Date.now();
+                        const usedVolSeqs = getAllUsedVolunteerSeqNumbers();
                         SAMPLE_VOLUNTEERS.forEach((item, i) => {
-                            volunteers.unshift({ ...item, id: "DEMO-VOL-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
+                            const vSeq = getNextAvailableSeqNumber(usedVolSeqs);
+                            usedVolSeqs.push(vSeq);
+                            volunteers.unshift({ ...item, volSeqNumber: vSeq, id: "DEMO-VOL-" + (now + i), createdAt: new Date(now - i * 60000).toISOString() });
                         });
                         updateVolunteersBadge();
                         renderVolunteersOverview();
@@ -5501,11 +5599,11 @@
                 return;
             }
             const headers = [
-                "Naam kind", "Geboortedatum", "Leeftijd", "Groep", "Woonadres", "Telefoon ouders",
+                "Volgnummer kind", "Naam kind", "Geboortedatum", "Leeftijd", "Groep", "Woonadres", "Telefoon ouders",
                 "Allergieën (Ja/Nee)", "Allergieën toelichting", "Medicatie (Ja/Nee)", "Medicatie toelichting",
                 "Maat T-shirt", "Vriendje 1", "Vriendje 2", "Noodcontact naam", "Noodcontact telefoon",
                 "Verdere informatie", "Blijft slapen", "KVW bedrag",
-                "Vrijwilliger", "Vrijwilliger naam", "Vrijwilliger telefoon", "Vrijwilliger e-mail", "Vrijwilliger maat T-shirt", "Vrijwilliger dagen", "Vrijwilliger Maandag", "Vrijwilliger Dinsdag", "Vrijwilliger Woensdag", "Vrijwilliger hulp",
+                "Vrijwilliger", "Volgnummer vrijwilliger", "Vrijwilliger naam", "Vrijwilliger telefoon", "Vrijwilliger e-mail", "Vrijwilliger maat T-shirt", "Vrijwilliger dagen", "Vrijwilliger Maandag", "Vrijwilliger Dinsdag", "Vrijwilliger Woensdag", "Vrijwilliger hulp",
                 "BBQ kinderen", "BBQ volwassenen", "BBQ bedrag", "Totaalbedrag", "Betaalwijze", "Aanmelddatum"
             ];
 
@@ -5517,6 +5615,7 @@
             };
 
             const rows = registrations.map(r => [
+                csvCell(normalizeSeqNumber(r.seqNumber) || ""),
                 csvCell(r.childName),
                 csvCell(r.birthDate),
                 csvCell(calculateAge(r.birthDate)),
@@ -5536,6 +5635,7 @@
                 csvCell(r.sleepover === "ja" ? "Ja" : "Nee"),
                 csvCell(String(r.kvwCost || 0).replace(".", ",")),
                 csvCell(r.isVolunteer ? "Ja" : "Nee"),
+                csvCell(r.isVolunteer ? (normalizeSeqNumber(r.volSeqNumber) || "") : ""),
                 csvCell(r.volName),
                 excelPhoneCell(r.volPhone),
                 csvCell(r.volEmail),
@@ -5630,7 +5730,7 @@
                 return;
             }
             const headers = [
-                "Naam", "Type", "Bron", "Gekoppeld kind", "Groep kind",
+                "Volgnummer", "Naam", "Type", "Bron", "Gekoppeld kind", "Groep kind",
                 "Telefoonnummer", "E-mailadres", "Maat T-shirt",
                 "Dagen", "Maandag", "Dinsdag", "Woensdag",
                 "Taken / hulp bij", "Bijzonderheden", "Mogelijk dubbel", "Aanmelddatum"
@@ -5641,6 +5741,7 @@
                 return csvCell(arr.length ? arr.join(", ") : "Beschikbaar");
             };
             const rows = list.map(v => [
+                csvCell(v.volSeqNumber || ""),
                 csvCell(v.volName),
                 csvCell(v.volType),
                 csvCell(v.source === "child" ? "Via kind" : "Los opgegeven"),
@@ -5680,13 +5781,17 @@
                 // Demo-modus: laad direct 6 voorbeeld-aanmeldingen en 3 losse vrijwilligers/leiding
                 document.getElementById("demoBanner").classList.remove("hidden");
                 const now = Date.now();
+                let demoVolSeqCounter = 0;
                 registrations = SAMPLE_REGISTRATIONS.slice(0, 6).map((item, i) => ({
                     ...item,
+                    seqNumber: i + 1,
+                    volSeqNumber: item.isVolunteer ? (++demoVolSeqCounter) : 0,
                     id: "DEMO-" + (i + 1),
                     createdAt: new Date(now - i * 3600000).toISOString()
                 }));
                 volunteers = SAMPLE_VOLUNTEERS.map((item, i) => ({
                     ...item,
+                    volSeqNumber: ++demoVolSeqCounter,
                     id: "DEMO-VOL-" + (i + 1),
                     createdAt: new Date(now - i * 1800000).toISOString()
                 }));
