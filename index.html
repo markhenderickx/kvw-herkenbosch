@@ -1271,8 +1271,8 @@
                         <label for="routeStartAddress" class="block text-sm font-semibold text-slate-700 mb-1.5">Startpunt (optioneel, standaard locatie KVW)</label>
                         <div class="flex flex-col sm:flex-row gap-2">
                             <div class="relative flex-1">
-                                <input type="text" id="routeStartAddress" autocomplete="off"
-                                    placeholder="Typ straat, huisnummer en plaats (bijv. Sportpark S.V.H'39, Herkenbosch)"
+                                <input type="text" id="routeStartAddress" value="Schaapsweg 35, Herkenbosch" autocomplete="off"
+                                    placeholder="Typ straat, huisnummer en plaats (bijv. Schaapsweg 35, Herkenbosch)"
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition text-sm">
                                 <div id="routeStartAddressSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 max-h-60 overflow-y-auto divide-y divide-slate-100"></div>
                             </div>
@@ -3018,7 +3018,7 @@
                 updateFinalizedUI();
                 const startEl = document.getElementById("routeStartAddress");
                 if (startEl && !startEl.value.trim()) {
-                    startEl.value = (settings.location ? settings.location + ", Herkenbosch" : "Herkenbosch");
+                    startEl.value = "Schaapsweg 35, Herkenbosch";
                 }
             }
         }
@@ -6105,7 +6105,7 @@
             const btn = document.getElementById("generateRoutesBtn");
             const progress = document.getElementById("routesProgressText");
             const requestedK = Math.max(1, Math.min(20, parseInt(document.getElementById("routeCountInput")?.value, 10) || 4));
-            const startAddr = (document.getElementById("routeStartAddress")?.value || "").trim() || (settings.location ? settings.location + ", Herkenbosch" : "Herkenbosch");
+            const startAddr = (document.getElementById("routeStartAddress")?.value || "").trim() || "Schaapsweg 35, Herkenbosch";
             const mergeSame = Boolean(document.getElementById("routeMergeSameAddress")?.checked);
             const travelMode = document.getElementById("routeTravelMode")?.value || "bicycling";
 
