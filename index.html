@@ -5871,6 +5871,17 @@
             return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
         }
 
+        function computeRouteDistanceKm(ordered, startPoint) {
+            if (!ordered || ordered.length === 0) return 0;
+            let total = 0;
+            let prev = startPoint || ordered[0];
+            for (let i = 0; i < ordered.length; i++) {
+                total += haversineKm(prev, ordered[i]) * 1.25;
+                prev = ordered[i];
+            }
+            return total;
+        }
+
         function clusterStopsKMeans(stops, k) {
             const count = Math.max(1, Math.min(k, stops.length));
             if (count === 1) return [stops.slice()];
@@ -5891,7 +5902,7 @@
             }
 
             let assignments = new Array(stops.length).fill(0);
-            for (let iter = 0; iter < 12; iter++) {
+            for (let iter = 0; iter < 15; iter++) {
                 let changed = false;
                 for (let i = 0; i < stops.length; i++) {
                     let bestC = 0;
@@ -5948,7 +5959,7 @@
             // 2-opt optimalisatie
             let improved = true;
             let guard = 0;
-            while (improved && guard < 20) {
+            while (improved && guard < 30) {
                 improved = false;
                 guard++;
                 for (let i = 0; i < ordered.length - 1; i++) {
@@ -5966,6 +5977,83 @@
                 }
             }
             return ordered;
+        }
+
+        // Min-Max VRP optimalisatie: balanceer routes zodat de LANGSTE route zo kort mogelijk is
+        // en alle routes zo efficiënt mogelijk (en volledig) worden gereden.
+        function optimizeBalancedRoutes(stops, k, startPoint) {
+            const count = Math.max(1, Math.min(k, stops.length));
+            if (count === 1) {
+                return [orderRouteOptimized(stops, startPoint)];
+            }
+
+            // 1. Start met K-means++ clusters en optimaliseer elk cluster
+            let routes = clusterStopsKMeans(stops, count).map(cl => orderRouteOptimized(cl, startPoint));
+            while (routes.length < count) routes.push([]);
+
+            // Hulpfunctie: bereken doelfunctie (focus op zo kort mogelijke langste route + totale afstand)
+            const evalObjective = (dists) => {
+                const maxD = Math.max(...dists);
+                const sumD = dists.reduce((a, b) => a + b, 0);
+                // 80% gewicht op kleinste maximale routelengte (sneller allemaal klaar), 20% op kleinste totaal
+                return maxD * 0.8 + (sumD / Math.max(1, dists.length)) * 0.2;
+            };
+
+            // 2. Iteratieve relocate-stap: verplaats stops van de langste route naar een kortere route
+            //    zolang de totale efficiëntie (max + gemiddelde afstand) verbetert.
+            let improved = true;
+            let iter = 0;
+            const MAX_ITER = 60;
+            while (improved && iter < MAX_ITER) {
+                improved = false;
+                iter++;
+                const dists = routes.map(r => computeRouteDistanceKm(r, startPoint));
+                const currentScore = evalObjective(dists);
+
+                // Sorteer routes van langst naar kortst
+                const indicesByLen = dists.map((d, i) => ({ d, i })).sort((a, b) => b.d - a.d);
+                const srcIdx = indicesByLen[0].i;
+                const srcRoute = routes[srcIdx];
+                if (srcRoute.length <= 1) break;
+
+                let bestMove = null;
+                let bestScore = currentScore - 1e-4;
+
+                for (let si = 0; si < srcRoute.length; si++) {
+                    const stop = srcRoute[si];
+                    const candSrc = srcRoute.slice(0, si).concat(srcRoute.slice(si + 1));
+                    const candSrcOpt = orderRouteOptimized(candSrc, startPoint);
+                    const candSrcDist = computeRouteDistanceKm(candSrcOpt, startPoint);
+
+                    for (let dstIdx = 0; dstIdx < routes.length; dstIdx++) {
+                        if (dstIdx === srcIdx) continue;
+                        // Sla over als doelroute nu al langer is dan de bronroute
+                        if (dists[dstIdx] >= dists[srcIdx]) continue;
+                        const candDst = routes[dstIdx].concat([stop]);
+                        const candDstOpt = orderRouteOptimized(candDst, startPoint);
+                        const candDstDist = computeRouteDistanceKm(candDstOpt, startPoint);
+
+                        const nextDists = dists.slice();
+                        nextDists[srcIdx] = candSrcDist;
+                        nextDists[dstIdx] = candDstDist;
+                        const nextScore = evalObjective(nextDists);
+
+                        if (nextScore < bestScore) {
+                            bestScore = nextScore;
+                            bestMove = { srcIdx, dstIdx, candSrcOpt, candDstOpt };
+                        }
+                    }
+                }
+
+                if (bestMove) {
+                    routes[bestMove.srcIdx] = bestMove.candSrcOpt;
+                    routes[bestMove.dstIdx] = bestMove.candDstOpt;
+                    improved = true;
+                }
+            }
+
+            // 3. Verwijder eventueel lege routes en doe een laatste 2-opt optimalisatie
+            return routes.filter(r => r.length > 0).map(r => orderRouteOptimized(r, startPoint));
         }
 
         function buildGoogleMapsRouteChunks(routeStops, startAddr, travelMode) {
@@ -6059,11 +6147,10 @@
                     }
                 }
 
-                // 3. Cluster & optimaliseer
-                progress.textContent = "Efficiënte routes berekenen...";
-                const clusters = clusterStopsKMeans(resolved, requestedK);
-                generatedRoutes = clusters.map((cl, idx) => {
-                    const ordered = orderRouteOptimized(cl, startPt);
+                // 3. Balanceer & optimaliseer (alle routes zo kort en gelijk mogelijk)
+                progress.textContent = "Routes balanceren en optimaliseren voor minimale rijtijd...";
+                const optimizedRoutes = optimizeBalancedRoutes(resolved, requestedK, startPt);
+                generatedRoutes = optimizedRoutes.map((ordered, idx) => {
                     let totalKm = 0;
                     let prevPt = startPt;
                     ordered.forEach((s, si) => {
