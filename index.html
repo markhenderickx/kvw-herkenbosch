@@ -1266,9 +1266,21 @@
                         <label for="routeCountInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Aantal routes</label>
                         <input type="number" id="routeCountInput" value="4" min="1" max="20" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none font-bold text-slate-900">
                     </div>
-                    <div class="md:col-span-2">
+                    <div class="md:col-span-2 relative">
                         <label for="routeStartAddress" class="block text-sm font-semibold text-slate-700 mb-1.5">Startpunt (optioneel, standaard locatie KVW)</label>
-                        <input type="text" id="routeStartAddress" placeholder="bijv. Sportpark S.V.H'39, Herkenbosch" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange outline-none text-sm">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="relative flex-1">
+                                <input type="text" id="routeStartAddress" autocomplete="off"
+                                    placeholder="Typ straat, huisnummer en plaats (bijv. Sportpark S.V.H'39, Herkenbosch)"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-kvw-orange focus:ring-2 focus:ring-kvw-orange/20 outline-none transition text-sm">
+                                <div id="routeStartAddressSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 max-h-60 overflow-y-auto divide-y divide-slate-100"></div>
+                            </div>
+                            <button type="button" onclick="openGoogleMaps('routeStartAddress')" class="px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-kvw-teal border border-teal-200 font-semibold text-sm flex items-center justify-center gap-2 shrink-0 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                <span>Bekijk op Google Maps</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Typ minimaal 3 tekens voor live Nederlandse adressuggesties (PDOK Locatieserver) voor een nauwkeurige afstandsberekening.</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
@@ -6382,6 +6394,7 @@
         window.addEventListener("DOMContentLoaded", () => {
             setupPdokAutocomplete("address", "addressSuggestions");
             setupPdokAutocomplete("editAddress", "editAddressSuggestions");
+            setupPdokAutocomplete("routeStartAddress", "routeStartAddressSuggestions");
             buildVolunteerDayMomentsUI("vol", false);
             buildVolunteerDayMomentsUI("editVol", true);
             buildVolunteerDayMomentsUI("volOnly", false);
