@@ -356,7 +356,8 @@
                                     <span>Bekijk op Google Maps</span>
                                 </button>
                             </div>
-                            <p class="text-xs text-slate-400 mt-1">Typ minimaal 3 tekens voor live Nederlandse adressuggesties (PDOK Locatieserver).</p>
+                            <p class="text-xs text-slate-400 mt-1">Typ minimaal 3 tekens en kies een adres uit de suggestielijst (PDOK Locatieserver).</p>
+                            <p id="addressVerifyStatus" class="hidden text-xs font-semibold mt-1.5 rounded-xl px-3 py-2 border"></p>
                         </div>
 
                         <!-- Telefoonnummer ouders/verzorgers (exact 10 cijfers) -->
@@ -1597,6 +1598,7 @@
                                     Google Maps
                                 </button>
                             </div>
+                            <p id="editAddressVerifyStatus" class="hidden text-xs font-semibold mt-1.5 rounded-xl px-3 py-2 border"></p>
                         </div>
 
                         <div>
@@ -2410,17 +2412,89 @@
         // ============================================================
         // 4. PDOK LOCATIESERVER (NEDERLANDSE ADRESZOEKER) + MAPS
         // ============================================================
-        function setupPdokAutocomplete(inputId, dropdownId) {
+        function setAddressVerifyStatus(statusId, state, message) {
+            const el = document.getElementById(statusId);
+            if (!el) return;
+            el.classList.remove(
+                "hidden",
+                "bg-emerald-50", "border-emerald-200", "text-emerald-900",
+                "bg-amber-50", "border-amber-300", "text-amber-950",
+                "bg-rose-50", "border-rose-200", "text-rose-900"
+            );
+            if (!message) {
+                el.classList.add("hidden");
+                el.textContent = "";
+                return;
+            }
+            if (state === "ok") {
+                el.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+            } else if (state === "warn") {
+                el.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+            } else {
+                el.classList.add("bg-rose-50", "border-rose-200", "text-rose-900");
+            }
+            el.textContent = message;
+        }
+
+        async function verifyAddressWithPdok(inputId, statusId) {
+            const input = document.getElementById(inputId);
+            if (!input) return { ok: false, reason: "missing" };
+            const q = input.value.trim();
+            if (q.length < 3) {
+                input.dataset.pdokVerified = "false";
+                setAddressVerifyStatus(statusId, "warn", "Vul een volledig adres in en kies een PDOK-suggestie.");
+                return { ok: false, reason: "short" };
+            }
+            try {
+                const url = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=" + encodeURIComponent(q) + "&fq=type:adres&rows=1";
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("PDOK status " + res.status);
+                const data = await res.json();
+                const doc = data?.response?.docs?.[0];
+                if (!doc || !doc.weergavenaam) {
+                    input.dataset.pdokVerified = "false";
+                    setAddressVerifyStatus(statusId, "error", "Adres niet gevonden in PDOK. Controleer straat, huisnummer en woonplaats.");
+                    return { ok: false, reason: "not_found" };
+                }
+                const weergavenaam = String(doc.weergavenaam).trim();
+                const origStreet = extractStreetName(q);
+                const pdokStreet = extractStreetName(weergavenaam);
+                const mismatch = Boolean(origStreet && pdokStreet && origStreet !== pdokStreet && !pdokStreet.includes(origStreet) && !origStreet.includes(pdokStreet));
+                const hasNumber = /\d+/.test(q);
+                if (mismatch || !hasNumber) {
+                    input.dataset.pdokVerified = "false";
+                    setAddressVerifyStatus(
+                        statusId,
+                        "warn",
+                        "PDOK-voorstel wijkt af: " + weergavenaam + " (kies dit adres uit de suggesties of controleer het huisnummer)."
+                    );
+                    return { ok: false, reason: "mismatch", suggestion: weergavenaam };
+                }
+                input.dataset.pdokVerified = "true";
+                input.dataset.pdokNormalized = weergavenaam;
+                setAddressVerifyStatus(statusId, "ok", "Adres geverifieerd via PDOK: " + weergavenaam);
+                return { ok: true, normalizedAddress: weergavenaam };
+            } catch (err) {
+                console.warn("PDOK verificatie fout:", err);
+                input.dataset.pdokVerified = "false";
+                setAddressVerifyStatus(statusId, "warn", "Kon PDOK nu niet bereiken; controleer het adres handmatig.");
+                return { ok: false, reason: "network" };
+            }
+        }
+
+        function setupPdokAutocomplete(inputId, dropdownId, statusId) {
             const input = document.getElementById(inputId);
             const dropdown = document.getElementById(dropdownId);
             let timer = null;
 
             input.addEventListener("input", () => {
                 clearTimeout(timer);
+                input.dataset.pdokVerified = "false";
                 const query = input.value.trim();
                 if (query.length < 3) {
                     dropdown.classList.add("hidden");
                     dropdown.innerHTML = "";
+                    if (statusId) setAddressVerifyStatus(statusId, "warn", "");
                     return;
                 }
                 timer = setTimeout(async () => {
@@ -2433,6 +2507,7 @@
                         if (docs.length === 0) {
                             dropdown.classList.add("hidden");
                             dropdown.innerHTML = "";
+                            if (statusId) setAddressVerifyStatus(statusId, "error", "Geen Nederlands adres gevonden in PDOK.");
                             return;
                         }
                         dropdown.innerHTML = "";
@@ -2443,8 +2518,11 @@
                             btn.textContent = doc.weergavenaam;
                             btn.addEventListener("click", () => {
                                 input.value = doc.weergavenaam;
+                                input.dataset.pdokVerified = "true";
+                                input.dataset.pdokNormalized = doc.weergavenaam;
                                 dropdown.classList.add("hidden");
                                 dropdown.innerHTML = "";
+                                if (statusId) setAddressVerifyStatus(statusId, "ok", "Adres geverifieerd via PDOK: " + doc.weergavenaam);
                             });
                             dropdown.appendChild(btn);
                         });
@@ -2455,6 +2533,16 @@
                     }
                 }, 300);
             });
+
+            if (statusId) {
+                input.addEventListener("blur", () => {
+                    setTimeout(() => {
+                        if (dropdown.classList.contains("hidden")) {
+                            verifyAddressWithPdok(inputId, statusId);
+                        }
+                    }, 180);
+                });
+            }
 
             document.addEventListener("click", (e) => {
                 if (!input.contains(e.target) && !dropdown.contains(e.target)) {
@@ -3501,6 +3589,20 @@
                 return;
             }
 
+            const addrInputEl = document.getElementById("address");
+            if (addrInputEl && addrInputEl.dataset.pdokVerified !== "true" && addrInputEl.dataset.pdokOverride !== addrInputEl.value.trim()) {
+                const check = await verifyAddressWithPdok("address", "addressVerifyStatus");
+                if (!check.ok) {
+                    addrInputEl.dataset.pdokOverride = addrInputEl.value.trim();
+                    errorText.innerHTML = "Let op: dit adres kon niet 100% zeker worden bevestigd via PDOK" +
+                        (check.suggestion ? " (bedoelde je <strong>" + escapeHtml(check.suggestion) + "</strong>?)" : "") +
+                        ". Kies bij voorkeur een suggestie uit de lijst, of klik nogmaals op <strong>Aanmelding opslaan</strong> om toch op te slaan.";
+                    errorBanner.classList.remove("hidden");
+                    errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+                    return;
+                }
+            }
+
             errorBanner.classList.add("hidden");
 
             const sleepover = document.querySelector('input[name="sleepover"]:checked').value;
@@ -3596,6 +3698,9 @@
             populateShirtSizeSelect(document.getElementById("volShirtSize"), getVolunteerShirtSizes(), "", "-- Kies een maat --");
             updateVolunteerDayMoments("vol");
             renderVolunteerRoleCheckboxes("volRolesContainer", "volRoles", [], false);
+            const addrEl = document.getElementById("address");
+            if (addrEl) { addrEl.dataset.pdokVerified = "false"; addrEl.dataset.pdokOverride = ""; }
+            setAddressVerifyStatus("addressVerifyStatus", "ok", "");
             document.getElementById("parentPhoneError").classList.add("hidden");
             document.getElementById("emergencyPhoneError").classList.add("hidden");
             updateTotal();
@@ -3856,6 +3961,10 @@
             document.getElementById("editBbqAdults").value = r.bbqAdults || 0;
             document.querySelector('input[name="editPaymentMethod"][value="' + (r.paymentMethod === "Cash" ? "Cash" : "Pin") + '"]').checked = true;
 
+            const editAddrEl = document.getElementById("editAddress");
+            if (editAddrEl) { editAddrEl.dataset.pdokVerified = "false"; editAddrEl.dataset.pdokOverride = ""; }
+            setAddressVerifyStatus("editAddressVerifyStatus", "ok", "");
+            verifyAddressWithPdok("editAddress", "editAddressVerifyStatus");
             document.getElementById("editParentPhoneError").classList.add("hidden");
             document.getElementById("editEmergencyPhoneError").classList.add("hidden");
             updateEditTotal();
@@ -6548,8 +6657,8 @@
         // 13. INITIALISATIE BIJ OPSTARTEN
         // ============================================================
         window.addEventListener("DOMContentLoaded", () => {
-            setupPdokAutocomplete("address", "addressSuggestions");
-            setupPdokAutocomplete("editAddress", "editAddressSuggestions");
+            setupPdokAutocomplete("address", "addressSuggestions", "addressVerifyStatus");
+            setupPdokAutocomplete("editAddress", "editAddressSuggestions", "editAddressVerifyStatus");
             setupPdokAutocomplete("routeStartAddress", "routeStartAddressSuggestions");
             buildVolunteerDayMomentsUI("vol", false);
             buildVolunteerDayMomentsUI("editVol", true);
