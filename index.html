@@ -6057,27 +6057,42 @@
             return routes.filter(r => r.length > 0).map(r => orderRouteOptimized(r, startPoint));
         }
 
+        function formatGoogleMapsAddress(addr) {
+            const clean = String(addr || "").replace(/\s+/g, " ").trim();
+            if (!clean) return "";
+            return /\bnederland\b/i.test(clean) ? clean : (clean + ", Nederland");
+        }
+
         function formatGoogleMapsPoint(stopOrCoord, fallbackAddress) {
+            const addr = String(fallbackAddress || (stopOrCoord && stopOrCoord.address) || "").trim();
+            if (addr) return formatGoogleMapsAddress(addr);
             if (stopOrCoord && Number.isFinite(stopOrCoord.lat) && Number.isFinite(stopOrCoord.lon)) {
                 return stopOrCoord.lat.toFixed(6) + "," + stopOrCoord.lon.toFixed(6);
             }
-            return String(fallbackAddress || (stopOrCoord && stopOrCoord.address) || "").trim();
+            return "";
         }
 
         function buildGoogleMapsRouteChunks(routeStops, startAddr, travelMode, startPt) {
-            // Gebruik exacte PDOK GPS-coördinaten (lat,lon) zodat Google Maps altijd precies op het juiste adres/pand uitkomt
+            // Gebruik volledige Nederlandse adressen (+ ", Nederland") zodat Google Maps de echte straatnamen en huisnummers toont
             // Google Maps Directions URL accepteert betrouwbaar max ~9 tussenstops per link
             const MAX_WAYPOINTS = 8;
             const chunks = [];
             let i = 0;
-            let prevPoint = (startPt && Number.isFinite(startPt.lat) && Number.isFinite(startPt.lon))
-                ? formatGoogleMapsPoint(startPt, startAddr)
-                : (startAddr || (routeStops[0] ? formatGoogleMapsPoint(routeStops[0], routeStops[0].address) : ""));
+            let prevPoint = formatGoogleMapsAddress(startAddr) || (routeStops[0] ? formatGoogleMapsPoint(routeStops[0], routeStops[0].address) : "");
             while (i < routeStops.length) {
                 const slice = routeStops.slice(i, i + MAX_WAYPOINTS + 1);
                 const destStop = slice[slice.length - 1];
                 const dest = formatGoogleMapsPoint(destStop, destStop.address);
-                const waypoints = slice.slice(0, -1).map(s => formatGoogleMapsPoint(s, s.address));
+                const seen = new Set([prevPoint.toLowerCase(), dest.toLowerCase()]);
+                const waypoints = [];
+                slice.slice(0, -1).forEach(s => {
+                    const pt = formatGoogleMapsPoint(s, s.address);
+                    const key = pt.toLowerCase();
+                    if (pt && !seen.has(key)) {
+                        seen.add(key);
+                        waypoints.push(pt);
+                    }
+                });
                 const params = new URLSearchParams({
                     api: "1",
                     origin: prevPoint,
