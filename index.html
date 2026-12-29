@@ -4295,18 +4295,46 @@
             });
         }
 
+        async function verifySampleRegistrationsWithPdok(items) {
+            const checked = [];
+            let verifiedCount = 0;
+            for (const item of items) {
+                const geo = await geocodeAddressPdok(item.address);
+                if (geo && geo.normalizedAddress) {
+                    verifiedCount++;
+                    checked.push({
+                        ...item,
+                        address: geo.normalizedAddress,
+                        pdokVerified: true,
+                        pdokCheckedAt: new Date().toISOString(),
+                        pdokStreetMismatch: Boolean(geo.streetMismatch)
+                    });
+                } else {
+                    checked.push({
+                        ...item,
+                        pdokVerified: false,
+                        pdokCheckedAt: new Date().toISOString(),
+                        pdokStreetMismatch: false
+                    });
+                }
+            }
+            return { checked, verifiedCount };
+        }
+
         function confirmSeedSamples() {
             if (!canAccessSettings(currentUser)) {
                 showToast("Je hebt geen rechten voor deze actie.", "error");
                 return;
             }
-            openConfirmModal("15 test-aanmeldingen toevoegen?", "Er worden 15 realistische voorbeeld-aanmeldingen met vriendjes-voorkeuren toegevoegd.", async () => {
+            openConfirmModal("15 test-aanmeldingen toevoegen?", "Alle 15 test-aanmeldingen worden eerst gecontroleerd en genormaliseerd via PDOK.", async () => {
+                showToast("15 test-aanmeldingen controleren via PDOK...");
+                const { checked: checkedSamples, verifiedCount } = await verifySampleRegistrationsWithPdok(SAMPLE_REGISTRATIONS);
                 if (IS_FIREBASE_CONFIGURED && db) {
                     try {
                         const batch = db.batch();
                         const usedChildSeqs = registrations.map(r => r && r.seqNumber);
                         const usedVolSeqs = getAllUsedVolunteerSeqNumbers();
-                        SAMPLE_REGISTRATIONS.forEach(item => {
+                        checkedSamples.forEach(item => {
                             const ref = db.collection("registrations").doc();
                             const cSeq = getNextAvailableSeqNumber(usedChildSeqs);
                             usedChildSeqs.push(cSeq);
@@ -4321,7 +4349,7 @@
                         currentGroupsProposal = [];
                         hasUnsavedGroupProposal = false;
                         updateGroupsAdminUI();
-                        showToast("15 test-aanmeldingen toegevoegd aan Firestore!");
+                        showToast("15 test-aanmeldingen (" + verifiedCount + "/15 PDOK-gecheckt) toegevoegd aan Firestore!");
                         await loadAllDataFromFirestore(false);
                     } catch (err) {
                         setDbStatus("error", "Cloud testdata mislukt: " + err.message);
@@ -4331,7 +4359,7 @@
                     const now = Date.now();
                     const usedChildSeqs = registrations.map(r => r && r.seqNumber);
                     const usedVolSeqs = getAllUsedVolunteerSeqNumbers();
-                    SAMPLE_REGISTRATIONS.forEach((item, i) => {
+                    checkedSamples.forEach((item, i) => {
                         const cSeq = getNextAvailableSeqNumber(usedChildSeqs);
                         usedChildSeqs.push(cSeq);
                         let vSeq = 0;
@@ -4351,7 +4379,7 @@
                     if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                         renderGroups();
                     }
-                    showToast("15 test-aanmeldingen toegevoegd (Demo-modus)!");
+                    showToast("15 test-aanmeldingen (" + verifiedCount + "/15 PDOK-gecheckt) toegevoegd (Demo-modus)!");
                 }
             });
         }
