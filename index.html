@@ -6056,19 +6056,30 @@
             return routes.filter(r => r.length > 0).map(r => orderRouteOptimized(r, startPoint));
         }
 
-        function buildGoogleMapsRouteChunks(routeStops, startAddr, travelMode) {
+        function formatGoogleMapsPoint(stopOrCoord, fallbackAddress) {
+            if (stopOrCoord && Number.isFinite(stopOrCoord.lat) && Number.isFinite(stopOrCoord.lon)) {
+                return stopOrCoord.lat.toFixed(6) + "," + stopOrCoord.lon.toFixed(6);
+            }
+            return String(fallbackAddress || (stopOrCoord && stopOrCoord.address) || "").trim();
+        }
+
+        function buildGoogleMapsRouteChunks(routeStops, startAddr, travelMode, startPt) {
+            // Gebruik exacte PDOK GPS-coördinaten (lat,lon) zodat Google Maps altijd precies op het juiste adres/pand uitkomt
             // Google Maps Directions URL accepteert betrouwbaar max ~9 tussenstops per link
             const MAX_WAYPOINTS = 8;
             const chunks = [];
             let i = 0;
-            let prevAddr = startAddr || (routeStops[0] ? routeStops[0].address : "");
+            let prevPoint = (startPt && Number.isFinite(startPt.lat) && Number.isFinite(startPt.lon))
+                ? formatGoogleMapsPoint(startPt, startAddr)
+                : (startAddr || (routeStops[0] ? formatGoogleMapsPoint(routeStops[0], routeStops[0].address) : ""));
             while (i < routeStops.length) {
                 const slice = routeStops.slice(i, i + MAX_WAYPOINTS + 1);
-                const dest = slice[slice.length - 1].address;
-                const waypoints = slice.slice(0, -1).map(s => s.address);
+                const destStop = slice[slice.length - 1];
+                const dest = formatGoogleMapsPoint(destStop, destStop.address);
+                const waypoints = slice.slice(0, -1).map(s => formatGoogleMapsPoint(s, s.address));
                 const params = new URLSearchParams({
                     api: "1",
-                    origin: prevAddr,
+                    origin: prevPoint,
                     destination: dest,
                     travelmode: travelMode || "bicycling"
                 });
@@ -6079,7 +6090,7 @@
                     to: i + slice.length,
                     url: "https://www.google.com/maps/dir/?" + params.toString()
                 });
-                prevAddr = dest;
+                prevPoint = dest;
                 i += slice.length;
             }
             return chunks;
@@ -6167,7 +6178,7 @@
                         stops: ordered,
                         booklets: ordered.reduce((sum, s) => sum + s.booklets, 0),
                         totalKm: Number(totalKm.toFixed(1)),
-                        googleMapsLinks: buildGoogleMapsRouteChunks(ordered, startAddr, travelMode)
+                        googleMapsLinks: buildGoogleMapsRouteChunks(ordered, startAddr, travelMode, startPt)
                     };
                 });
 
@@ -6232,7 +6243,7 @@
                     '<li class="flex items-start gap-2.5 py-2 border-b border-slate-100 last:border-b-0">' +
                         '<span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">' + s.step + '</span>' +
                         '<div class="flex-1 min-w-0">' +
-                            '<p class="font-semibold text-sm text-slate-900 truncate">' + escapeHtml(s.address) + '</p>' +
+                            '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(formatGoogleMapsPoint(s, s.address)) + '" target="_blank" rel="noopener" class="font-semibold text-sm text-slate-900 hover:text-kvw-teal hover:underline truncate block" title="Open dit exacte punt in Google Maps">' + escapeHtml(s.address) + '</a>' +
                             '<p class="text-xs text-slate-500">' + escapeHtml(s.children.join(", ")) +
                                 ' &bull; ' + s.booklets + ' boekje' + (s.booklets === 1 ? '' : 's') +
                                 (s.distFromPrevKm > 0 ? ' &bull; ~' + String(s.distFromPrevKm).replace(".", ",") + ' km' : '') +
@@ -6267,7 +6278,7 @@
             generatedRoutes.forEach(route => {
                 route.stops.forEach(s => {
                     const chunk = route.googleMapsLinks.find(l => s.step >= l.from && s.step <= l.to) || route.googleMapsLinks[0];
-                    const singleMapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.address);
+                    const singleMapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(formatGoogleMapsPoint(s, s.address));
                     rows.push([
                         csvCell("Route " + route.number),
                         csvCell(s.step),
