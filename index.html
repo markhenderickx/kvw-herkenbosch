@@ -248,6 +248,11 @@
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
                         <span>Routes</span>
                     </button>
+                    <button type="button" id="tabBtnDeclaraties" data-tab="declaraties" onclick="switchTab('declaraties')" class="tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185zM9.75 9h.008v.008H9.75V9zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 4.5h.008v.008h-.008V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+                        <span>Declaraties</span>
+                        <span id="navDeclaratiesCountBadge" class="px-1.5 py-0.5 text-xs rounded-full bg-violet-100 text-violet-800 font-bold">0</span>
+                    </button>
                     <button type="button" id="tabBtnInstellingen" data-tab="instellingen" onclick="switchTab('instellingen')" class="hidden tab-btn flex-1 shrink-0 whitespace-nowrap px-2.5 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-semibold transition items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         <span>Instellingen</span>
@@ -1346,6 +1351,147 @@
         </section>
 
         <!-- ===================================================== -->
+        <!-- TAB 3C: DECLARATIES                                   -->
+        <!-- ===================================================== -->
+        <section id="tab-declaraties" class="tab-panel hidden fade-in space-y-6">
+            <div id="declarationsRulesWarning" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-4 text-xs sm:text-sm font-medium flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                <div id="declarationsRulesWarningText"></div>
+            </div>
+
+            <div class="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold">Declaraties</h2>
+                    <p class="text-white/90 text-sm mt-1">
+                        Dien bonnen in met foto, bekijk alle uitgaven op één plek en exporteer het overzicht naar Excel (CSV).
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-2xl border border-white/25">
+                        <span class="text-xs text-white/80 block">Aantal</span>
+                        <span id="declKpiCount" class="font-display text-xl font-bold">0</span>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-2xl border border-white/25">
+                        <span class="text-xs text-white/80 block">Totaalbedrag</span>
+                        <span id="declKpiTotal" class="font-display text-xl font-bold">€0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="declaratieForm" class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-purple-100 space-y-5" novalidate>
+                <div class="flex items-start gap-3 pb-3 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Nieuwe declaratie indienen</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Alle velden met een <span class="text-rose-500 font-semibold">*</span> zijn verplicht. Voeg bij voorkeur een duidelijke foto van het bonnetje toe.</p>
+                    </div>
+                </div>
+
+                <div id="declFormErrorBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm font-medium flex items-start gap-3">
+                    <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                    <div id="declFormErrorText">Controleer de verplichte velden.</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="declDate" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Datum <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="date" id="declDate" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="declSupplier" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Leverancier <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="declSupplier" required placeholder="bijv. Jumbo, Action, Bol.com..."
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="declAmount" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Bedrag (€) <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="number" id="declAmount" required step="0.01" min="0.01" placeholder="bijv. 24.95"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label for="declDescription" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Omschrijving <span class="text-rose-500">*</span>
+                        </label>
+                        <textarea id="declDescription" rows="2" required placeholder="Waar is de uitgave voor gedaan? (bijv. knutselspullen groep 3-4)"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition text-sm"></textarea>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label for="declReceiptPhoto" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Foto van het bonnetje <span class="text-xs font-normal text-slate-400">(JPG/PNG, wordt automatisch verkleind voor opslag)</span>
+                        </label>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                            <input type="file" id="declReceiptPhoto" accept="image/*" capture="environment" onchange="handleDeclarationPhotoChange(event)"
+                                class="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100 cursor-pointer border border-slate-200 rounded-xl bg-slate-50">
+                            <button type="button" id="declRemovePhotoBtn" onclick="clearDeclarationPhoto()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs shrink-0 transition">
+                                Foto verwijderen
+                            </button>
+                        </div>
+                        <div id="declPhotoPreviewWrap" class="hidden mt-3 flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                            <img id="declPhotoPreview" src="" alt="Voorbeeld bonnetje" class="w-20 h-20 object-cover rounded-xl border border-slate-300 bg-white shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-800">Bonnetje klaar om op te slaan</p>
+                                <p id="declPhotoInfo" class="text-[11px] text-slate-500 mt-0.5 truncate"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button type="submit" id="declSubmitBtn" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-display font-bold text-base shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Declaratie indienen</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+                <div class="relative flex-1 min-w-[220px]">
+                    <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <input type="text" id="searchDeclInput" oninput="renderDeclarations()" placeholder="Zoek op leverancier, omschrijving, datum of indiener..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-violet-500 outline-none text-sm">
+                </div>
+                <button type="button" onclick="exportDeclarationsToCSV()" class="py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                    <span>Exporteer declaraties (Excel)</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[740px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-4">Datum</th>
+                                <th class="py-3.5 px-4">Leverancier</th>
+                                <th class="py-3.5 px-4">Omschrijving</th>
+                                <th class="py-3.5 px-4">Indiener</th>
+                                <th class="py-3.5 px-4 text-right">Bedrag</th>
+                                <th class="py-3.5 px-4 text-center">Bonnetje</th>
+                                <th class="py-3.5 px-4 text-right">Acties</th>
+                            </tr>
+                        </thead>
+                        <tbody id="declaratiesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="declaratiesEmptyState" class="hidden py-12 text-center text-slate-400">
+                    <p class="font-medium">Nog geen declaraties ingediend.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
         <!-- TAB 4: INSTELLINGEN                                   -->
         <!-- ===================================================== -->
         <section id="tab-instellingen" class="tab-panel hidden fade-in max-w-3xl mx-auto space-y-6">
@@ -2191,6 +2337,9 @@
         let hasUnsavedGroupProposal = false;
         let generatedRoutes = [];
         let unresolvedRouteItems = [];
+        let declarations = [];
+        let declarationsLoadError = "";
+        let currentDeclReceiptDataUrl = "";
         let confirmCallback = null;
 
         // ============================================================
@@ -2838,12 +2987,33 @@
                     }
                 }
 
+                // 4. Declaraties ophalen uit collectie 'declarations'
+                try {
+                    const declSnap = await db.collection("declarations").get();
+                    const dList = [];
+                    declSnap.forEach(doc => dList.push({ id: doc.id, ...doc.data() }));
+                    dList.sort((a, b) => String(b.date || b.createdAt || "").localeCompare(String(a.date || a.createdAt || "")));
+                    declarations = dList;
+                    declarationsLoadError = "";
+                } catch (declErr) {
+                    console.warn("Kon declaraties niet ophalen:", declErr);
+                    declarations = [];
+                    if (declErr && declErr.code === "permission-denied") {
+                        declarationsLoadError = "De Firestore Rules geven nog geen toegang tot de collectie 'declarations'. Voeg match /declarations/{docId} toe in Firebase Console → Firestore Database → Regels en klik op Publiceren.";
+                    } else {
+                        declarationsLoadError = "Fout bij laden declaraties: " + (declErr && declErr.message ? declErr.message : String(declErr));
+                    }
+                }
+
                 updateVolunteersRulesWarnings();
+                updateDeclarationsRulesWarning();
                 updateNavBadge();
                 updateVolunteersBadge();
+                updateDeclarationsBadge();
                 refreshLinkedChildSelects();
                 renderOverview();
                 renderVolunteersOverview();
+                renderDeclarations();
                 if (!document.getElementById("tab-groepen").classList.contains("hidden")) {
                     if (!hasUnsavedGroupProposal) {
                         renderGroups();
@@ -3108,6 +3278,14 @@
                 if (startEl && !startEl.value.trim()) {
                     startEl.value = "Schaapsweg 35, Herkenbosch";
                 }
+            }
+            if (tabName === "declaraties") {
+                const dateEl = document.getElementById("declDate");
+                if (dateEl && !dateEl.value) {
+                    dateEl.value = new Date().toISOString().slice(0, 10);
+                }
+                updateDeclarationsRulesWarning();
+                renderDeclarations();
             }
         }
 
@@ -6455,6 +6633,291 @@
                     '<ol class="flex-1">' + stopsHtml + '</ol>' +
                 '</div>';
             }).join("");
+        }
+
+        // ============================================================
+        // 12B. DECLARATIES MODULE (FOTO, OVERZICHT & EXCEL EXPORT)
+        // ============================================================
+        function updateDeclarationsRulesWarning() {
+            const wrap = document.getElementById("declarationsRulesWarning");
+            const textEl = document.getElementById("declarationsRulesWarningText");
+            if (!wrap || !textEl) return;
+            wrap.classList.toggle("hidden", !declarationsLoadError);
+            textEl.textContent = declarationsLoadError || "";
+        }
+
+        function updateDeclarationsBadge() {
+            const badge = document.getElementById("navDeclaratiesCountBadge");
+            if (badge) badge.textContent = String(declarations.length);
+        }
+
+        function clearDeclarationPhoto() {
+            currentDeclReceiptDataUrl = "";
+            const input = document.getElementById("declReceiptPhoto");
+            if (input) input.value = "";
+            const wrap = document.getElementById("declPhotoPreviewWrap");
+            if (wrap) wrap.classList.add("hidden");
+            const img = document.getElementById("declPhotoPreview");
+            if (img) img.removeAttribute("src");
+            const info = document.getElementById("declPhotoInfo");
+            if (info) info.textContent = "";
+            const btn = document.getElementById("declRemovePhotoBtn");
+            if (btn) btn.classList.add("hidden");
+        }
+
+        function compressImageToDataUrl(file, maxWidth, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Kon afbeelding niet lezen."));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Ongeldige afbeelding."));
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.fillStyle = "#FFFFFF";
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleDeclarationPhotoChange(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) {
+                clearDeclarationPhoto();
+                return;
+            }
+            if (!file.type.startsWith("image/")) {
+                showToast("Kies een geldig afbeeldingsbestand (JPG, PNG, etc.).", "error");
+                clearDeclarationPhoto();
+                return;
+            }
+            try {
+                const dataUrl = await compressImageToDataUrl(file, 1200, 0.72);
+                const approxKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+                if (approxKb > 850) {
+                    showToast("Foto is na verkleinen nog te groot (" + approxKb + " KB). Kies een kleinere foto.", "error");
+                    clearDeclarationPhoto();
+                    return;
+                }
+                currentDeclReceiptDataUrl = dataUrl;
+                document.getElementById("declPhotoPreview").src = dataUrl;
+                document.getElementById("declPhotoInfo").textContent = file.name + " (~" + approxKb + " KB geoptimaliseerd)";
+                document.getElementById("declPhotoPreviewWrap").classList.remove("hidden");
+                document.getElementById("declRemovePhotoBtn").classList.remove("hidden");
+            } catch (err) {
+                console.error("Bonnetje foto fout:", err);
+                showToast("Kon foto niet verwerken: " + (err.message || err), "error");
+                clearDeclarationPhoto();
+            }
+        }
+
+        function resetDeclarationForm() {
+            const form = document.getElementById("declaratieForm");
+            if (form) form.reset();
+            const dateEl = document.getElementById("declDate");
+            if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
+            const errBanner = document.getElementById("declFormErrorBanner");
+            if (errBanner) errBanner.classList.add("hidden");
+            clearDeclarationPhoto();
+        }
+
+        document.getElementById("declaratieForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const errorBanner = document.getElementById("declFormErrorBanner");
+            const errorText = document.getElementById("declFormErrorText");
+            const submitBtn = document.getElementById("declSubmitBtn");
+
+            const date = document.getElementById("declDate").value;
+            const supplier = document.getElementById("declSupplier").value.trim();
+            const amountRaw = document.getElementById("declAmount").value;
+            const amount = parseFloat(String(amountRaw).replace(",", "."));
+            const description = document.getElementById("declDescription").value.trim();
+
+            const errors = [];
+            if (!date) errors.push("Datum");
+            if (!supplier) errors.push("Leverancier");
+            if (!Number.isFinite(amount) || amount <= 0) errors.push("Bedrag (groter dan €0,00)");
+            if (!description) errors.push("Omschrijving");
+
+            if (errors.length > 0) {
+                errorText.innerHTML = "Controleer de volgende verplichte velden:<br><span class=\"font-bold\">• " + errors.join("<br>• ") + "</span>";
+                errorBanner.classList.remove("hidden");
+                errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            errorBanner.classList.add("hidden");
+
+            const newDecl = {
+                date,
+                supplier,
+                amount: Math.round(amount * 100) / 100,
+                description,
+                receiptImage: currentDeclReceiptDataUrl || "",
+                hasReceipt: Boolean(currentDeclReceiptDataUrl),
+                createdAt: new Date().toISOString(),
+                createdBy: currentUser ? (currentUser.email || "") : "demo"
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Opslaan...";
+            }
+
+            try {
+                if (IS_FIREBASE_CONFIGURED && db) {
+                    await db.collection("declarations").add(newDecl);
+                    resetDeclarationForm();
+                    showToast("Declaratie bij " + supplier + " (" + formatEuro(newDecl.amount) + ") opgeslagen!");
+                    await loadAllDataFromFirestore(false);
+                } else {
+                    newDecl.id = "DEMO-DECL-" + Date.now();
+                    declarations.unshift(newDecl);
+                    resetDeclarationForm();
+                    renderDeclarations();
+                    showToast("Declaratie bij " + supplier + " (" + formatEuro(newDecl.amount) + ") opgeslagen (Demo-modus)!");
+                }
+            } catch (err) {
+                console.error("Fout bij opslaan declaratie:", err);
+                const msg = err && err.code === "permission-denied"
+                    ? "Geen schrijfrechten voor de collectie 'declarations'. Werk de Firestore Rules bij in Firebase Console."
+                    : (err && err.message ? err.message : String(err));
+                errorText.textContent = "Opslaan mislukt: " + msg;
+                errorBanner.classList.remove("hidden");
+                showToast("Opslaan mislukt: " + msg, "error");
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Declaratie indienen</span>';
+                }
+            }
+        });
+
+        function renderDeclarations() {
+            const totalAmount = declarations.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+            const kpiCount = document.getElementById("declKpiCount");
+            const kpiTotal = document.getElementById("declKpiTotal");
+            if (kpiCount) kpiCount.textContent = String(declarations.length);
+            if (kpiTotal) kpiTotal.textContent = formatEuro(totalAmount);
+            updateDeclarationsBadge();
+
+            const q = (document.getElementById("searchDeclInput")?.value || "").trim().toLowerCase();
+            const filtered = declarations.filter(d => {
+                if (!q) return true;
+                const hay = ((d.date || "") + " " + (d.supplier || "") + " " + (d.description || "") + " " + (d.createdBy || "")).toLowerCase();
+                return hay.includes(q);
+            });
+
+            const tbody = document.getElementById("declaratiesTableBody");
+            const emptyState = document.getElementById("declaratiesEmptyState");
+            if (!tbody || !emptyState) return;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            tbody.innerHTML = filtered.map(d => {
+                const receiptBtn = d.receiptImage
+                    ? '<button type="button" onclick="openDeclarationReceiptModal(\'' + escapeHtml(d.id) + '\')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-semibold transition">Bekijk foto</button>'
+                    : '<span class="text-xs text-slate-400">Geen foto</span>';
+                return '<tr class="hover:bg-slate-50 transition">' +
+                    '<td class="py-3.5 px-4 whitespace-nowrap font-medium text-slate-700">' + escapeHtml(d.date || "-") + '</td>' +
+                    '<td class="py-3.5 px-4 font-semibold text-slate-900">' + escapeHtml(d.supplier || "-") + '</td>' +
+                    '<td class="py-3.5 px-4 text-slate-600 max-w-[260px]">' + escapeHtml(d.description || "-") + '</td>' +
+                    '<td class="py-3.5 px-4 text-xs text-slate-500">' + escapeHtml(d.createdBy || "-") + '</td>' +
+                    '<td class="py-3.5 px-4 text-right font-bold text-slate-900 whitespace-nowrap">' + formatEuro(d.amount) + '</td>' +
+                    '<td class="py-3.5 px-4 text-center whitespace-nowrap">' + receiptBtn + '</td>' +
+                    '<td class="py-3.5 px-4 text-right whitespace-nowrap">' +
+                        '<button type="button" onclick="confirmDeleteDeclaration(\'' + escapeHtml(d.id) + '\')" title="Verwijderen" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-600 transition inline-flex items-center justify-center">' +
+                            '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>' +
+                        '</button>' +
+                    '</td>' +
+                '</tr>';
+            }).join("");
+        }
+
+        function openDeclarationReceiptModal(id) {
+            const d = declarations.find(x => x.id === id);
+            if (!d || !d.receiptImage) return;
+            document.getElementById("detailModalTitle").textContent = "Bonnetje — " + (d.supplier || "Declaratie");
+            document.getElementById("detailModalBody").innerHTML =
+                '<div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1">' +
+                    '<p><strong>Datum:</strong> ' + escapeHtml(d.date || "-") + ' &bull; <strong>Bedrag:</strong> ' + formatEuro(d.amount) + '</p>' +
+                    '<p><strong>Omschrijving:</strong> ' + escapeHtml(d.description || "-") + '</p>' +
+                    '<p><strong>Indiener:</strong> ' + escapeHtml(d.createdBy || "-") + '</p>' +
+                '</div>' +
+                '<div class="mt-2 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">' +
+                    '<img src="' + d.receiptImage + '" alt="Bonnetje" class="w-full h-auto max-h-[60vh] object-contain mx-auto">' +
+                '</div>';
+            document.getElementById("detailModal").classList.remove("hidden");
+        }
+
+        function confirmDeleteDeclaration(id) {
+            const d = declarations.find(x => x.id === id);
+            if (!d) return;
+            openConfirmModal(
+                "Declaratie verwijderen?",
+                "Weet je zeker dat je de declaratie bij " + (d.supplier || "onbekend") + " (" + formatEuro(d.amount) + ") wilt verwijderen?",
+                async () => {
+                    if (IS_FIREBASE_CONFIGURED && db) {
+                        try {
+                            await db.collection("declarations").doc(id).delete();
+                            showToast("Declaratie verwijderd.");
+                            await loadAllDataFromFirestore(false);
+                        } catch (err) {
+                            showToast("Verwijderen mislukt: " + (err.message || err), "error");
+                        }
+                    } else {
+                        declarations = declarations.filter(x => x.id !== id);
+                        renderDeclarations();
+                        showToast("Declaratie verwijderd (Demo-modus).");
+                    }
+                }
+            );
+        }
+
+        function exportDeclarationsToCSV() {
+            if (declarations.length === 0) {
+                showToast("Er zijn nog geen declaraties om te exporteren.", "error");
+                return;
+            }
+            const headers = ["Datum", "Leverancier", "Bedrag (EUR)", "Omschrijving", "Foto bonnetje", "Indiener", "Ingediend op"];
+            const rows = declarations.map(d => [
+                csvCell(d.date || ""),
+                csvCell(d.supplier || ""),
+                csvCell(String((Number(d.amount) || 0).toFixed(2)).replace(".", ",")),
+                csvCell(d.description || ""),
+                csvCell(d.receiptImage ? "Ja (opgeslagen in app)" : "Nee"),
+                csvCell(d.createdBy || ""),
+                csvCell(d.createdAt ? new Date(d.createdAt).toLocaleString("nl-NL") : "")
+            ].join(";"));
+            const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "KVW_Declaraties_" + new Date().toISOString().slice(0, 10) + ".csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Declaraties geëxporteerd naar Excel (CSV)!");
         }
 
         function exportRoutesToCSV() {
